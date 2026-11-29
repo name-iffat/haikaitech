@@ -1,35 +1,48 @@
 ---
+/**
+ * Lenis smooth scrolling initializer (desktop wheel only).
+ * Skipped completely on reduced-motion and coarse-pointer touch devices
+ * to save mobile JS bundle weight, main-thread CPU, and INP.
+ */
 ---
 
 <script>
-  import Lenis from 'lenis';
-  import 'lenis/dist/lenis.css';
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (!reduced) {
-    const win = window as Window & {
-      __haikaiLenis?: Lenis;
-      __haikaiLenisRaf?: number;
+  if (!prefersReduced && !isCoarsePointer) {
+    const bootLenis = async () => {
+      const { default: Lenis } = await import('lenis');
+      new Lenis({
+        autoRaf: true,
+        duration: 1.08,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 0.95,
+        touchMultiplier: 1.2,
+      });
     };
 
-    if (win.__haikaiLenisRaf) {
-      cancelAnimationFrame(win.__haikaiLenisRaf);
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => void bootLenis(), { timeout: 1200 });
+    } else {
+      setTimeout(() => void bootLenis(), 200);
     }
-    win.__haikaiLenis?.destroy();
-
-    const lenis = new Lenis({
-      lerp: 0.1,
-      smoothWheel: true,
-      anchors: true,
-    });
-
-    win.__haikaiLenis = lenis;
-
-    const raf = (time: number) => {
-      lenis.raf(time);
-      win.__haikaiLenisRaf = requestAnimationFrame(raf);
-    };
-    win.__haikaiLenisRaf = requestAnimationFrame(raf);
   }
 </script>
+
+<style is:global>
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+</style>

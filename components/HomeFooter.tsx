@@ -69,72 +69,16 @@ export default function HomeFooter({ newsletterSource = 'footer', locale = 'en' 
     <footer className="ht-footer" aria-label="HaikaiTech footer">
       <section className="ht-footer__capture" aria-labelledby="ht-footer-newsletter-title">
         {/* Fine hairline retro-futuristic Ligne Claire sky trajectory & horizon */}
-        <svg
+        <img
           className="ht-footer__orbits"
-          viewBox="0 0 1440 520"
-          fill="none"
+          src="/design/footer/orbits.svg"
+          width={1440}
+          height={520}
+          alt=""
           aria-hidden="true"
-        >
-          <path
-            d="M-60 402 C 310 264, 620 242, 980 296 C 1185 328, 1345 278, 1500 192"
-            stroke="#8AA9E6"
-            strokeOpacity="0.65"
-            strokeWidth="1"
-            strokeDasharray="5 6"
-          />
-          <path
-            d="M-40 444 C 280 330, 560 308, 890 352 C 1140 386, 1310 330, 1490 228"
-            stroke="#F4C5A3"
-            strokeOpacity="0.85"
-            strokeWidth="4.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M-40 442 C 280 328, 560 306, 890 350 C 1140 384, 1310 328, 1490 226"
-            stroke="#3B5B96"
-            strokeOpacity="0.55"
-            strokeWidth="0.85"
-          />
-          <path
-            d="M-40 446 C 280 332, 560 310, 890 354 C 1140 388, 1310 332, 1490 230"
-            stroke="#3B5B96"
-            strokeOpacity="0.55"
-            strokeWidth="0.85"
-          />
-          <path
-            d="M204 128 Q212 120 220 126 Q228 119 236 127"
-            stroke="#3B5B96"
-            strokeOpacity="0.7"
-            strokeWidth="1"
-            strokeLinecap="round"
-          />
-          <path
-            d="M238 146 Q244 140 250 145 Q256 140 262 146"
-            stroke="#3B5B96"
-            strokeOpacity="0.55"
-            strokeWidth="0.9"
-            strokeLinecap="round"
-          />
-          <circle
-            cx="1226"
-            cy="112"
-            r="13"
-            fill="#FADCC5"
-            stroke="#3B5B96"
-            strokeOpacity="0.7"
-            strokeWidth="0.9"
-          />
-          <ellipse
-            cx="1226"
-            cy="112"
-            rx="23"
-            ry="6"
-            transform="rotate(-22 1226 112)"
-            stroke="#3B5B96"
-            strokeOpacity="0.65"
-            strokeWidth="0.9"
-          />
-        </svg>
+          loading="lazy"
+          decoding="async"
+        />
 
         <div className="tines-container ht-footer__capture-inner">
           <div className="ht-footer__eyebrow">
@@ -228,43 +172,15 @@ export default function HomeFooter({ newsletterSource = 'footer', locale = 'en' 
                 </p>
                 <span className="ht-footer__left-pill">WhatsApp ↗</span>
               </div>
-              <svg
+              <img
                 className="ht-footer__left-art"
-                viewBox="0 0 280 156"
-                fill="none"
-              >
-                {/* Warm sunlight diagonal across studio wall */}
-                <polygon points="0,12 195,12 145,156 0,156" fill="#FBF3E8" />
-                {/* Heritage Penang louvered window frame */}
-                <rect x="18" y="8" width="96" height="82" rx="4" fill="#CBE5DA" stroke="#2D527A" strokeWidth="0.95" />
-                <rect x="26" y="16" width="36" height="66" fill="#FAF8F3" stroke="#2D527A" strokeWidth="0.85" />
-                <rect x="68" y="16" width="38" height="66" fill="#E3F1EC" stroke="#2D527A" strokeWidth="0.85" />
-                <line x1="72" y1="26" x2="102" y2="26" stroke="#2D527A" strokeWidth="0.75" />
-                <line x1="72" y1="36" x2="102" y2="36" stroke="#2D527A" strokeWidth="0.75" />
-                <line x1="72" y1="46" x2="102" y2="46" stroke="#2D527A" strokeWidth="0.75" />
-                <line x1="72" y1="56" x2="102" y2="56" stroke="#2D527A" strokeWidth="0.75" />
-                <line x1="72" y1="66" x2="102" y2="66" stroke="#2D527A" strokeWidth="0.75" />
-                {/* Sun circle visible through window */}
-                <circle cx="44" cy="34" r="9" fill="#FAD6BC" stroke="#2D527A" strokeWidth="0.85" />
-                {/* Studio desk plane */}
-                <rect x="0" y="106" width="280" height="50" fill="#DFECE7" stroke="#2D527A" strokeWidth="0.95" />
-                {/* Retro-futuristic drafting monitor on desk */}
-                <rect x="78" y="42" width="112" height="68" rx="6" fill="#FAF8F3" stroke="#2D527A" strokeWidth="1" />
-                <rect x="86" y="50" width="96" height="48" rx="3" fill="#E6EFFC" stroke="#2D527A" strokeWidth="0.85" />
-                <rect x="93" y="57" width="44" height="12" rx="2" fill="#9BB6F0" stroke="#2D527A" strokeWidth="0.75" />
-                <rect x="93" y="74" width="32" height="16" rx="2" fill="#FAD6BC" stroke="#2D527A" strokeWidth="0.75" />
-                <rect x="131" y="74" width="44" height="16" rx="2" fill="#CBE5DA" stroke="#2D527A" strokeWidth="0.75" />
-                <path d="M124 110 L144 110 L148 122 L120 122 Z" fill="#C4D8F8" stroke="#2D527A" strokeWidth="0.9" />
-                {/* Potted studio plant on left */}
-                <path d="M30 100 L52 100 L48 122 L34 122 Z" fill="#F2B491" stroke="#2D527A" strokeWidth="0.9" />
-                <path d="M41 100 C33 88, 22 86, 24 76 C33 78, 39 88, 41 100 Z" fill="#89C7B0" stroke="#2D527A" strokeWidth="0.85" />
-                <path d="M41 100 C49 86, 60 85, 58 74 C49 77, 43 87, 41 100 Z" fill="#A5D8C5" stroke="#2D527A" strokeWidth="0.85" />
-                {/* Kopi cup on right of desk */}
-                <rect x="198" y="102" width="18" height="18" rx="3" fill="#FAF8F3" stroke="#2D527A" strokeWidth="0.9" />
-                <path d="M216 106 C222 106, 222 115, 216 115" stroke="#2D527A" strokeWidth="0.9" />
-                <path d="M204 97 Q206 91 204 87" stroke="#2D527A" strokeWidth="0.8" strokeLinecap="round" />
-                <path d="M210 97 Q212 91 210 87" stroke="#2D527A" strokeWidth="0.8" strokeLinecap="round" />
-              </svg>
+                src="/design/footer/left-art.svg"
+                width={280}
+                height={156}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </div>
 
             {/* Panel 2: Editorial Ivory Invoice & Ledger Sheet */}
@@ -307,21 +223,15 @@ export default function HomeFooter({ newsletterSource = 'footer', locale = 'en' 
                 </div>
                 {/* Editorial Ligne Claire illustrated summary strip */}
                 <div className="ht-footer__mid-foot">
-                  <svg viewBox="0 0 216 68" fill="none" className="ht-footer__mid-art">
-                    <rect x="1" y="1" width="214" height="66" rx="8" fill="#EEF4FD" stroke="#7E9FD9" strokeWidth="0.9" />
-                    {/* Mini bar cadence */}
-                    <rect x="14" y="34" width="12" height="20" rx="2" fill="#C4D8F8" stroke="#3B5B96" strokeWidth="0.8" />
-                    <rect x="31" y="24" width="12" height="30" rx="2" fill="#9AB6F0" stroke="#3B5B96" strokeWidth="0.8" />
-                    <rect x="48" y="30" width="12" height="24" rx="2" fill="#FAD6BC" stroke="#3B5B96" strokeWidth="0.8" />
-                    <rect x="65" y="16" width="12" height="38" rx="2" fill="#89C7B0" stroke="#3B5B96" strokeWidth="0.8" />
-                    {/* Paper-plane export trajectory */}
-                    <path d="M88 42 C108 26, 130 22, 154 28" stroke="#3B5B96" strokeWidth="0.9" strokeDasharray="3 3" />
-                    <polygon points="154,28 142,22 145,32" fill="#FAD6BC" stroke="#3B5B96" strokeWidth="0.85" strokeLinejoin="round" />
-                    {/* Stamp seal badge */}
-                    <circle cx="184" cy="34" r="18" fill="#FAF8F3" stroke="#3B5B96" strokeWidth="0.9" />
-                    <circle cx="184" cy="34" r="13" stroke="#7E9FD9" strokeWidth="0.8" strokeDasharray="2 2" />
-                    <path d="M178 34 L182 38 L191 29" stroke="#116A54" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                  <img
+                    className="ht-footer__mid-art"
+                    src="/design/footer/mid-art.svg"
+                    width={216}
+                    height={68}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
               </div>
             </div>
@@ -346,62 +256,15 @@ export default function HomeFooter({ newsletterSource = 'footer', locale = 'en' 
             {/* Panel 3: Full-Bleed Editorial Ligne Claire Coastal Skyline & Guide Poster */}
             <div className="ht-footer__plate-right">
               {/* Full-bleed retro-futuristic Ligne Claire illustration canvas */}
-              <svg
+              <img
                 className="ht-footer__right-scene"
-                viewBox="0 0 520 330"
-                preserveAspectRatio="xMidYMax slice"
-                fill="none"
-              >
-                {/* Layered pastel apricot sunset sky */}
-                <rect width="520" height="330" fill="#FBE5D3" />
-                <rect y="0" width="520" height="148" fill="#FDF1E6" />
-                <circle cx="332" cy="86" r="34" fill="#F7C39F" stroke="#3B5B96" strokeWidth="0.9" />
-
-                {/* Distant cable-stayed Penang bridge silhouette */}
-                <path d="M22 246 L256 246" stroke="#3B5B96" strokeWidth="1" />
-                <path d="M98 246 L98 164 M98 172 L54 246 M98 172 L72 246 M98 172 L124 246 M98 172 L144 246" stroke="#6E8ECF" strokeWidth="0.85" />
-
-                {/* Periwinkle harbour water plane */}
-                <rect y="246" width="520" height="84" fill="#C4D7F7" stroke="#3B5B96" strokeWidth="1" />
-                <line x1="28" y1="268" x2="180" y2="268" stroke="#6E8ECF" strokeWidth="0.8" />
-                <line x1="210" y1="284" x2="352" y2="284" stroke="#6E8ECF" strokeWidth="0.8" />
-                <line x1="88" y1="302" x2="246" y2="302" stroke="#6E8ECF" strokeWidth="0.8" />
-
-                {/* Iconic tall isometric Ligne Claire tower */}
-                <polygon points="366,64 404,48 404,246 366,246" fill="#9CB8F0" stroke="#3B5B96" strokeWidth="1" strokeLinejoin="round" />
-                <polygon points="404,48 434,60 434,246 404,246" fill="#F2AE8A" stroke="#3B5B96" strokeWidth="1" strokeLinejoin="round" />
-                <line x1="378" y1="62" x2="378" y2="242" stroke="#3B5B96" strokeWidth="0.75" />
-                <line x1="391" y1="56" x2="391" y2="242" stroke="#3B5B96" strokeWidth="0.75" />
-                <line x1="419" y1="58" x2="419" y2="242" stroke="#3B5B96" strokeWidth="0.75" />
-
-                {/* Curved domed retro-futuristic tower */}
-                <path d="M298 246 L298 116 Q326 86 354 112 L354 246 Z" fill="#B5CBF5" stroke="#3B5B96" strokeWidth="1" />
-                <line x1="312" y1="108" x2="312" y2="242" stroke="#3B5B96" strokeWidth="0.75" />
-                <line x1="326" y1="102" x2="326" y2="242" stroke="#3B5B96" strokeWidth="0.75" />
-                <line x1="340" y1="106" x2="340" y2="242" stroke="#3B5B96" strokeWidth="0.75" />
-
-                {/* Warm mid-ground architectural block with lit studio windows */}
-                <rect x="234" y="168" width="76" height="78" fill="#E3EEFC" stroke="#3B5B96" strokeWidth="1" />
-                <rect x="244" y="180" width="22" height="11" fill="#FAD6BC" stroke="#3B5B96" strokeWidth="0.8" />
-                <rect x="274" y="180" width="24" height="11" fill="#FAF8F3" stroke="#3B5B96" strokeWidth="0.8" />
-                <rect x="244" y="199" width="22" height="11" fill="#FAF8F3" stroke="#3B5B96" strokeWidth="0.8" />
-                <rect x="274" y="199" width="24" height="11" fill="#FAD6BC" stroke="#3B5B96" strokeWidth="0.8" />
-                <rect x="244" y="218" width="54" height="12" fill="#CBE5DA" stroke="#3B5B96" strokeWidth="0.8" />
-
-                {/* Sweeping retro-futuristic golden sky-ribbon */}
-                <path d="M-10 232 C 138 186, 286 154, 530 108" stroke="#F7D694" strokeWidth="6" strokeLinecap="round" />
-                <path d="M-10 229.4 C 138 183.4, 286 151.4, 530 105.4" stroke="#3B5B96" strokeWidth="0.9" />
-                <path d="M-10 234.6 C 138 188.6, 286 156.6, 530 110.6" stroke="#3B5B96" strokeWidth="0.9" />
-
-                {/* Harbour pier & ferry boat */}
-                <path d="M168 274 L218 274 L212 286 L174 286 Z" fill="#FAF8F3" stroke="#3B5B96" strokeWidth="0.95" strokeLinejoin="round" />
-                <rect x="184" y="264" width="20" height="10" rx="2" fill="#F2AE8A" stroke="#3B5B96" strokeWidth="0.85" />
-                <path d="M276 266 L342 266 L336 274 L276 274 Z" fill="#E3EEFC" stroke="#3B5B96" strokeWidth="0.9" />
-
-                {/* Minimalist Ligne Claire gulls */}
-                <path d="M258 92 Q265 86 272 91 Q279 85 286 91" stroke="#3B5B96" strokeWidth="1" strokeLinecap="round" />
-                <path d="M286 76 Q291 71 296 75 Q301 71 306 75" stroke="#3B5B96" strokeWidth="0.9" strokeLinecap="round" />
-              </svg>
+                src="/design/footer/right-scene.svg"
+                width={520}
+                height={330}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
 
               <div className="ht-footer__right-bar">
                 <span className="ht-footer__right-brand">HAIKAITECH / 2026 GUIDE</span>

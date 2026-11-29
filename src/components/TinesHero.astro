@@ -5,7 +5,6 @@ import ToyboxShowcaseIsland from '../../components/ToyboxShowcaseIsland';
 import penangToyboxCollage from '../assets/hero/penang-toybox-collage.webp';
 
 import avsbinaSrc from '../assets/projects/avsbina.webp';
-import fuzzfloorSrc from '../assets/projects/fuzzfloor.webp';
 import fuzzfloorMobileSrc from '../assets/projects/fuzzfloor-mobile.png';
 import medinSrc from '../assets/projects/medin-fragrances.webp';
 import adyumrahSrc from '../assets/projects/adyumrah-current.png';
@@ -13,7 +12,6 @@ import mzeSrc from '../assets/projects/mze-workforce-demo.png';
 import aaBurgerSrc from '../assets/projects/aaburger-kiosk-desktop.png';
 import aaBurgerMobileSrc from '../assets/hero/aa-burger-order-screen.webp';
 import hawkerrewardsSrc from '../assets/projects/hawkerrewards.webp';
-import atoneSrc from '../assets/projects/atone.webp';
 
 import avsLogo from '../assets/logos/avsbina-logo.png';
 import adyUmrahLogo from '../assets/logos/adyumrah-logo.png';
@@ -35,7 +33,6 @@ const isBm = locale === 'bm';
 
 const [
   avsbinaOpt,
-  fuzzfloorOpt,
   fuzzfloorMobileOpt,
   medinOpt,
   adyumrahOpt,
@@ -43,10 +40,8 @@ const [
   aaBurgerOpt,
   aaBurgerMobileOpt,
   hawkerrewardsOpt,
-  atoneOpt,
 ] = await Promise.all([
   getImage({ src: avsbinaSrc, width: 760, format: 'webp' }),
-  getImage({ src: fuzzfloorSrc, width: 760, format: 'webp' }),
   getImage({ src: fuzzfloorMobileSrc, width: 380, format: 'webp' }),
   getImage({ src: medinSrc, width: 760, format: 'webp' }),
   getImage({ src: adyumrahSrc, width: 520, format: 'webp' }),
@@ -54,20 +49,23 @@ const [
   getImage({ src: aaBurgerSrc, width: 760, format: 'webp' }),
   getImage({ src: aaBurgerMobileSrc, width: 380, format: 'webp' }),
   getImage({ src: hawkerrewardsSrc, width: 520, format: 'webp' }),
-  getImage({ src: atoneSrc, width: 520, format: 'webp' }),
 ]);
 
+const toAsset = (opt: Awaited<ReturnType<typeof getImage>>) => ({
+  src: opt.src,
+  width: Number(opt.attributes.width) || 760,
+  height: Number(opt.attributes.height) || 475,
+});
+
 const showcaseImages = {
-  avsbina: avsbinaOpt.src,
-  fuzzfloor: fuzzfloorOpt.src,
-  fuzzfloorMobile: fuzzfloorMobileOpt.src,
-  medin: medinOpt.src,
-  adyumrah: adyumrahOpt.src,
-  mze: mzeOpt.src,
-  aaBurger: aaBurgerOpt.src,
-  aaBurgerMobile: aaBurgerMobileOpt.src,
-  hawkerrewards: hawkerrewardsOpt.src,
-  atone: atoneOpt.src,
+  avsbina: toAsset(avsbinaOpt),
+  fuzzfloorMobile: toAsset(fuzzfloorMobileOpt),
+  medin: toAsset(medinOpt),
+  adyumrah: toAsset(adyumrahOpt),
+  mze: toAsset(mzeOpt),
+  aaBurger: toAsset(aaBurgerOpt),
+  aaBurgerMobile: toAsset(aaBurgerMobileOpt),
+  hawkerrewards: toAsset(hawkerrewardsOpt),
 };
 
 const clientLogos = [
@@ -110,6 +108,9 @@ const whatsappHref = 'https://wa.me/60147533499?text=' + encodeURIComponent(copy
 ---
 
 <section class="tines-hero" id="home" aria-labelledby="tines-hero-title" tabindex="-1">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/onest-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
+  <link rel="preload" as="image" href={showcaseImages.avsbina.src} fetchpriority="high" />
   <div class="tines-hero__inner">
     <!-- Soft Clay Split Announcement Pill -->
     <a class="tines-split-pill" href="#workbench-playground" data-hero-enter>
@@ -192,7 +193,7 @@ const whatsappHref = 'https://wa.me/60147533499?text=' + encodeURIComponent(copy
                   format="webp"
                   quality={85}
                   alt=""
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                 />
               </span>
@@ -228,6 +229,8 @@ const whatsappHref = 'https://wa.me/60147533499?text=' + encodeURIComponent(copy
           aria-hidden="true"
           width={360}
           loading="eager"
+          decoding="async"
+          fetchpriority="low"
         />
       </div>
 
@@ -235,58 +238,52 @@ const whatsappHref = 'https://wa.me/60147533499?text=' + encodeURIComponent(copy
         <PenangBottomLeftCollage class="tines-wb__collage" />
       </div>
 
-      <ToyboxShowcaseIsland client:load locale={locale} images={showcaseImages} />
+      <ToyboxShowcaseIsland client:idle locale={locale} images={showcaseImages} />
     </div>
   </div>
 </section>
 
 <script>
-  import { animate, scroll, stagger } from 'motion';
-
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const heroSection = document.querySelector<HTMLElement>('#home');
 
   if (!reduced && heroSection) {
-    const enterNodes = heroSection.querySelectorAll('[data-hero-enter]');
-    if (enterNodes.length) {
-      animate(
-        enterNodes,
-        { opacity: [0.01, 1], y: [14, 0] },
-        {
-          duration: 0.48,
-          delay: stagger(0.055),
-          ease: [0.16, 1, 0.3, 1],
+    const layers: Array<{ el: HTMLElement | null; from: number; to: number }> = [
+      { el: heroSection.querySelector<HTMLElement>('[data-hero-shophouse]'), from: 0, to: -18 },
+      { el: heroSection.querySelector<HTMLElement>('[data-hero-collage]'), from: -6, to: 22 },
+      { el: heroSection.querySelector<HTMLElement>('[data-hero-collage-left]'), from: 14, to: -18 },
+    ];
+    const active = layers.filter((item): item is { el: HTMLElement; from: number; to: number } => Boolean(item.el));
+
+    if (active.length) {
+      let rafId = 0;
+      const updateParallax = () => {
+        rafId = 0;
+        const rect = heroSection.getBoundingClientRect();
+        const height = Math.max(rect.height, 1);
+        const progress = Math.min(Math.max(-rect.top / height, 0), 1);
+        for (const item of active) {
+          const y = item.from + (item.to - item.from) * progress;
+          item.el.style.setProperty('--hero-py', `${y.toFixed(1)}px`);
         }
+      };
+
+      const scheduleParallax = () => {
+        if (!rafId) rafId = window.requestAnimationFrame(updateParallax);
+      };
+
+      updateParallax();
+      window.addEventListener('scroll', scheduleParallax, { passive: true });
+      window.addEventListener('resize', scheduleParallax, { passive: true });
+      document.addEventListener(
+        'astro:before-swap',
+        () => {
+          if (rafId) window.cancelAnimationFrame(rafId);
+          window.removeEventListener('scroll', scheduleParallax);
+          window.removeEventListener('resize', scheduleParallax);
+        },
+        { once: true }
       );
-    }
-
-    const shophouse = heroSection.querySelector<HTMLElement>('[data-hero-shophouse]');
-    if (shophouse) {
-      animate(
-        shophouse,
-        { opacity: [0.01, 1], y: [16, 0], rotate: [-2, 0] },
-        { duration: 0.56, delay: 0.08, ease: [0.16, 1, 0.3, 1] }
-      );
-      scroll(animate(shophouse, { y: [0, -18] }), {
-        target: heroSection,
-        offset: ['start start', 'end start'],
-      });
-    }
-
-    const collage = heroSection.querySelector<HTMLElement>('[data-hero-collage]');
-    if (collage) {
-      scroll(animate(collage, { y: [-6, 22] }), {
-        target: heroSection,
-        offset: ['start start', 'end start'],
-      });
-    }
-
-    const collageLeft = heroSection.querySelector<HTMLElement>('[data-hero-collage-left]');
-    if (collageLeft) {
-      scroll(animate(collageLeft, { y: [14, -18] }), {
-        target: heroSection,
-        offset: ['start start', 'end start'],
-      });
     }
   }
 </script>

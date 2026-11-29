@@ -2,17 +2,21 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { track } from './track';
 
+export interface ShowcaseImageAsset {
+  src: string;
+  width: number;
+  height: number;
+}
+
 export interface ShowcaseImages {
-  avsbina: string;
-  fuzzfloor: string;
-  fuzzfloorMobile: string;
-  medin: string;
-  adyumrah: string;
-  mze: string;
-  aaBurger: string;
-  aaBurgerMobile: string;
-  hawkerrewards: string;
-  atone: string;
+  avsbina: ShowcaseImageAsset;
+  fuzzfloorMobile: ShowcaseImageAsset;
+  medin: ShowcaseImageAsset;
+  adyumrah: ShowcaseImageAsset;
+  mze: ShowcaseImageAsset;
+  aaBurger: ShowcaseImageAsset;
+  aaBurgerMobile: ShowcaseImageAsset;
+  hawkerrewards: ShowcaseImageAsset;
 }
 
 interface Props {
@@ -529,8 +533,12 @@ export default function ToyboxShowcaseIsland({ locale = 'en', images }: Props) {
                         </div>
                         <div className="toybox-clay-viewport">
                           <motion.img
-                            src={images.avsbina}
+                            src={images.avsbina.src}
+                            width={images.avsbina.width}
+                            height={images.avsbina.height}
                             alt="AVS Design & Construction 3D consultation website"
+                            fetchPriority="high"
+                            decoding="async"
                             animate={reducedMotion ? undefined : { y: ['0%', '-8%', '0%'] }}
                             transition={{ duration: 6.5, ease: 'easeInOut', repeat: Infinity }}
                           />
@@ -549,7 +557,13 @@ export default function ToyboxShowcaseIsland({ locale = 'en', images }: Props) {
                           transition={{ duration: 0.42, delay: 0.08, ease: EASE_OUT_EXPO }}
                         >
                           <span className="toybox-clay-speaker" aria-hidden="true" />
-                          <img src={images.fuzzfloorMobile} alt="Fuzzfloor mobile SEO storefront" />
+                          <img
+                            src={images.fuzzfloorMobile.src}
+                            width={images.fuzzfloorMobile.width}
+                            height={images.fuzzfloorMobile.height}
+                            alt="Fuzzfloor mobile SEO storefront"
+                            decoding="async"
+                          />
                         </motion.a>
 
                         <motion.div
@@ -592,8 +606,12 @@ export default function ToyboxShowcaseIsland({ locale = 'en', images }: Props) {
                         </div>
                         <div className="toybox-clay-viewport">
                           <motion.img
-                            src={images.medin}
+                            src={images.medin.src}
+                            width={images.medin.width}
+                            height={images.medin.height}
                             alt="Médin Fragrances online store"
+                            loading="lazy"
+                            decoding="async"
                             animate={reducedMotion ? undefined : { y: ['0%', '-9%', '0%'] }}
                             transition={{ duration: 6.5, ease: 'easeInOut', repeat: Infinity }}
                           />
@@ -610,7 +628,14 @@ export default function ToyboxShowcaseIsland({ locale = 'en', images }: Props) {
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.38, delay: 0.08, ease: EASE_OUT_EXPO }}
                         >
-                          <img src={images.adyumrah} alt="Ady Umrah package catalogue" />
+                          <img
+                            src={images.adyumrah.src}
+                            width={images.adyumrah.width}
+                            height={images.adyumrah.height}
+                            alt="Ady Umrah package catalogue"
+                            loading="lazy"
+                            decoding="async"
+                          />
                           <span>adyumrahajj.com</span>
                         </motion.a>
 
@@ -660,8 +685,12 @@ export default function ToyboxShowcaseIsland({ locale = 'en', images }: Props) {
                         </div>
                         <div className="toybox-clay-viewport">
                           <motion.img
-                            src={images.mze}
+                            src={images.mze.src}
+                            width={images.mze.width}
+                            height={images.mze.height}
                             alt="MZE Workforce System dashboard"
+                            loading="lazy"
+                            decoding="async"
                             animate={reducedMotion ? undefined : { y: ['0%', '-7%', '0%'] }}
                             transition={{ duration: 6.5, ease: 'easeInOut', repeat: Infinity }}
                           />
@@ -717,7 +746,14 @@ export default function ToyboxShowcaseIsland({ locale = 'en', images }: Props) {
                           <span>aaburger.haikaitech.my</span>
                         </div>
                         <div className="toybox-clay-viewport">
-                          <img src={images.aaBurger} alt="AA Burger Ordering Kiosk desktop screen" />
+                          <img
+                            src={images.aaBurger.src}
+                            width={images.aaBurger.width}
+                            height={images.aaBurger.height}
+                            alt="AA Burger Ordering Kiosk desktop screen"
+                            loading="lazy"
+                            decoding="async"
+                          />
                         </div>
                       </motion.a>
 
@@ -734,7 +770,14 @@ export default function ToyboxShowcaseIsland({ locale = 'en', images }: Props) {
                             transition={{ duration: 0.4, delay: 0.06, ease: EASE_OUT_EXPO }}
                           >
                             <span className="toybox-clay-speaker" aria-hidden="true" />
-                            <img src={images.aaBurgerMobile} alt="AA Burger Kiosk mobile ordering screen" />
+                            <img
+                              src={images.aaBurgerMobile.src}
+                              width={images.aaBurgerMobile.width}
+                              height={images.aaBurgerMobile.height}
+                              alt="AA Burger Kiosk mobile ordering screen"
+                              loading="lazy"
+                              decoding="async"
+                            />
                           </motion.a>
 
                           <motion.a
@@ -746,7 +789,14 @@ export default function ToyboxShowcaseIsland({ locale = 'en', images }: Props) {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.38, delay: 0.12, ease: EASE_OUT_EXPO }}
                           >
-                            <img src={images.hawkerrewards} alt="HawkerRewards interactive loyalty game demo" />
+                            <img
+                              src={images.hawkerrewards.src}
+                              width={images.hawkerrewards.width}
+                              height={images.hawkerrewards.height}
+                              alt="HawkerRewards interactive loyalty game demo"
+                              loading="lazy"
+                              decoding="async"
+                            />
                             <span>hawkerrewards.pages.dev</span>
                           </motion.a>
                         </div>

@@ -4,7 +4,7 @@ import TinesNav from '../components/TinesNav.astro';
 import TinesHero from '../components/TinesHero.astro';
 import TinesEditorialAndPillars from '../components/TinesEditorialAndPillars.astro';
 import TinesBentoAndProof from '../components/TinesBentoAndProof.astro';
-import '../styles/workbench.css';
+import '../styles/insights-notebook.css';
 import '../styles/tines-home.css';
 import SelectedWorkSection from '../components/SelectedWorkSection.astro';
 import IntegrationsHub from '../components/IntegrationsHub.astro';
@@ -42,12 +42,12 @@ const blogPosts = (await getPublicPosts())
       <OwnProducts posts={blogPosts.slice(0, 3)} />
       <InsightsNotebook posts={blogPosts} />
       <HomeFaq />
-      <div id="start" class="scroll-mt-28"><ContactSection client:load /></div>
+      <div id="start" class="scroll-mt-28"><ContactSection client:visible={{ rootMargin: '350px' }} /></div>
     </main>
 
-    <HomeFooter client:load />
+    <HomeFooter client:visible={{ rootMargin: '350px' }} />
 
-    <StickyBooking client:load />
+    <StickyBooking client:idle />
     <LenisScroll />
   </div>
 </BaseLayout>

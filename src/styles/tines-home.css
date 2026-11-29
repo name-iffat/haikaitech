@@ -1,4 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,600&display=swap');
+@font-face {
+  font-family: 'Onest';
+  src: url('/fonts/onest-latin.woff2') format('woff2');
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('/fonts/source-serif-4-latin.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('/fonts/source-serif-4-italic-latin.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+body:has(.tines-home) .paper-texture {
+  display: none;
+}
 
 /* HaikaiTech Concept B ("Penang Editorial Craft & Live Project Desk") in Official HaikaiTech Logo Palette */
 .tines-home {
@@ -809,12 +835,48 @@
   align-items: center;
   justify-content: center;
 }
+[data-hero-enter] {
+  animation: tines-hero-enter 440ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.tines-hero__title[data-hero-enter] {
+  animation-delay: 45ms;
+}
+.tines-hero__subtitle[data-hero-enter] {
+  animation-delay: 90ms;
+}
+.tines-marquee[data-hero-enter] {
+  animation-delay: 135ms;
+}
+.tines-hero__actions[data-hero-enter] {
+  animation-delay: 180ms;
+}
+@keyframes tines-hero-enter {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes tines-hero-shophouse-in {
+  from {
+    opacity: 0.01;
+    transform: translateY(16px) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
 .tines-hero__shophouse-anchor {
   position: absolute;
   left: -196px;
   top: -18px;
   width: 170px;
   pointer-events: none;
+  translate: 0 var(--hero-py, 0px);
+  animation: tines-hero-shophouse-in 560ms cubic-bezier(0.16, 1, 0.3, 1) 80ms backwards;
 }
 .tines-hero__koji-mascot {
   width: 100%;
@@ -990,6 +1052,7 @@ a.tines-logo-item:focus-visible {
   width: 306px;
   z-index: 0;
   pointer-events: none;
+  translate: 0 var(--hero-py, 0px);
 }
 .tines-wb__collage-left-anchor {
   position: absolute;
@@ -998,6 +1061,7 @@ a.tines-logo-item:focus-visible {
   width: 300px;
   z-index: 0;
   pointer-events: none;
+  translate: 0 var(--hero-py, 0px);
 }
 .tines-wb__collage {
   width: 100%;
@@ -2286,16 +2350,28 @@ a.tines-logo-item:focus-visible {
   width: 36px;
   height: 36px;
   border-radius: 999px;
+  border: 1px solid rgba(19, 104, 230, 0.18);
   background: rgba(219, 234, 254, 0.85);
   display: grid;
   place-items: center;
   font: 600 11px/1 var(--tines-mono);
   letter-spacing: 0.08em;
   color: #1E3A8A;
+  animation: tines-bento-pulse 1.6s ease-in-out infinite;
   transition: opacity 180ms ease;
+}
+@keyframes tines-bento-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 .tines-bento__icon.is-ready .tines-bento__icon-fallback {
   opacity: 0;
+  animation: none;
   pointer-events: none;
 }
 .tines-bento__lottie {
@@ -2543,8 +2619,11 @@ a.tines-logo-item:focus-visible {
   max-width: 640px;
   margin: 0 auto;
 }
-.ht-work__crest {
+.ht-work__crest,
+.ht-work__illustration {
   display: block;
+  max-width: 100%;
+  height: auto;
   margin: 0 auto 20px;
 }
 .ht-work__title {
@@ -4639,6 +4718,9 @@ a.tines-logo-item:focus-visible {
     animation: none;
     display: none;
   }
+  [data-hero-enter],
+  .tines-hero__shophouse-anchor,
+  .tines-bento__icon-fallback,
   .tines-hero__koji-mascot,
   .tines-hero__koji-accents,
   .koji-scene__clouds,
@@ -6260,6 +6342,8 @@ a.tines-logo-item:focus-visible {
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
   display: block;
   pointer-events: none;
 }

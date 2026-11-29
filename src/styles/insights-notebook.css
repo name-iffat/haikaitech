@@ -1,0 +1,719 @@
+/* Scoped Insights Notebook styles extracted from workbench.css for Tines homepages */
+.workbench.wb-insights {
+  --wb-paper: #fdfbf7;
+  --wb-ink: #16202a;
+  --wb-blue: #1e3a8a;
+  --wb-tape: #f4d35e;
+  --wb-mint: #0f9f75;
+  --wb-line: #d7dce2;
+  --wb-grid: #cbd5e1;
+  --wb-white: #ffffff;
+  color: var(--wb-ink);
+  font-family: 'Onest', Inter, Arial, sans-serif;
+}
+
+.wb-insights .wb-eyebrow {
+  font: 500 13px/1.6 'JetBrains Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wb-blue);
+  margin: 0;
+}
+
+.wb-insights {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 56px 64px 72px;
+  border-top: 1px solid var(--wb-line);
+}
+.wb-insights-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.wb-insights-head > a {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 24px;
+  color: var(--wb-ink);
+  font: 500 12px/1.5 'JetBrains Mono', monospace;
+}
+.wb-notebook {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  perspective: 1800px;
+  touch-action: pan-y;
+  border: 1px solid var(--wb-line);
+  border-radius: 4px 16px 16px 4px;
+  background: var(--wb-white);
+  box-shadow:
+    4px 5px 0 var(--wb-paper),
+    5px 6px 0 var(--wb-line),
+    8px 9px 0 var(--wb-paper),
+    9px 10px 0 var(--wb-line);
+}
+.wb-notebook-page {
+  min-width: 0;
+  padding: 40px 48px 28px;
+}
+.wb-notebook-left-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 738px;
+  isolation: isolate;
+  border-right: 2px solid var(--wb-line);
+  background: var(--wb-white);
+}
+.wb-notebook-left-stage::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 28px;
+  z-index: 5;
+  background: linear-gradient(to left, rgb(22 32 42 / 0.04), transparent);
+  content: '';
+  pointer-events: none;
+}
+.wb-notebook-left-stage::after {
+  position: absolute;
+  z-index: 6;
+  top: 32px;
+  right: -7px;
+  bottom: 32px;
+  width: 12px;
+  background: repeating-linear-gradient(to bottom, var(--wb-ink) 0 3px, transparent 3px 36px);
+  content: '';
+  pointer-events: none;
+}
+.wb-notebook-contents {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--wb-white);
+}
+.wb-notebook-label {
+  margin: 0;
+  color: var(--wb-blue);
+  font: 500 11px/1.6 'JetBrains Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.wb-notebook-contents h2 {
+  margin: 20px 0 16px;
+  font: 76px/0.95 'Patrick Hand', cursive;
+  letter-spacing: -0.03em;
+  transform: rotate(-3deg);
+}
+.wb-notebook-intro {
+  max-width: 34ch;
+  margin: 0 0 28px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wb-notebook-language {
+  margin: -12px 0 20px;
+  color: var(--wb-blue);
+  font: 500 10px/1.5 'JetBrains Mono', monospace;
+  letter-spacing: 0.04em;
+}
+.wb-notebook-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--wb-line);
+  list-style: none;
+}
+.wb-notebook-list li {
+  border-bottom: 1px solid var(--wb-line);
+}
+.wb-notebook-list a {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  padding: 18px 0;
+  color: var(--wb-ink);
+}
+.wb-notebook-list a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.wb-notebook-index {
+  color: var(--wb-blue);
+  font: 500 11px/1.6 'JetBrains Mono', monospace;
+}
+.wb-notebook-list strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+.wb-notebook-list small {
+  display: block;
+  margin-top: 8px;
+  color: var(--wb-blue);
+  font: 500 10px/1.5 'JetBrains Mono', monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.wb-notebook-page footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28px;
+  color: var(--wb-blue);
+  font: 500 10px/1.6 'JetBrains Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.wb-notebook-contents footer {
+  margin-top: auto;
+}
+.wb-notebook-left-leaf {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+  background-color: var(--wb-white);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--wb-line) 31px 32px);
+  background-position: 0 18px;
+  opacity: 0;
+  transform: rotateY(2deg) translateX(2%);
+  transform-origin: right center;
+}
+.wb-notebook-left-leaf.is-active {
+  z-index: 1;
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.wb-notebook-left-leaf.is-revealing {
+  z-index: 3;
+  visibility: visible;
+  animation: wb-notebook-left-reveal 380ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.wb-notebook-left-leaf.is-retiring,
+.wb-notebook-contents.is-retiring {
+  z-index: 2;
+  animation: wb-notebook-left-retire 380ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.wb-notebook-left-note {
+  margin: 24px 0 18px;
+  padding: 4px 0;
+  background: var(--wb-white);
+  color: var(--wb-blue);
+  font: 25px/1.15 'Patrick Hand', cursive;
+  transform: rotate(-3deg);
+}
+.wb-notebook-left-leaf h3 {
+  max-width: 17ch;
+  margin: 0 0 20px;
+  padding: 8px 0;
+  background: var(--wb-white);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+.wb-notebook-left-leaf > p:last-of-type {
+  max-width: 34ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 32px;
+}
+.wb-notebook-left-leaf footer {
+  margin-top: auto;
+  padding: 4px 0;
+  background: var(--wb-white);
+}
+.wb-notebook-feature {
+  position: relative;
+  display: flex;
+  overflow: visible;
+  flex-direction: column;
+  padding-left: 48px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--wb-line) 31px 32px);
+  background-position: 0 18px;
+}
+.wb-notebook-feature::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 28px;
+  border-left: 1px solid var(--wb-line);
+  content: '';
+}
+.wb-notebook-feature::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  z-index: 5;
+  background: linear-gradient(to right, rgb(22 32 42 / 0.05), transparent);
+  content: '';
+  pointer-events: none;
+}
+.wb-notebook-bookmark {
+  position: absolute;
+  top: -12px;
+  right: 32px;
+  width: 32px;
+  height: 64px;
+  background: var(--wb-tape);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%);
+}
+.wb-notebook-stage {
+  position: relative;
+  flex: 1;
+  min-height: 610px;
+}
+.wb-notebook-leaf {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+  background: transparent;
+  opacity: 0;
+  transform: rotateY(88deg);
+  transform-origin: left center;
+  transition:
+    transform 200ms cubic-bezier(0, 0, 0.2, 1),
+    opacity 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+.wb-notebook-leaf.is-active {
+  z-index: 1;
+  visibility: visible;
+  opacity: 1;
+  transform: rotateY(0);
+}
+.wb-notebook-leaf.is-entering {
+  visibility: visible;
+  opacity: 0;
+  transform: rotateY(88deg);
+}
+.wb-notebook-leaf.is-leaving {
+  z-index: 2;
+  visibility: visible;
+  opacity: 0;
+  transform: rotateY(-88deg);
+}
+.wb-notebook-leaf.is-underneath {
+  z-index: 1;
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.wb-notebook-leaf.is-turning-forward,
+.wb-notebook-leaf.is-turning-back {
+  z-index: 4;
+  visibility: visible;
+  background-color: var(--wb-white);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--wb-line) 31px 32px);
+  background-position: 0 18px;
+  backface-visibility: hidden;
+}
+.wb-notebook-leaf.is-turning-forward {
+  transform-origin: left center;
+  animation: wb-notebook-turn-left 380ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.wb-notebook-leaf.is-turning-back {
+  transform-origin: right center;
+  animation: wb-notebook-turn-right 380ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.wb-notebook-leaf:not(.is-active):not(.is-turning-forward):not(.is-turning-back):not(.is-underneath),
+.wb-notebook-left-leaf:not(.is-active):not(.is-revealing):not(.is-retiring) {
+  contain: layout paint;
+}
+.wb-notebook-leaf.is-turning-forward,
+.wb-notebook-leaf.is-turning-back,
+.wb-notebook-left-leaf.is-revealing,
+.wb-notebook-left-leaf.is-retiring,
+.wb-notebook-contents.is-retiring {
+  will-change: transform, opacity;
+}
+.wb-notebook-feature .wb-notebook-label {
+  display: inline-block;
+  width: fit-content;
+  padding-right: 12px;
+  background: var(--wb-white);
+}
+.wb-notebook-note {
+  margin: 24px 0 16px;
+  padding: 4px 0;
+  background: var(--wb-white);
+  color: var(--wb-blue);
+  font: 27px/1.2 'Patrick Hand', cursive;
+  transform: rotate(-3deg);
+}
+.wb-notebook-contents h2,
+.wb-notebook-feature h3,
+.wb-notebook-list strong,
+.wb-notebook-list small,
+.wb-notebook-description,
+.wb-notebook-topics,
+.wb-notebook-page footer span {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.wb-notebook-feature h3 {
+  max-width: 17ch;
+  margin: 16px 0 24px;
+  padding: 8px 0;
+  background: var(--wb-white);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+.wb-notebook-description {
+  max-width: 35ch;
+  margin: 0 0 24px;
+  font-size: 17px;
+  line-height: 32px;
+}
+.wb-notebook-topics {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  font: 22px/32px 'Patrick Hand', cursive;
+}
+.wb-notebook-topics li::before {
+  color: var(--wb-blue);
+  content: '↳ ';
+}
+.wb-notebook-read {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 32px;
+  padding: 0 8px;
+  border-bottom: 2px solid var(--wb-ink);
+  background: var(--wb-white);
+  color: var(--wb-ink);
+  font: 500 12px/1.5 'JetBrains Mono', monospace;
+}
+.wb-notebook-feature footer {
+  margin-top: auto;
+  padding: 4px 0;
+  background: var(--wb-white);
+}
+.wb-notebook-controls {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  pointer-events: none;
+}
+.wb-notebook-controls button {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  min-height: 48px;
+  place-items: center;
+  border: 1px solid var(--wb-line);
+  background: var(--wb-white);
+  color: var(--wb-ink);
+  cursor: pointer;
+  pointer-events: auto;
+  font: 500 11px/1.5 'JetBrains Mono', monospace;
+  transform: translateY(-50%);
+  transition:
+    background-color 120ms ease-out,
+    color 120ms ease-out,
+    transform 120ms ease-out;
+}
+.wb-notebook-controls button:hover:not(:disabled) {
+  background: var(--wb-ink);
+  color: var(--wb-white);
+}
+.wb-notebook-controls button[data-notebook-previous] {
+  left: 0;
+}
+.wb-notebook-controls button[data-notebook-next] {
+  right: 0;
+  padding: 0;
+}
+.wb-notebook-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.wb-notebook-controls button:focus-visible {
+  outline: 2px solid var(--wb-blue);
+  outline-offset: 4px;
+}
+.wb-notebook-controls span {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  padding: 3px 8px;
+  background: var(--wb-white);
+  color: var(--wb-blue);
+  font: 500 10px/1.5 'JetBrains Mono', monospace;
+  letter-spacing: 0.08em;
+  transform: translateX(-50%);
+}
+.wb-insights :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--wb-blue);
+  outline-offset: 5px;
+}
+
+@media (max-width: 1199px) {
+  .wb-insights {
+    padding-inline: 32px;
+  }
+}
+
+@keyframes wb-notebook-turn-left {
+  0% {
+    opacity: 1;
+    transform: rotateY(0) translateX(0);
+    box-shadow: 0 4px 12px rgb(22 32 42 / 0.04);
+  }
+  48% {
+    opacity: 0.96;
+    transform: rotateY(-88deg) translateX(-18%);
+    box-shadow: -18px 8px 26px rgb(22 32 42 / 0.15);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(-178deg) translateX(-104%);
+    box-shadow: 0 0 0 rgb(22 32 42 / 0);
+  }
+}
+@keyframes wb-notebook-turn-right {
+  0% {
+    opacity: 1;
+    transform: rotateY(0) translateX(0);
+    box-shadow: 0 4px 12px rgb(22 32 42 / 0.04);
+  }
+  48% {
+    opacity: 0.96;
+    transform: rotateY(88deg) translateX(18%);
+    box-shadow: 18px 8px 26px rgb(22 32 42 / 0.15);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(178deg) translateX(104%);
+    box-shadow: 0 0 0 rgb(22 32 42 / 0);
+  }
+}
+@keyframes wb-notebook-left-reveal {
+  0%,
+  45% {
+    opacity: 0;
+    transform: rotateY(3deg) translateX(3%);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wb-notebook-left-retire {
+  0%,
+  45% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(-2deg) translateX(-2%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-notebook-controls button,
+  .wb-notebook-leaf {
+    transition: none;
+  }
+  .wb-notebook-leaf.is-turning-forward,
+  .wb-notebook-leaf.is-turning-back,
+  .wb-notebook-left-leaf.is-revealing,
+  .wb-notebook-left-leaf.is-retiring,
+  .wb-notebook-contents.is-retiring {
+    animation: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .wb-insights {
+    max-width: 700px;
+    padding-top: 48px;
+  }
+  .wb-notebook {
+    grid-template-columns: 1fr;
+    overflow: hidden;
+  }
+  .wb-notebook-page {
+    padding: 28px 24px 20px;
+  }
+  .wb-notebook-left-stage {
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+  .wb-notebook-left-stage::before,
+  .wb-notebook-left-stage::after,
+  .wb-notebook-feature::after {
+    display: none;
+  }
+  .wb-notebook-contents {
+    position: relative;
+    min-height: 0;
+  }
+  .wb-notebook-left-leaf {
+    display: none;
+  }
+  .wb-notebook-feature {
+    display: none;
+    padding-top: 32px;
+    padding-inline: 24px;
+    padding-left: 36px;
+  }
+  .wb-notebook-feature::before {
+    left: 16px;
+  }
+  .wb-notebook.is-mobile-reading .wb-notebook-left-stage {
+    display: none;
+  }
+  .wb-notebook.is-mobile-reading .wb-notebook-feature {
+    display: flex;
+  }
+  .wb-notebook-stage {
+    min-height: 0;
+    position: relative;
+  }
+  .wb-notebook-leaf {
+    position: absolute;
+    inset: 0;
+    min-height: 100%;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .wb-notebook-leaf.is-active {
+    position: relative;
+    inset: auto;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .wb-notebook-controls {
+    position: relative;
+    inset: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-top: 1px solid var(--wb-line);
+    background: var(--wb-white);
+    pointer-events: auto;
+    z-index: 10;
+  }
+  .wb-notebook-controls button {
+    position: static;
+    transform: none;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+  .wb-notebook-controls span {
+    position: static;
+    transform: none;
+    background: transparent;
+    padding: 0;
+  }
+}
+
+@media (max-width: 479px) {
+  .wb-insights {
+    padding: 40px 16px 56px;
+  }
+  .wb-insights-head {
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+  .wb-insights .wb-eyebrow {
+    max-width: 29ch;
+    font-size: 11px;
+  }
+  .wb-insights-head .wb-eyebrow {
+    max-width: 16ch;
+  }
+  .wb-insights-head > a {
+    gap: 8px;
+    font-size: 11px;
+  }
+  .wb-notebook-page {
+    padding: 24px 18px 18px;
+  }
+  .wb-notebook-contents h2 {
+    font-size: clamp(44px, 13vw, 56px);
+    margin: 16px 0 12px;
+  }
+  .wb-notebook-intro {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  .wb-notebook-list a {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px 0;
+  }
+  .wb-notebook-list strong {
+    font-size: 16px;
+  }
+  .wb-notebook-feature {
+    padding-top: 28px;
+    padding-inline: 18px;
+    padding-left: 32px;
+  }
+  .wb-notebook-feature::before {
+    left: 14px;
+  }
+  .wb-notebook-bookmark {
+    right: 18px;
+    width: 22px;
+    height: 44px;
+  }
+  .wb-notebook-note {
+    font-size: 21px;
+    margin: 16px 0 12px;
+  }
+  .wb-notebook-feature h3 {
+    font-size: clamp(24px, 7vw, 30px);
+    line-height: 1.15;
+    margin: 12px 0 16px;
+  }
+  .wb-notebook-description {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+  .wb-notebook-topics {
+    font-size: 18px;
+    line-height: 1.45;
+    margin-bottom: 20px;
+  }
+  .wb-notebook-read {
+    min-height: 44px;
+    gap: 16px;
+    font-size: 11px;
+  }
+  .wb-notebook-page footer {
+    margin-top: 20px;
+  }
+  .wb-notebook-controls {
+    padding: 10px 16px;
+  }
+}

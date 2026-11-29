@@ -13,7 +13,7 @@ import HomeFaq from '../../components/HomeFaq.astro';
 import ContactSection from '../../../components/Sections/ContactWorkbench';
 import HomeFooter from '../../../components/HomeFooter';
 import StickyBooking from '../../../components/StickyBooking';
-import '../../styles/workbench.css';
+import '../../styles/insights-notebook.css';
 import '../../styles/tines-home.css';
 import MetaPixel from '../../components/MetaPixel.astro';
 import LenisScroll from '../../components/LenisScroll.astro';
@@ -44,10 +44,10 @@ const alternates = { en: 'https://haikaitech.my/', bm: 'https://haikaitech.my/bm
       <div id="pricing" class="scroll-mt-24"><PricingWorkbench locale="bm" /></div>
       <InsightsNotebook locale="bm" posts={blogPosts} />
       <HomeFaq locale="bm" />
-      <div id="start" class="scroll-mt-28"><ContactSection client:load locale="bm" /></div>
+      <div id="start" class="scroll-mt-28"><ContactSection client:visible={{ rootMargin: '350px' }} locale="bm" /></div>
     </main>
-    <HomeFooter client:load locale="bm" />
-    <StickyBooking client:load locale="bm" />
+    <HomeFooter client:visible={{ rootMargin: '350px' }} locale="bm" />
+    <StickyBooking client:idle locale="bm" />
     <LenisScroll />
   </div>
 </BaseLayout>

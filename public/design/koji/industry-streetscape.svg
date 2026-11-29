@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="336" height="112" viewBox="0 0 336 112" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="168" y1="10" x2="168" y2="101" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EDF3FE"/>
+      <stop offset="1" stop-color="#F7F3EE"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="5" y="11" width="326" height="94" rx="21" fill="#DBE4F4"/>
+  <rect x="5" y="7" width="326" height="94" rx="21" fill="url(#sky)" stroke="#B5C7E3"/>
+  <path d="M27 10h282" stroke="#FCFCF7" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="241" cy="32" r="13" fill="#F8DA8A"/>
+  <path d="M77 38h15m-10-5h17m152 14h15m-9-6h17" stroke="#A9BDE0" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M201 28c-7-2-12 0-18 4m31-9 14-6-5 12-4-5-5-1Z" stroke="#4967A0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m219 24 9-7" stroke="#4967A0" stroke-width="1.1"/>
+
+  <g stroke="#263F73" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Building site -->
+    <path d="M44 87V24m-17 9 17-9 22 9H27Zm17 0-7 8m7 2-7 8m7 2-7 8m0-28v54m24-54v13l-3 3" fill="none"/>
+    <path d="M29 87h25l-3-5H32l-3 5Z" fill="#F5CD77"/>
+    <path d="M58 87V63h29v24M62 63v-6h19v6" fill="#E4ECFC"/>
+    <path d="M58 73h29m-19-10v24m10-24v24" stroke="#6B85AE" stroke-width="1.25"/>
+
+    <!-- Penang shophouses with a striped awning and a clinic sign -->
+    <path d="M92 87V38h54v49H92Z" fill="#F9DFBC"/>
+    <path d="M88 38v-5h9l7-10h30l7 10h9v5H88Z" fill="#F4BD81"/>
+    <path d="M145 87V43h57v44h-57Z" fill="#CEE7DF"/>
+    <path d="M142 43v-5h12l6-8h28l7 8h10v5h-63Z" fill="#A6D3C5"/>
+    <path d="M97 87V71a18 18 0 0 1 36 0v16H97Z" fill="#FEF5DC"/>
+    <path d="M113 87V69h15v18m-22-9h7" fill="none"/>
+    <path d="M96 61h44l4 9H92l4-9Z" fill="#FDF3DB"/>
+    <path d="M104 61h9l-1 9h-10l2-9Zm18 0h9l2 9h-11v-9Z" fill="#E9A3A0" stroke="none"/>
+    <path d="M96 61h44l4 9H92l4-9Z" fill="none"/>
+    <path d="M105 56v-8a5 5 0 0 1 10 0v8h-10Zm18 0v-8a5 5 0 0 1 10 0v8h-10Z" fill="#DFE8FA"/>
+    <path d="M177 87V70a7 7 0 0 1 14 0v17m-34-14h12v14h-12V73Z" fill="#F6F8F1"/>
+    <rect x="162" y="47" width="24" height="13" rx="3" fill="#F6F8F1"/>
+    <path d="M174 50v7m-3.5-3.5h7" stroke="#2A786D"/>
+
+    <!-- Operations dashboard -->
+    <path d="M217 83V48a5 5 0 0 1 5-5h67a5 5 0 0 1 5 5v35h-77Z" fill="#C0D4F9"/>
+    <rect x="222" y="48" width="67" height="31" rx="2" fill="#F8FAFE"/>
+    <path d="M222 55h67m-47 0v24" stroke="#6B85AE" stroke-width="1.15"/>
+    <path d="M226 51.5h1m3 0h1m3 0h1m-9 8h10m-10 5h8m-8 5h9" stroke="#5374AD" stroke-width="1.2"/>
+    <path d="M249 74v-6h5v6m5 0V63h5v11m5 0V60h5v14m-28 0h32" fill="#A8CEC9" stroke="#427F88" stroke-width="1.2"/>
+    <path d="M211 83h89v2a4 4 0 0 1-4 4h-81a4 4 0 0 1-4-4v-2Z" fill="#E5ECFC"/>
+
+    <path d="M27 89h284" stroke="#6A84AE"/>
+    <path d="M301 89c-7-8-3-14 3-12 2-6 8-7 11-3 4 5-1 10-6 15h-8Z" fill="#A6D3C5"/>
+    <path d="M305 89c1-5 3-8 6-11" stroke-width="1.2"/>
+  </g>
+</svg>
