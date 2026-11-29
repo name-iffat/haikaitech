@@ -1,15 +1,18 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import WorkbenchNav from '../components/WorkbenchNav.astro';
+import TinesNav from '../components/TinesNav.astro';
+import LenisScroll from '../components/LenisScroll.astro';
 import WorkbenchIcon from '../components/WorkbenchIcon.astro';
-import FooterWorkbench from '../../components/FooterWorkbench';
+import HomeFooter from '../../components/HomeFooter';
+import StickyBooking from '../../components/StickyBooking';
 import heroArt from '../assets/concept-decorations/refined/toolkit-hero.png';
 import invoiceArt from '../assets/concept-decorations/refined/toolkit-invoice.png';
 import quotationArt from '../assets/concept-decorations/refined/toolkit-quotation.png';
 import receiptArt from '../assets/concept-decorations/refined/toolkit-receipt.png';
 import '../styles/workbench.css';
 import '../styles/toolkit.css';
+import '../styles/tines-home.css';
 
 const tools = [
   {
@@ -58,9 +61,10 @@ const applicationSchema = {
   description="Free document tools for Malaysian businesses. Create invoices, itemised quotations and receipts. Purchase orders and payroll tools are in development."
   canonical="https://haikaitech.my/toolkit/"
 >
-  <div class="workbench wb-toolkit-page">
-    <WorkbenchNav />
-    <main id="toolkit" class="tk-main">
+  <div class="tines-home min-h-screen relative selection:bg-violet-200 selection:text-slate-900">
+    <TinesNav />
+    <div class="workbench wb-toolkit-page">
+      <main id="toolkit" class="tk-main">
       <header class="tk-hero" aria-labelledby="toolkit-title">
         <div class="tk-hero-copy">
           <p class="wb-eyebrow">Solutions / Business Toolkit</p>
@@ -126,8 +130,11 @@ const applicationSchema = {
           </div>
         </div>
       </section>
-    </main>
-    <FooterWorkbench newsletterSource="toolkit" client:load />
+      </main>
+    </div>
+    <HomeFooter newsletterSource="toolkit" client:visible={{ rootMargin: '350px' }} />
+    <StickyBooking client:idle />
+    <LenisScroll />
   </div>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(toolkitSchema)}></script>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(applicationSchema)}></script>

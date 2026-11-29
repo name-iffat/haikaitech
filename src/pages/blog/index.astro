@@ -2,11 +2,14 @@
 import { Image } from 'astro:assets';
 import { getPublicPosts } from '../../lib/content/posts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import WorkbenchNav from '../../components/WorkbenchNav.astro';
-import FooterWorkbench from '../../../components/FooterWorkbench';
+import TinesNav from '../../components/TinesNav.astro';
+import LenisScroll from '../../components/LenisScroll.astro';
+import HomeFooter from '../../../components/HomeFooter';
+import StickyBooking from '../../../components/StickyBooking';
 import notebookArt from '../../assets/concept-decorations/refined/insights-notebook.png';
 import '../../styles/workbench.css';
 import '../../styles/insights.css';
+import '../../styles/tines-home.css';
 
 const posts = (await getPublicPosts()).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id),
@@ -32,9 +35,10 @@ const topics = [...new Set([
   description="Practical guides and field notes on business websites, pricing, custom software, and hiring developers — written for Malaysian businesses by HaikaiTech Solutions."
   canonical="https://haikaitech.my/blog/"
 >
-  <div class="workbench wb-insights-page">
-    <WorkbenchNav />
-    <main id="insights" class="in-main">
+  <div class="tines-home min-h-screen relative selection:bg-violet-200 selection:text-slate-900">
+    <TinesNav />
+    <div class="workbench wb-insights-page">
+      <main id="insights" class="in-main">
       <header class="in-hero" aria-labelledby="insights-title">
         <div class="in-hero-copy">
           <p class="wb-eyebrow">Insights / Field notes</p>
@@ -118,8 +122,11 @@ const topics = [...new Set([
           ><span>Chat on WhatsApp</span></a>
         </div>
       </section>
-    </main>
-    <FooterWorkbench client:load />
+      </main>
+    </div>
+    <HomeFooter newsletterSource="blog" client:visible={{ rootMargin: '350px' }} />
+    <StickyBooking client:idle />
+    <LenisScroll />
   </div>
 </BaseLayout>
 

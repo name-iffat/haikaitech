@@ -1,15 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import WorkbenchNav from '../components/WorkbenchNav.astro';
+import TinesNav from '../components/TinesNav.astro';
+import LenisScroll from '../components/LenisScroll.astro';
 import WorkbenchIcon from '../components/WorkbenchIcon.astro';
-import FooterWorkbench from '../../components/FooterWorkbench';
+import HomeFooter from '../../components/HomeFooter';
 import StickyBooking from '../../components/StickyBooking';
 import draftingBoardArt from '../assets/concept-decorations/refined/hero-drafting-board.webp';
 import coffeeCupArt from '../assets/concept-decorations/refined/hero-coffee-cup.webp';
 import rulerArt from '../assets/concept-decorations/refined/hero-engineering-ruler.webp';
 import '../styles/workbench.css';
 import '../styles/services-pricing.css';
+import '../styles/tines-home.css';
 
 const whatsapp = 'https://wa.me/60147533499?text=Hi%20HaikaiTech!%20I%27d%20like%20a%20quotation%20for%20a%20website%20or%20system.';
 const canonical = 'https://haikaitech.my/services/';
@@ -92,9 +94,10 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 ---
 
 <BaseLayout title="Web Design Penang & Selangor | Website Pricing | HaikaiTech" description="Business websites for SMEs in Penang, Selangor and across Malaysia. One-page starter from RM799; Professional + Lite CMS websites from RM1,700. Ecommerce, booking, automation and larger builds are quoted by scope." canonical={canonical} alternates={alternates}>
-  <div class="workbench wb-pricing-site bg-paper bg-grid-pattern">
-    <WorkbenchNav />
-    <main class="sp-main">
+  <div class="tines-home min-h-screen relative selection:bg-violet-200 selection:text-slate-900">
+    <TinesNav />
+    <div class="workbench wb-pricing-site bg-grid-pattern">
+      <main class="sp-main">
       <section class="sp-hero" aria-labelledby="services-title">
         <div class="sp-hero-copy">
           <p class="wb-eyebrow"><WorkbenchIcon name="briefcase" size={18} />Services &amp; pricing</p>
@@ -156,9 +159,11 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       </section>
 
       <section class="sp-cta" aria-labelledby="services-cta-title"><div><p class="wb-eyebrow">Next useful step</p><h2 id="services-cta-title">Bring the scope.<br /><em>We’ll price the real job.</em></h2></div><div><p>Tell us what the website or system needs to do. We’ll identify the right route and prepare a formal quotation.</p><div class="sp-actions"><a class="wb-button wb-button--painted" href={whatsapp} target="_blank" rel="noopener noreferrer"><span>Request a quotation</span></a><a class="sp-email-link" href="mailto:hq@haikaitech.my?subject=Project%20quotation">Email hq@haikaitech.my</a></div></div></section>
-    </main>
-    <FooterWorkbench client:load />
-    <StickyBooking client:load />
+      </main>
+    </div>
+    <HomeFooter client:visible={{ rootMargin: '350px' }} />
+    <StickyBooking client:idle />
+    <LenisScroll />
   </div>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)}></script>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>

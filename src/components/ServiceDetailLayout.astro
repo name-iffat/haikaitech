@@ -1,12 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import WorkbenchNav from './WorkbenchNav.astro';
-import FooterWorkbench from '../../components/FooterWorkbench';
+import TinesNav from './TinesNav.astro';
+import LenisScroll from './LenisScroll.astro';
+import HomeFooter from '../../components/HomeFooter';
 import StickyBooking from '../../components/StickyBooking';
 import WorkbenchIcon from './WorkbenchIcon.astro';
 import { serviceDetails } from '../data/services';
 import '../styles/workbench.css';
 import '../styles/service-detail.css';
+import '../styles/tines-home.css';
 
 type ServiceDetail = typeof serviceDetails[keyof typeof serviceDetails];
 import type { SiteLocale } from '../utils/i18n';
@@ -26,9 +28,10 @@ const whatsapp = isBm
 ---
 
 <BaseLayout title={service.pageTitle} description={service.pageDescription} canonical={canonical} locale={locale} alternates={alternates}>
-  <div class="workbench wb-detail-site bg-paper bg-grid-pattern">
-    <WorkbenchNav locale={locale} />
-    <main class="sd-main">
+  <div class="tines-home min-h-screen relative selection:bg-violet-200 selection:text-slate-900">
+    <TinesNav locale={locale} />
+    <div class="workbench wb-detail-site bg-grid-pattern">
+      <main class="sd-main">
       <section class="sd-hero" aria-labelledby="service-detail-title">
         <div class="sd-hero-copy">
           <nav class="sd-breadcrumb" aria-label="Breadcrumb">
@@ -65,8 +68,10 @@ const whatsapp = isBm
           </div>
         </div>
       </section>
-    </main>
-    <FooterWorkbench locale={locale} />
-    <StickyBooking client:load locale={locale} />
+      </main>
+    </div>
+    <HomeFooter client:visible={{ rootMargin: '350px' }} locale={locale} />
+    <StickyBooking client:idle locale={locale} />
+    <LenisScroll />
   </div>
 </BaseLayout>

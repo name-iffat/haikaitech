@@ -1,15 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import WorkbenchNav from '../../../components/WorkbenchNav.astro';
+import TinesNav from '../../../components/TinesNav.astro';
+import LenisScroll from '../../../components/LenisScroll.astro';
 import WorkbenchIcon from '../../../components/WorkbenchIcon.astro';
-import FooterWorkbench from '../../../../components/FooterWorkbench';
+import HomeFooter from '../../../../components/HomeFooter';
 import StickyBooking from '../../../../components/StickyBooking';
 import draftingBoardArt from '../../../assets/concept-decorations/refined/hero-drafting-board.webp';
 import coffeeCupArt from '../../../assets/concept-decorations/refined/hero-coffee-cup.webp';
 import rulerArt from '../../../assets/concept-decorations/refined/hero-engineering-ruler.webp';
 import '../../../styles/workbench.css';
 import '../../../styles/services-pricing.css';
+import '../../../styles/tines-home.css';
 
 const canonical = 'https://haikaitech.my/bm/services/';
 const alternates = { en: 'https://haikaitech.my/services/', bm: canonical };
@@ -76,9 +78,10 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 ---
 
 <BaseLayout locale="bm" title="Harga Laman Web Malaysia | Servis & Sebut Harga | HaikaiTech" description="Website bisnes starter dari RM799; website Profesional + CMS ringan dari RM1,700. E-dagang, tempahan, automasi dan laman lebih besar disebut harga ikut skop." canonical={canonical} alternates={alternates}>
-  <div class="workbench wb-pricing-site bg-paper bg-grid-pattern">
-    <WorkbenchNav locale="bm" />
-    <main class="sp-main">
+  <div class="tines-home min-h-screen relative selection:bg-violet-200 selection:text-slate-900">
+    <TinesNav locale="bm" />
+    <div class="workbench wb-pricing-site bg-grid-pattern">
+      <main class="sp-main">
       <section class="sp-hero" aria-labelledby="services-title">
         <div class="sp-hero-copy">
           <p class="wb-eyebrow"><WorkbenchIcon name="briefcase" size={18} />Servis &amp; harga</p>
@@ -140,9 +143,11 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       </section>
 
       <section class="sp-cta" aria-labelledby="services-cta-title"><div><p class="wb-eyebrow">Langkah seterusnya</p><h2 id="services-cta-title">Bincang skopnya.<br /><em>Kami hargakan kerja sebenar.</em></h2></div><div><p>Beritahu kami perkara yang perlu dilakukan oleh laman atau sistem itu. Kami akan cadangkan laluan sesuai dan sediakan sebut harga rasmi.</p><div class="sp-actions"><a class="wb-button wb-button--painted" href={whatsapp} target="_blank" rel="noopener noreferrer"><span>Minta sebut harga</span></a><a class="sp-email-link" href="mailto:hq@haikaitech.my?subject=Sebut%20harga%20projek">E-mel hq@haikaitech.my</a></div></div></section>
-    </main>
-    <FooterWorkbench client:load locale="bm" />
-    <StickyBooking client:load locale="bm" />
+      </main>
+    </div>
+    <HomeFooter client:visible={{ rootMargin: '350px' }} locale="bm" />
+    <StickyBooking client:idle locale="bm" />
+    <LenisScroll />
   </div>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)}></script>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>

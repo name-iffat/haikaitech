@@ -102,6 +102,10 @@ body:has(.tines-home) .paper-texture {
   position: relative;
   z-index: 2;
 }
+.tines-home .workbench {
+  --wb-paper: var(--tines-canvas);
+  font-family: var(--tines-sans);
+}
 
 .tines-container {
   width: min(var(--tines-max), calc(100% - var(--tines-gutter) * 2));
