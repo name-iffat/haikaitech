@@ -1,0 +1,125 @@
+---
+import ServiceDetailLayout from './ServiceDetailLayout.astro';
+import { websiteStarts } from '../data/website-estimates';
+import '../styles/website-tools.css';
+import type { SiteLocale } from '../utils/i18n';
+
+const { locale = 'en' } = Astro.props as { locale?: SiteLocale };
+const bm = locale === 'bm';
+const t = (en: string, ms: string) => bm ? ms : en;
+const alternates = { en: 'https://haikaitech.my/website-cost/', bm: 'https://haikaitech.my/bm/website-cost/' };
+const service = {
+  eyebrow: t('Website cost estimator', 'Anggaran kos laman web'),
+  title: t('What will your website cost?', 'Berapa kos laman web anda?'),
+  description: t('Pick what your business needs to see the closest HaikaiTech starting price in MYR. We show build costs separately from renewals and provider fees.', 'Pilih keperluan perniagaan anda untuk melihat harga permulaan HaikaiTech dalam MYR. Kos binaan, pembaharuan dan caj penyedia ditunjukkan secara berasingan.'),
+  pageTitle: t('Malaysia Website Cost Estimator in MYR | HaikaiTech', 'Anggaran Kos Laman Web Malaysia dalam MYR | HaikaiTech'),
+  pageDescription: t('Estimate the starting price for a Malaysian business website, CMS or WooCommerce store and send your choices into a WhatsApp quotation request.', 'Anggarkan harga permulaan laman web bisnes, CMS atau kedai WooCommerce di Malaysia dan hantar pilihan anda melalui WhatsApp untuk sebut harga.'),
+  heroNote: '',
+  icon: 'list-check',
+};
+const copy = {
+  packages: {
+    starter: t('Business Website Starter', 'Website Starter'),
+    lite: t('Professional + Lite CMS', 'Profesional + CMS Ringan'),
+    full: t('Full CMS', 'CMS Penuh'),
+    store: t('WooCommerce Starter', 'WooCommerce Starter'),
+  },
+  from: t('From', 'Dari'),
+  custom: t('Custom quotation', 'Sebut harga khas'),
+  customNote: t('The selected scope needs a written quotation. Any starting price shown is the closest published package.', 'Skop yang dipilih memerlukan sebut harga bertulis. Harga permulaan yang ditunjukkan ialah pakej terbitan yang paling hampir.'),
+  estimateNote: t('This is a starting price. Your quotation confirms the full scope and cost.', 'Ini harga permulaan. Sebut harga akan mengesahkan skop dan kos penuh.'),
+  included: t('Year one includes hosting and one eligible standard domain on this package.', 'Pakej ini termasuk hosting dan satu domain standard yang layak untuk tahun pertama.'),
+  confirm: t('Your quotation confirms hosting and domain arrangements for this scope.', 'Sebut harga mengesahkan pengaturan hosting dan domain untuk skop ini.'),
+  greeting: t('Hi HaikaiTech, please quote this website scope:', 'Salam HaikaiTech, saya ingin minta sebut harga untuk skop laman web ini:'),
+  pages: t('Pages', 'Halaman'),
+  cms: 'CMS',
+  language: t('Language', 'Bahasa'),
+  store: t('Online store', 'Kedai dalam talian'),
+  booking: t('Online booking', 'Tempahan dalam talian'),
+  yes: t('Yes', 'Ya'),
+  no: t('No', 'Tidak'),
+};
+---
+
+<ServiceDetailLayout service={service} canonical={alternates[locale]} alternates={alternates} locale={locale} showDefaultActions={false} visualDecorative={false}>
+  <section slot="visual" class="ht-site-tool" aria-labelledby="estimate-form-title" data-website-estimate data-locale={locale} data-copy={JSON.stringify(copy)}>
+    <h2 id="estimate-form-title">{t('Choose your scope', 'Pilih skop anda')}</h2>
+    <div class="ht-site-tool__fields">
+      <div>
+        <label for="estimate-pages">{copy.pages}</label>
+        <select id="estimate-pages" name="pages"><option value="one">{t('One page', 'Satu halaman')}</option><option value="few">2–5</option><option value="many">6+</option></select>
+      </div>
+      <div>
+        <label for="estimate-cms">{copy.cms}</label>
+        <select id="estimate-cms" name="cms"><option value="none">{t('No CMS', 'Tanpa CMS')}</option><option value="lite">{t('Lite CMS for basic edits', 'CMS Ringan untuk suntingan asas')}</option><option value="full">{t('Full CMS', 'CMS Penuh')}</option></select>
+      </div>
+      <div>
+        <label for="estimate-language">{copy.language}</label>
+        <select id="estimate-language" name="language"><option value="single">{t('One language', 'Satu bahasa')}</option><option value="bilingual">{t('Two or more languages', 'Dua bahasa atau lebih')}</option></select>
+      </div>
+    </div>
+    <label class="ht-site-tool__choice"><input type="checkbox" name="store" /> {copy.store}</label>
+    <label class="ht-site-tool__choice"><input type="checkbox" name="booking" /> {copy.booking}</label>
+    <div class="ht-site-tool__result" aria-live="polite" aria-atomic="true">
+      <h3 data-estimate-total>{copy.from} RM{websiteStarts.starter}</h3>
+      <p data-estimate-package>{copy.packages.starter}</p>
+      <p data-estimate-note>{copy.estimateNote}</p>
+      <p data-estimate-year>{copy.included}</p>
+    </div>
+    <p>{t('From year two, hosting and domain renewals are confirmed in the quotation. Platform fees, licences and gateway charges are itemised where applicable.', 'Mulai tahun kedua, pembaharuan hosting dan domain disahkan dalam sebut harga. Caj platform, lesen dan gerbang pembayaran disenaraikan jika berkaitan.')}</p>
+    <a class="wb-button wb-button--painted" data-estimate-whatsapp href="https://wa.me/60147533499" target="_blank" rel="noopener noreferrer">{t('Request a quote on WhatsApp', 'Minta sebut harga melalui WhatsApp')}</a>
+  </section>
+
+  <section slot="content" class="sd-content-section" aria-labelledby="estimate-basis-title">
+    <header class="sd-section-heading">
+      <h2 id="estimate-basis-title">{t('What goes into the estimate', 'Bagaimana anggaran ini dibuat')}</h2>
+      <p>{t('The tool uses HaikaiTech’s published starting prices. Extra pages, multilingual content, booking and custom integrations need a scope review.', 'Alat ini menggunakan harga permulaan HaikaiTech. Halaman tambahan, kandungan berbilang bahasa, tempahan dan integrasi tersuai memerlukan semakan skop.')}</p>
+    </header>
+    <div class="sd-proof">
+      <p>{t('Read the cost guide for Malaysian market ranges and the factors that affect a build.', 'Baca panduan kos untuk julat pasaran Malaysia dan faktor yang mempengaruhi harga binaan.')}</p>
+      <a href="/blog/how-much-does-a-business-website-cost-in-malaysia/">{t('Read the cost guide', 'Baca panduan kos')}</a>
+    </div>
+  </section>
+</ServiceDetailLayout>
+
+<script>
+  import { track } from '../../components/track';
+  import { estimateWebsite, websiteStarts } from '../data/website-estimates';
+
+  for (const widget of document.querySelectorAll<HTMLElement>('[data-website-estimate]')) {
+    const copy = JSON.parse(widget.dataset.copy ?? '{}');
+    const pages = widget.querySelector<HTMLSelectElement>('[name=pages]');
+    const cms = widget.querySelector<HTMLSelectElement>('[name=cms]');
+    const language = widget.querySelector<HTMLSelectElement>('[name=language]');
+    const store = widget.querySelector<HTMLInputElement>('[name=store]');
+    const booking = widget.querySelector<HTMLInputElement>('[name=booking]');
+    const total = widget.querySelector<HTMLElement>('[data-estimate-total]');
+    const plan = widget.querySelector<HTMLElement>('[data-estimate-package]');
+    const note = widget.querySelector<HTMLElement>('[data-estimate-note]');
+    const year = widget.querySelector<HTMLElement>('[data-estimate-year]');
+    const whatsapp = widget.querySelector<HTMLAnchorElement>('[data-estimate-whatsapp]');
+    if (!pages || !cms || !language || !store || !booking || !total || !plan || !note || !year || !whatsapp) continue;
+
+    const render = () => {
+      const { packageId, needsQuote } = estimateWebsite({ pages: pages.value, cms: cms.value, language: language.value, store: store.checked, booking: booking.checked });
+      const price = packageId ? copy.from + ' RM' + new Intl.NumberFormat('en-MY').format(websiteStarts[packageId]) : '';
+      total.textContent = needsQuote ? copy.custom : price;
+      plan.textContent = packageId ? [copy.packages[packageId], needsQuote ? price : ''].filter(Boolean).join(' · ') : '';
+      plan.hidden = !packageId;
+      note.textContent = needsQuote ? copy.customNote : copy.estimateNote;
+      year.textContent = packageId && packageId !== 'full' && !needsQuote ? copy.included : copy.confirm;
+      const summary = [
+        copy.greeting,
+        copy.pages + ': ' + pages.selectedOptions[0].text,
+        copy.cms + ': ' + cms.selectedOptions[0].text,
+        copy.language + ': ' + language.selectedOptions[0].text,
+        copy.store + ': ' + (store.checked ? copy.yes : copy.no),
+        copy.booking + ': ' + (booking.checked ? copy.yes : copy.no),
+      ].join('\n');
+      whatsapp.href = 'https://wa.me/60147533499?text=' + encodeURIComponent(summary);
+    };
+    widget.addEventListener('change', render);
+    whatsapp.addEventListener('click', () => track('whatsapp_click', 'website_cost_estimator'));
+    render();
+  }
+</script>

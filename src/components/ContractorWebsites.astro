@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import ServiceDetailLayout from './ServiceDetailLayout.astro';
+import atOne from '../assets/projects/atone.webp';
+import type { SiteLocale } from '../utils/i18n';
+
+const { locale = 'en' } = Astro.props as { locale?: SiteLocale };
+const bm = locale === 'bm';
+const t = (en: string, ms: string) => bm ? ms : en;
+const alternates = { en: 'https://haikaitech.my/contractor-websites/', bm: 'https://haikaitech.my/bm/contractor-websites/' };
+const service = {
+  title: t('Websites for contractors.', 'Laman web untuk kontraktor.'),
+  description: t('Show local customers the services you offer, the work you have completed and how to get a quote from their phone.', 'Tunjukkan kepada pelanggan setempat servis anda, projek yang telah siap dan cara meminta sebut harga melalui telefon.'),
+  eyebrow: t('Contractors and renovation', 'Kontraktor dan ubah suai'),
+  pageTitle: t('Websites for Contractors in Penang & Selangor | HaikaiTech', 'Laman Web Kontraktor di Penang & Selangor | HaikaiTech'),
+  pageDescription: t('Contractor and renovation websites for Malaysian businesses, with project photos, clear services and a mobile quote request flow.', 'Laman web untuk kontraktor dan syarikat ubah suai Malaysia dengan gambar projek, servis yang jelas dan laluan sebut harga mudah alih.'),
+  heroNote: '',
+  icon: 'wrench',
+};
+---
+
+<ServiceDetailLayout service={service} canonical={alternates[locale]} alternates={alternates} locale={locale} showDefaultActions={false} visualDecorative={false}>
+  <div slot="visual" class="sd-art contractor-preview">
+    <Image src={atOne} alt={t('AT One Construction website', 'Laman web AT One Construction')} width={1100} widths={[480, 800, 1100]} sizes="(max-width: 767px) 90vw, 54vw" format="webp" loading="eager" />
+  </div>
+  <section slot="content" class="sd-content-section" aria-labelledby="contractor-work">
+    <header class="sd-section-heading">
+      <h2 id="contractor-work">{t('From completed work to a quote request', 'Daripada projek siap kepada permintaan sebut harga')}</h2>
+      <p>{t('Give homeowners clear service and location details, show examples of the work, then make it easy to ask about the job.', 'Berikan maklumat servis dan kawasan liputan, tunjukkan contoh projek dan mudahkan pelanggan bertanya tentang kerja mereka.')}</p>
+    </header>
+    <dl class="sd-row-list">
+      <div class="sd-row"><dt><a href="/projects/atone/">AT One Construction</a></dt><dd>{t('Bilingual service and quote journey for a fencing, awning and grille contractor.', 'Laluan servis dan sebut harga dwibahasa untuk kontraktor pagar, awning dan jeriji.')}</dd></div>
+      <div class="sd-row"><dt><a href="/projects/avsbina/">AVS Design & Construction</a></dt><dd>{t('A 3D project preview helps homeowners prepare for a consultation.', 'Pratonton 3D membantu pemilik rumah bersedia sebelum konsultasi.')}</dd></div>
+    </dl>
+    <div class="sd-proof">
+      <p>{t('Already have a site? Ask for an audit. For a new site, tell us your services, area and the type of jobs you want to attract.', 'Dah ada laman web? Minta audit. Untuk laman baharu, beritahu kami servis, kawasan dan jenis kerja yang anda cari.')}</p>
+      <a href={bm ? '/bm/website-audit/' : '/website-audit/'}>{t('Request a free audit', 'Minta audit percuma')}</a>
+      <a href="https://wa.me/60147533499" target="_blank" rel="noopener noreferrer">{t('Discuss a contractor website', 'Bincang laman web kontraktor')}</a>
+    </div>
+  </section>
+</ServiceDetailLayout>
+
+<style>
+  .contractor-preview { min-height: 0; }
+  .contractor-preview img { display: block; width: 100%; height: auto; }
+</style>

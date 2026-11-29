@@ -1,0 +1,14 @@
+---
+const { locale = 'en' } = Astro.props as { locale?: 'en' | 'bm' };
+const t = (en: string, bm: string) => locale === 'bm' ? bm : en;
+const items = [
+  [t('Year one', 'Tahun pertama'), t('The Website Starter, Professional + Lite CMS and WooCommerce Starter include one year of hosting and a standard domain. The quotation lists eligible domains and any provider charges that apply to your setup.', 'Website Starter, Professional + Lite CMS dan WooCommerce Starter termasuk hosting dan satu domain standard selama setahun. Sebut harga menyenaraikan domain yang layak dan caj penyedia yang berkaitan.')],
+  [t('Renewals', 'Pembaharuan'), t('The quotation records who manages the domain and hosting and who pays for renewals. Check the provider, renewal date and any separate licence, email or platform fees before approving.', 'Sebut harga menyatakan siapa mengurus domain dan hosting serta siapa membayar pembaharuan. Semak penyedia, tarikh pembaharuan dan sebarang caj lesen, e-mel atau platform sebelum bersetuju.')],
+  [t('Fixes and edits', 'Pembaikan dan kemas kini'), t('The project agreement states which bug fixes are covered and for how long. The Website Starter includes two minor content updates. The WooCommerce Starter includes five. Extra edits, ongoing maintenance and new features are quoted by scope.', 'Perjanjian projek menyatakan pembaikan pepijat yang diliputi dan tempohnya. Website Starter termasuk dua kemas kini kecil kandungan. WooCommerce Starter termasuk lima. Kemas kini tambahan, penyelenggaraan dan ciri baharu disebut harga mengikut skop.')],
+  [t('Handover', 'Serahan'), t('After sign-off, you receive the agreed files, account access and operating guidance. We confirm what transfers for your setup, including any source code, CMS access and platform licences, in writing.', 'Selepas kelulusan, anda menerima fail, akses akaun dan panduan operasi yang dipersetujui. Perkara yang diserahkan bagi setup anda, termasuk kod sumber, akses CMS dan lesen platform yang berkaitan, disahkan secara bertulis.')],
+];
+---
+
+<div class="sp-faq-list" aria-label={t('Website care by topic', 'Topik penyelenggaraan laman web')}>
+  {items.map(([title, body]) => <details><summary>{title}<span aria-hidden="true">+</span></summary><p>{body}</p></details>)}
+</div>

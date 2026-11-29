@@ -6,6 +6,9 @@ const translatedRoutes = new Set([
   '/services/',
   '/services/automation/',
   '/services/ecommerce/',
+  '/website-audit/',
+  '/website-cost/',
+  '/contractor-websites/',
 ]);
 
 export function localizeHref(href: string, locale: SiteLocale): string {

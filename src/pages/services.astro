@@ -1,4 +1,5 @@
 ---
+import WebsiteAftercare from '../components/WebsiteAftercare.astro';
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TinesNav from '../components/TinesNav.astro';
@@ -144,7 +145,9 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       </section>
 
       <section id="maintenance" class="sp-section sp-section--extras" aria-labelledby="extras-title">
-        <header class="sp-section-head"><div><p class="wb-eyebrow">Scope boundaries</p><h2 id="extras-title">What may cost extra</h2></div><p>The quotation separates work and running costs that are not part of the agreed build. Nothing below receives a universal price before its scope is known.</p></header>
+        <header class="sp-section-head"><div><p class="wb-eyebrow">Website care</p><h2 id="extras-title">What happens after launch</h2></div><p>Know what you receive at handover, who looks after renewals and how to request more work.</p></header>
+        <WebsiteAftercare />
+        <h3>Other costs to check</h3>
         <ul class="sp-extra-list">{extraCosts.map((item) => <li><span aria-hidden="true">—</span>{item}</li>)}</ul>
       </section>
 

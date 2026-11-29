@@ -1,4 +1,5 @@
 ---
+import WebsiteAftercare from '../../../components/WebsiteAftercare.astro';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import TinesNav from '../../../components/TinesNav.astro';
@@ -128,7 +129,9 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       </section>
 
       <section id="maintenance" class="sp-section sp-section--extras" aria-labelledby="extras-title">
-        <header class="sp-section-head"><div><p class="wb-eyebrow">Batas skop</p><h2 id="extras-title">Perkara yang mungkin dikenakan kos tambahan</h2></div><p>Sebut harga membezakan kerja binaan dengan kos operasi yang bukan sebahagian daripada skop dipersetujui. Tiada harga umum diberikan sebelum skop diketahui.</p></header>
+        <header class="sp-section-head"><div><p class="wb-eyebrow">Penyelenggaraan laman web</p><h2 id="extras-title">Apa yang berlaku selepas pelancaran</h2></div><p>Ketahui apa yang anda terima semasa serahan, siapa mengurus pembaharuan dan cara meminta kerja tambahan.</p></header>
+        <WebsiteAftercare locale="bm" />
+        <h3>Kos lain untuk disemak</h3>
         <ul class="sp-extra-list">{extras.map((item) => <li><span aria-hidden="true">—</span>{item}</li>)}</ul>
       </section>
 

@@ -1,0 +1,119 @@
+---
+import ServiceDetailLayout from './ServiceDetailLayout.astro';
+import '../styles/website-tools.css';
+import type { SiteLocale } from '../utils/i18n';
+
+const { locale = 'en' } = Astro.props as { locale?: SiteLocale };
+const bm = locale === 'bm';
+const t = (en: string, ms: string) => bm ? ms : en;
+const alternates = {
+  en: 'https://haikaitech.my/website-audit/',
+  bm: 'https://haikaitech.my/bm/website-audit/',
+};
+const service = {
+  eyebrow: t('Website audit', 'Audit laman web'),
+  title: t('Free website audit for contractors.', 'Audit laman web percuma untuk kontraktor.'),
+  description: t('We review how people find your work and request a quote on mobile. You’ll get up to three findings by email, with a simple check and a first fix for each.', 'Kami semak cara pelanggan mencari hasil kerja anda dan meminta sebut harga melalui telefon. Anda akan terima sehingga tiga dapatan melalui e-mel, dengan cara semakan dan cadangan pembaikan untuk setiap dapatan.'),
+  pageTitle: t('Free Website Audit for Contractors | HaikaiTech', 'Audit Laman Web Kontraktor Percuma | HaikaiTech'),
+  pageDescription: t('A human-reviewed website audit for contractors and renovation businesses in Malaysia. Get practical feedback on your WhatsApp enquiry flow, mobile experience and local search.', 'Semakan laman web untuk kontraktor dan syarikat ubah suai di Malaysia. Dapatkan maklum balas tentang pertanyaan WhatsApp, pengalaman mudah alih dan carian setempat.'),
+  heroNote: t('Three reviews available each week.', 'Tiga slot semakan setiap minggu.'),
+  icon: 'globe',
+};
+const endpoint = import.meta.env.PUBLIC_AUDIT_ENDPOINT || 'https://invoice.haikaitech.my/api/website-audits';
+const messages = {
+  accepted: t('Your request is in the queue. We’ll email your review.', 'Permintaan anda sudah dalam giliran. Kami akan e-mel hasil semakan.'),
+  duplicate: t('This website is already in this week’s queue.', 'Laman web ini sudah berada dalam giliran minggu ini.'),
+  full: t('This week is full. Requests reopen on {date}, Malaysia time.', 'Slot minggu ini penuh. Permintaan dibuka semula pada {date}, waktu Malaysia.'),
+  invalid: t('Check the public website address, email and consent checkbox.', 'Semak alamat laman web awam, e-mel dan kotak persetujuan.'),
+  error: t('We couldn’t confirm your request. Please try again.', 'Permintaan belum dapat disahkan. Sila cuba lagi.'),
+};
+---
+
+<ServiceDetailLayout service={service} canonical={alternates[locale]} alternates={alternates} locale={locale} showDefaultActions={false} visualDecorative={false}>
+  <form slot="visual" method="post" class="ht-site-tool" data-website-audit data-endpoint={endpoint} data-locale={locale} data-messages={JSON.stringify(messages)}>
+    <h2>{t('Request a review', 'Minta semakan')}</h2>
+    <label>{t('Your public website', 'Laman web awam anda')}
+      <input name="website" inputmode="url" autocomplete="url" placeholder="https://example.com" maxlength="300" required />
+    </label>
+    <label>{t('Reply email', 'E-mel untuk balasan')}
+      <input type="email" name="email" autocomplete="email" maxlength="200" required />
+    </label>
+    <div class="ht-site-tool__trap" aria-hidden="true">
+      <label>Fax <input name="companyFax" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <label class="ht-site-tool__choice">
+      <input type="checkbox" name="consent" required />
+      <span>{t('I agree to be contacted about this audit.', 'Saya bersetuju untuk dihubungi berkaitan audit ini.')} <a href="/privacy-policy/">{t('Privacy policy', 'Dasar privasi')}</a></span>
+    </label>
+    <button class="wb-button wb-button--painted" type="submit" disabled>{t('Request an audit', 'Minta audit')}</button>
+    <p data-audit-status role="status"></p>
+    <a data-audit-contact hidden href="https://wa.me/60147533499" target="_blank" rel="noopener noreferrer">{t('Discuss a project on WhatsApp', 'Bincang projek melalui WhatsApp')}</a>
+    <noscript><a href="https://wa.me/60147533499">{t('Contact HaikaiTech on WhatsApp', 'Hubungi HaikaiTech melalui WhatsApp')}</a></noscript>
+  </form>
+
+  <section slot="content" class="sd-content-section" aria-labelledby="audit-example-title">
+    <header class="sd-section-heading">
+      <h2 id="audit-example-title">{t('What we look at', 'Apa yang kami semak')}</h2>
+      <p>{t('Mobile enquiries, project proof, page speed and local search basics.', 'Pertanyaan melalui telefon, contoh projek, kelajuan laman dan asas carian setempat.')}</p>
+      <p><a href={bm ? '/bm/contractor-websites/' : '/contractor-websites/'}>{t('Explore contractor websites', 'Teroka laman web kontraktor')}</a></p>
+    </header>
+    <dl class="sd-row-list">
+      <div class="sd-row"><dt><a href="/projects/atone/">AT One Construction</a></dt><dd>{t('A bilingual route from services and completed work to a quote request.', 'Laluan dwibahasa daripada servis dan hasil kerja kepada permintaan sebut harga.')}</dd></div>
+      <div class="sd-row"><dt><a href="/projects/avsbina/">AVS Design & Construction</a></dt><dd>{t('A 3D project preview that helps customers prepare for a consultation.', 'Pratonton projek 3D untuk membantu pelanggan bersedia sebelum konsultasi.')}</dd></div>
+    </dl>
+  </section>
+</ServiceDetailLayout>
+
+<script>
+  import { track } from '../../components/track';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-website-audit]')) {
+    const output = form.querySelector<HTMLElement>('[data-audit-status]');
+    const contact = form.querySelector<HTMLElement>('[data-audit-contact]');
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]');
+    const { endpoint, locale, messages } = form.dataset;
+    if (!output || !contact || !button || !endpoint || !messages) continue;
+    const copy = JSON.parse(messages) as Record<string, string>;
+    button.disabled = false;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const fields = new FormData(form);
+      button.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      output.textContent = '';
+      contact.hidden = true;
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            website: fields.get('website'), email: fields.get('email'),
+            consent: fields.get('consent') === 'on', companyFax: fields.get('companyFax'), locale,
+          }),
+        });
+        const result = await response.json();
+        const status = typeof result.status === 'string' && Object.hasOwn(copy, result.status) ? result.status : 'error';
+        let message = copy[status];
+        if (status === 'full') {
+          const date = new Date(result.nextOpening);
+          message = Number.isNaN(date.getTime()) ? copy.error : message.replace('{date}', new Intl.DateTimeFormat(locale === 'bm' ? 'ms-MY' : 'en-MY', {
+            weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Kuala_Lumpur',
+          }).format(date));
+        }
+        output.textContent = message;
+        contact.hidden = !['accepted', 'full', 'duplicate'].includes(status);
+        if (status === 'accepted') {
+          form.reset();
+          track('website_audit_accepted', locale);
+        }
+      } catch {
+        output.textContent = copy.error;
+      } finally {
+        button.disabled = false;
+        form.removeAttribute('aria-busy');
+      }
+    });
+  }
+</script>

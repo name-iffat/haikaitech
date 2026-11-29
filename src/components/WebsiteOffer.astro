@@ -39,6 +39,14 @@ const faqs = [
         <figure><Image class="offer-tape" src={tape} width={240} alt="" aria-hidden="true" /><div class="offer-browser" aria-hidden="true"><span>● ● ●</span><span>wirelesscctv.com.my</span></div><Image src={hss} width={1000} widths={[400, 700, 1000]} sizes="(max-width: 800px) 100vw, 48vw" alt={t('HSS Wireless CCTV website built by HaikaiTech', 'Laman web HSS Wireless CCTV dibina oleh HaikaiTech')} loading="eager" fetchpriority="high" format="webp" /><figcaption>HSS Wireless CCTV / {t('Real client work', 'Hasil kerja pelanggan')}</figcaption><span class="offer-handnote" aria-hidden="true">{t('real work.\nreal businesses.', 'hasil sebenar.\nbisnes sebenar.')}</span></figure>
       </section>
       <WebsiteExpectations locale={locale} whatsapp={whatsapp} />
+      <section class="offer-section" aria-labelledby="offer-existing-site">
+        <h2 id="offer-existing-site">{t('Already have a website?', 'Dah ada laman web?')}</h2>
+        <p>{t('Ask for a free review of your mobile enquiry journey, or check how we handle renewals, edits and handover.', 'Minta semakan percuma laluan pertanyaan mudah alih, atau semak cara kami mengurus pembaharuan, kemas kini dan serahan.')}</p>
+        <div class="offer-resource-links">
+          <a class="wb-button wb-secondary" href={bm ? '/bm/website-audit/' : '/website-audit/'}>{t('Request a free audit', 'Minta audit percuma')}</a>
+          <a class="wb-button wb-secondary" href={bm ? '/bm/services/#maintenance' : '/services/#maintenance'}>{t('See website aftercare', 'Lihat penjagaan laman web')}</a>
+        </div>
+      </section>
       <section class="offer-section" aria-labelledby="work"><p class="wb-eyebrow">{t('Built for real businesses', 'Untuk bisnes macam anda')}</p><h2 id="work">{t('See the work.', 'Ni antara yang kami dah buat.')}</h2><p>{t('Examples of our work. Each project has its own scope; these are not examples of everything included at RM799.', 'Setiap projek ni ikut keperluan pelanggan masing-masing. Jadi, bukan semua ciri yang anda nampak termasuk dalam harga mula RM799.')}</p><div class="offer-projects">{projects.map(project => <a href={project.href} target="_blank" rel="noopener noreferrer"><Image src={project.image} width={600} widths={[300, 600]} sizes="(max-width: 800px) 100vw, 30vw" alt={`${project.name} — ${project.kind}`} format="webp" loading="lazy" /><h3>{project.name}<span aria-hidden="true"> ↗</span></h3><p>{project.kind}</p></a>)}</div></section>
       <section class="offer-section" aria-labelledby="process"><p class="wb-eyebrow">{t('From first chat to launch', 'Dari perbualan ke pelancaran')}</p><h2 id="process">{t('A simple way to get started.', 'Macam ni kita mula.')}</h2><ol class="offer-process"><li><h3>01 / {t('Share your business', 'Cerita pasal bisnes anda')}</h3><p>{t('Tell us your services, content readiness and target launch date on WhatsApp.', 'WhatsApp kami. Cerita apa bisnes anda buat, apa yang diperlukan dan bila nak siap.')}</p></li><li><h3>02 / {t('Compare three options', 'Kami bagi 3 pilihan')}</h3><p>{t('Compare three tailored options with clear features, scope and pricing. We explain the differences so you can decide.', 'Kami susun 3 pilihan siap dengan ciri, skop dan harga. Tak pasti beza yang mana? Kita bincang sama-sama.')}</p></li><li><h3>03 / {t('Choose and begin', 'Pilih dan mula')}</h3><p>{t('Approve your chosen quotation and pay the agreed deposit. We build, review and launch according to that scope.', 'Dah jumpa pilihan yang sesuai? Setuju dengan sebut harga, bayar deposit dan kita mula. Lepas tu kita bina, semak sama-sama dan launch.')}</p></li></ol></section>
       <section class="offer-section" aria-labelledby="faq"><h2 id="faq">{t('Before you ask.', 'Mungkin anda tertanya…')}</h2>{faqs.map(([q,a]) => <details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</section>
@@ -65,6 +73,7 @@ const faqs = [
 </script>
 
 <style>
+  .offer-resource-links { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
   .offer { color: var(--wb-ink); background-color: var(--wb-paper); }
   .offer-nav, main, .offer-footer { max-width: 1280px; margin: auto; padding-inline: 32px; }
   .offer-nav { display:flex; justify-content:space-between; align-items:center; padding-block:24px; gap:24px; border-bottom:1px solid var(--wb-line); }
