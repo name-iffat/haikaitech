@@ -3061,6 +3061,10 @@ a.tines-logo-item:focus-visible {
   background: #f59e0b;
   box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
 }
+.ht-work-card__status--ongoing i {
+  background: var(--tines-cobalt, #1368e6);
+  box-shadow: 0 0 0 3px rgba(19, 104, 230, 0.18);
+}
 .ht-work-card__stack {
   margin: 2px 0 0;
   font: 500 11.5px/1.45 var(--tines-mono);

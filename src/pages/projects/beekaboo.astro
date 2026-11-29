@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import ServiceDetailLayout from '../../components/ServiceDetailLayout.astro';
+import storefront from '../../assets/projects/beekaboo-storefront.webp';
+
+const service = {
+  title: 'Beekaboo',
+  description: 'A children’s bedding storefront that helps parents find the right set by age group and product family.',
+  eyebrow: 'Live client project / Ecommerce',
+  pageTitle: 'Beekaboo Ecommerce Case Study | HaikaiTech',
+  pageDescription: 'See how Beekaboo’s ecommerce storefront guides Malaysian shoppers from product families and bedding sets to the cart.',
+  heroNote: '',
+  icon: 'blocks',
+};
+---
+
+<ServiceDetailLayout service={service} canonical="https://haikaitech.my/projects/beekaboo/" showDefaultActions={false} visualDecorative={false}>
+  <div slot="visual" class="sd-art beekaboo-art">
+    <Image src={storefront} alt="Beekaboo storefront showing its children’s bedding catalogue" width={1200} widths={[480, 800, 1200]} sizes="(max-width: 767px) 90vw, 54vw" format="webp" loading="eager" />
+  </div>
+  <section slot="content" class="sd-content-section" aria-labelledby="beekaboo-case-title">
+    <header class="sd-section-heading">
+      <h2 id="beekaboo-case-title">From product family to cart</h2>
+      <p>Beekaboo sells bedding for newborns, toddlers and preschoolers. The shop makes those ranges easy to find and gives each set its own product page.</p>
+    </header>
+    <dl class="sd-row-list">
+      <div class="sd-row"><dt>Find the right range</dt><dd>Parents can enter the catalogue from product-family links on the homepage or browse the shop.</dd></div>
+      <div class="sd-row"><dt>Compare the options</dt><dd>Category pages group newborn, toddler and preschool sets so shoppers can see relevant products together.</dd></div>
+      <div class="sd-row"><dt>Choose a set</dt><dd>Product pages sit one step from the catalogue, and the cart is available from the store navigation.</dd></div>
+    </dl>
+    <div class="sd-proof">
+      <a href="https://beekaboo.com.my/shop/" target="_blank" rel="noopener noreferrer">Open the Beekaboo store</a>
+      <a href="/services/ecommerce/">Explore ecommerce services</a>
+    </div>
+  </section>
+</ServiceDetailLayout>
+
+<style>
+  .beekaboo-art { min-height: 0; }
+  .beekaboo-art img { display: block; width: 100%; height: auto; }
+</style>

@@ -2,12 +2,13 @@
 import { getImage, Image } from 'astro:assets';
 import PenangBottomLeftCollage from './PenangBottomLeftCollage.astro';
 import ToyboxShowcaseIsland from '../../components/ToyboxShowcaseIsland';
+import { getWorkCatalog } from '../data/projects-catalog';
 import penangToyboxCollage from '../assets/hero/penang-toybox-collage.webp';
 
 import avsbinaSrc from '../assets/projects/avsbina.webp';
 import fuzzfloorMobileSrc from '../assets/projects/fuzzfloor-mobile.png';
 import medinSrc from '../assets/projects/medin-fragrances.webp';
-import adyumrahSrc from '../assets/projects/adyumrah-current.png';
+import beekabooSrc from '../assets/projects/beekaboo-storefront.webp';
 import mzeSrc from '../assets/projects/mze-workforce-demo.png';
 import aaBurgerSrc from '../assets/projects/aaburger-kiosk-desktop.png';
 import aaBurgerMobileSrc from '../assets/hero/aa-burger-order-screen.webp';
@@ -30,12 +31,14 @@ interface Props {
 }
 const { locale = 'en' } = Astro.props;
 const isBm = locale === 'bm';
+const { allProjects, liveCount } = getWorkCatalog(locale);
+const demoCount = allProjects.filter(project => project.status === 'demo').length;
 
 const [
   avsbinaOpt,
   fuzzfloorMobileOpt,
   medinOpt,
-  adyumrahOpt,
+  beekabooOpt,
   mzeOpt,
   aaBurgerOpt,
   aaBurgerMobileOpt,
@@ -44,7 +47,7 @@ const [
   getImage({ src: avsbinaSrc, width: 760, format: 'webp' }),
   getImage({ src: fuzzfloorMobileSrc, width: 380, format: 'webp' }),
   getImage({ src: medinSrc, width: 760, format: 'webp' }),
-  getImage({ src: adyumrahSrc, width: 520, format: 'webp' }),
+  getImage({ src: beekabooSrc, width: 520, format: 'webp' }),
   getImage({ src: mzeSrc, width: 760, format: 'webp' }),
   getImage({ src: aaBurgerSrc, width: 760, format: 'webp' }),
   getImage({ src: aaBurgerMobileSrc, width: 380, format: 'webp' }),
@@ -61,7 +64,7 @@ const showcaseImages = {
   avsbina: toAsset(avsbinaOpt),
   fuzzfloorMobile: toAsset(fuzzfloorMobileOpt),
   medin: toAsset(medinOpt),
-  adyumrah: toAsset(adyumrahOpt),
+  beekaboo: toAsset(beekabooOpt),
   mze: toAsset(mzeOpt),
   aaBurger: toAsset(aaBurgerOpt),
   aaBurgerMobile: toAsset(aaBurgerMobileOpt),
@@ -238,7 +241,7 @@ const whatsappHref = 'https://wa.me/60147533499?text=' + encodeURIComponent(copy
         <PenangBottomLeftCollage class="tines-wb__collage" />
       </div>
 
-      <ToyboxShowcaseIsland client:idle locale={locale} images={showcaseImages} />
+      <ToyboxShowcaseIsland client:idle locale={locale} images={showcaseImages} liveCount={liveCount} demoCount={demoCount} />
     </div>
   </div>
 </section>

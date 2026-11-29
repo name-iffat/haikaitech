@@ -12,7 +12,7 @@ export interface ShowcaseImages {
   avsbina: ShowcaseImageAsset;
   fuzzfloorMobile: ShowcaseImageAsset;
   medin: ShowcaseImageAsset;
-  adyumrah: ShowcaseImageAsset;
+  beekaboo: ShowcaseImageAsset;
   mze: ShowcaseImageAsset;
   aaBurger: ShowcaseImageAsset;
   aaBurgerMobile: ShowcaseImageAsset;
@@ -22,6 +22,8 @@ export interface ShowcaseImages {
 interface Props {
   locale?: 'en' | 'bm';
   images: ShowcaseImages;
+  liveCount: number;
+  demoCount: number;
 }
 
 type RouteId = 'site' | 'store' | 'system';
@@ -88,7 +90,7 @@ function SidebarIcon({ name }: { name: string }) {
   }
 }
 
-export default function ToyboxShowcaseIsland({ locale = 'en', images }: Props) {
+export default function ToyboxShowcaseIsland({ locale = 'en', images, liveCount, demoCount }: Props) {
   const isBm = locale === 'bm';
 
   const copy = isBm
@@ -98,7 +100,7 @@ export default function ToyboxShowcaseIsland({ locale = 'en', images }: Props) {
         composerHeading: 'Ceritakan bisnes anda, dapatkan pelan binaan',
         inputAriaLabel: 'Terangkan apa yang anda ingin bina untuk perniagaan anda',
         launchLabel: 'Hantar Ringkasan ↑',
-        footerCount: 'Projek Aktif (15) · Demo Interaktif (6)',
+        footerCount: `Projek Aktif (${liveCount}) · Demo (${demoCount})`,
         prevAria: 'Projek sebelumnya',
         nextAria: 'Projek seterusnya',
         playAria: 'Mainkan bab automatik',
@@ -187,7 +189,7 @@ export default function ToyboxShowcaseIsland({ locale = 'en', images }: Props) {
         composerHeading: 'Describe your business, get a build plan',
         inputAriaLabel: 'Describe what you want to build for your business',
         launchLabel: 'Launch Brief ↑',
-        footerCount: 'Live Projects (15) · Interactive Demos (6)',
+        footerCount: `Live Projects (${liveCount}) · Demos (${demoCount})`,
         prevAria: 'Previous projects',
         nextAria: 'Next projects',
         playAria: 'Play automatic scenes',
@@ -588,7 +590,7 @@ export default function ToyboxShowcaseIsland({ locale = 'en', images }: Props) {
                     </div>
                   )}
 
-                  {/* SCENE 1: Online Stores (Médin Fragrances + Ady Umrah Catalogue) */}
+                  {/* SCENE 1: Online Stores (Médin Fragrances + Beekaboo) */}
                   {chapterIdx === 1 && (
                     <div className="toybox-stage-grid toybox-stage-grid--stores">
                       <motion.a
@@ -620,23 +622,21 @@ export default function ToyboxShowcaseIsland({ locale = 'en', images }: Props) {
 
                       <div className="toybox-stage-side toybox-stage-side--col">
                         <motion.a
-                          href="https://adyumrahajj.com"
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          href="/projects/beekaboo/"
                           className="toybox-clay-mini"
                           initial={{ opacity: 0, y: 14 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.38, delay: 0.08, ease: EASE_OUT_EXPO }}
                         >
                           <img
-                            src={images.adyumrah.src}
-                            width={images.adyumrah.width}
-                            height={images.adyumrah.height}
-                            alt="Ady Umrah package catalogue"
+                            src={images.beekaboo.src}
+                            width={images.beekaboo.width}
+                            height={images.beekaboo.height}
+                            alt={isBm ? 'Katalog produk Beekaboo' : 'Beekaboo product catalogue'}
                             loading="lazy"
                             decoding="async"
                           />
-                          <span>adyumrahajj.com</span>
+                          <span>beekaboo.com.my</span>
                         </motion.a>
 
                         <motion.div

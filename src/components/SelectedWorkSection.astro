@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { getWorkCatalog } from '../data/projects-catalog';
+import { getWorkCatalog, getWorkStatusCopy } from '../data/projects-catalog';
 import { localizeHref, type SiteLocale } from '../utils/i18n';
 
 interface Props {
@@ -10,6 +10,7 @@ const { locale = 'en' } = Astro.props;
 const isBm = locale === 'bm';
 
 const { industries, industryById, allProjects, totalCount, flagshipCount } = getWorkCatalog(locale);
+const statusCopy = getWorkStatusCopy(locale);
 const archiveHref = localizeHref('/projects/', locale);
 ---
 
@@ -38,8 +39,8 @@ const archiveHref = localizeHref('/projects/', locale);
       </h2>
       <p class="ht-work__sub">
         {isBm
-          ? `Pilih industri untuk melihat ${totalCount} laman web, aliran pesanan dan sistem perniagaan sebenar dari studio Pulau Pinang kami.`
-          : `Pick an industry to browse ${totalCount} real websites, ordering flows and business systems built at our Penang studio.`}
+          ? `Pilih industri untuk melihat ${totalCount} projek pelanggan, demo dan pratonton dari studio Pulau Pinang kami.`
+          : `Pick an industry to browse ${totalCount} client projects, interactive demos and previews from our Penang studio.`}
       </p>
     </header>
 
@@ -181,13 +182,7 @@ const archiveHref = localizeHref('/projects/', locale);
           const ind = industryById[project.industry];
           const primaryHref = project.caseStudyHref ?? project.href;
           const isExternal = !project.caseStudyHref;
-          const statusLabel = isBm
-            ? project.status === 'demo'
-              ? 'Demo'
-              : 'Aktif'
-            : project.status === 'demo'
-              ? 'Demo'
-              : 'Live';
+          const status = statusCopy[project.status];
 
           return (
             <li
@@ -212,7 +207,7 @@ const archiveHref = localizeHref('/projects/', locale);
                       </span>
                       <span class={`ht-work-card__status ht-work-card__status--${project.status}`}>
                         <i aria-hidden="true"></i>
-                        {statusLabel}
+                        {status.label}
                       </span>
                     </div>
                     <h3 class="ht-crawford-card__title">{project.name}</h3>

@@ -1,4 +1,5 @@
 ---
+import safarImage from '../../assets/projects/safar-demo.webp';
 import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import UmrahPackageConfigurator from '../../components/UmrahPackageConfigurator';
@@ -91,11 +92,12 @@ const faqs = [
       </section>
 
       <section class="umrah-section umrah-work-section" aria-labelledby="work-title">
-        <div class="umrah-section-heading umrah-section-heading--split"><div><p class="umrah-kicker">PENGALAMAN KERJA</p><h2 id="work-title">Beberapa projek travel sebenar.</h2></div><p>Setiap projek ikut objektif dan keperluan pelanggan masing-masing. Ciri yang anda lihat tidak semestinya termasuk dalam Starter.</p></div>
+        <div class="umrah-section-heading umrah-section-heading--split"><div><p class="umrah-kicker">PENGALAMAN KERJA</p><h2 id="work-title">Projek travel dan demo operasi.</h2></div><p>Lihat contoh laman pelanggan dan cara agensi boleh mengurus tempahan dan pelepasan dalam demo Safar.</p></div>
         <div class="umrah-work-grid">
           <a class="umrah-work-card" href="https://adyumrahajj.com" target="_blank" rel="noopener noreferrer"><div class="umrah-work-card__image"><Image src={adyUmrahImage} width={900} widths={[450, 700, 900]} sizes="(max-width: 700px) 100vw, 50vw" alt="Paparan website Ady Umrah Hajj, projek agensi umrah HaikaiTech" format="webp" loading="lazy" /></div><div><span>AGENSI UMRAH · KATALOG PAKEJ</span><h3>Ady Umrah Hajj <b aria-hidden="true">↗</b></h3><p>Website agensi umrah dengan katalog pakej dan dashboard admin.</p></div></a>
           <a class="umrah-work-card" href="https://murtazjiumrah.haikaitech.my/" target="_blank" rel="noopener noreferrer"><div class="umrah-work-card__image"><Image src={murtajizImage} width={900} widths={[450, 700, 900]} sizes="(max-width: 700px) 100vw, 50vw" alt="Paparan website Murtajiz Travel, platform kandungan agensi travel" format="webp" loading="lazy" /></div><div><span>TRAVEL · KANDUNGAN CMS</span><h3>Murtajiz Travel <b aria-hidden="true">↗</b></h3><p>Platform agensi travel dengan kandungan yang diurus melalui CMS.</p></div></a>
           <a class="umrah-work-card umrah-work-card--wide" href="https://hijrahumrah.haikaitech.my/" target="_blank" rel="noopener noreferrer"><div class="umrah-work-card__image"><Image src={hijrahImage} width={900} widths={[450, 700, 900]} sizes="(max-width: 700px) 100vw, 50vw" alt="Paparan website Hijrah Umrah, projek kandungan berfokus pada keperluan pelanggan" format="webp" loading="lazy" /></div><div><span>UMRAH · PENGALAMAN PELANGGAN</span><h3>Hijrah Umrah <b aria-hidden="true">↗</b></h3><p>Reka bentuk dan kandungan untuk pengalaman digital yang lebih jelas.</p></div></a>
+          <a class="umrah-work-card" href="https://safar.haikaitech.my/" target="_blank" rel="noopener noreferrer"><div class="umrah-work-card__image"><Image src={safarImage} width={900} widths={[450, 700, 900]} sizes="(max-width: 700px) 100vw, 50vw" alt="Papan pemuka operasi Safar dengan rekod contoh" format="webp" loading="lazy" /></div><div><span>DEMO · OPERASI AGENSI</span><h3>Safar <b aria-hidden="true">↗</b></h3><p>Teroka tempahan, pelepasan, dokumen dan bayaran melalui data contoh.</p></div></a>
         </div>
       </section>
 

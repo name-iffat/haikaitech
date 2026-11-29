@@ -16,6 +16,10 @@ import aaBurgerImg from '../assets/projects/aaburger-kiosk-desktop.png';
 import cityThreeImg from '../assets/projects/citythree-desktop.png';
 import kopiTebuImg from '../assets/projects/kopitebu-desktop.png';
 import fuzzfloorMobileImg from '../assets/projects/fuzzfloor-mobile.png';
+import beekabooImg from '../assets/projects/beekaboo-storefront.webp';
+import mzFleetImg from '../assets/projects/mz-fleet-demo.webp';
+import kreatifImg from '../assets/projects/kreatif-unggul-preview.webp';
+import safarImg from '../assets/projects/safar-demo.webp';
 
 export type IndustryId =
   | 'construction'
@@ -38,11 +42,27 @@ export interface IndustryWithCount extends IndustryMeta {
   count: number;
 }
 
+type WorkStatus = 'live' | 'demo' | 'ongoing';
+
+export function getWorkStatusCopy(locale: SiteLocale) {
+  return locale === 'bm'
+    ? {
+        live: { label: 'Aktif', action: 'Buka laman' },
+        demo: { label: 'Demo', action: 'Buka demo' },
+        ongoing: { label: 'Dalam pembangunan', action: 'Buka pratonton' },
+      }
+    : {
+        live: { label: 'Live', action: 'Open live' },
+        demo: { label: 'Demo', action: 'Open demo' },
+        ongoing: { label: 'Ongoing', action: 'Open preview' },
+      };
+}
+
 export interface WorkItem {
   id: string;
   name: string;
   industry: IndustryId;
-  status: 'live' | 'demo';
+  status: WorkStatus;
   flagship: boolean;
   purpose: string;
   href: string;
@@ -137,7 +157,11 @@ const displayOrder = [
   'atone',
   'murtajiz',
   'hijrah',
+  'safar',
   'medin',
+  'beekaboo',
+  'mz-fleet',
+  'kreatif-unggul',
   'kopitebu',
   'citythree',
   'clarity-learncentre',
@@ -266,8 +290,8 @@ export function getWorkCatalog(locale: SiteLocale = 'en') {
       status: 'demo',
       flagship: true,
       purpose: isBm
-        ? 'Papan pemuka pengurusan tenaga kerja untuk rekod staf, jadual dan operasi harian.'
-        : 'Workforce management dashboard for tracking staff, schedules and daily operations.',
+        ? 'Demo pengurusan tenaga kerja. Buka papan pemuka untuk melihat rekod staf dan status permit.'
+        : 'Workforce management demo. Start at the dashboard to explore staff records and permit status.',
       href: 'https://mzdemo.haikaitech.my/',
       skills: ['Staff Dashboard', 'Operations UI', 'Role Workflows'],
       image: workforceDemoImg,
@@ -346,9 +370,50 @@ export function getWorkCatalog(locale: SiteLocale = 'en') {
     },
   ];
 
+  standaloneBuilds.push(
+    {
+      id: 'safar', name: 'Safar', industry: 'travel', status: 'demo', flagship: false,
+      purpose: isBm ? 'Demo operasi agensi umrah. Teroka tempahan, persediaan pelepasan, dokumen dan bayaran dengan rekod contoh.' : 'Umrah agency operations demo. Explore sample bookings, departure readiness, documents and payments.',
+      href: 'https://safar.haikaitech.my/',
+      skills: ['Bookings', 'Departure Dashboard', 'Travel Operations'], image: safarImg,
+      stageBg: 'linear-gradient(155deg, #dcefe7, #b6ddcb)',
+      alt: isBm ? 'Papan pemuka demo Safar untuk agensi umrah' : 'Safar demo workspace for an Umrah travel agency',
+      host: 'safar.haikaitech.my',
+    },
+    {
+      id: 'beekaboo', name: 'Beekaboo', industry: 'fnb-retail', status: 'live', flagship: false,
+      purpose: isBm ? 'Kedai kelengkapan tidur kanak-kanak dengan kategori mengikut peringkat umur.' : 'Children’s bedding storefront organised by product family and age group.',
+      href: 'https://beekaboo.com.my/', caseStudyHref: '/projects/beekaboo/',
+      skills: ['Ecommerce', 'Product Catalogue', 'Mobile UX'], image: beekabooImg,
+      stageBg: 'linear-gradient(155deg, #fff4e2, #f0d9ce)',
+      alt: isBm ? 'Katalog produk Beekaboo' : 'Beekaboo product catalogue',
+      host: 'beekaboo.com.my',
+    },
+    {
+      id: 'mz-fleet', name: 'MZ Fleet', industry: 'systems-apps', status: 'demo', flagship: false,
+      purpose: isBm ? 'Demo pengurusan pengangkutan. Buka Dispatch Calendar untuk melihat tempahan serta tugasan pemandu dan kenderaan.' : 'Transport management demo. Open Dispatch Calendar to explore sample bookings and driver and vehicle assignments.',
+      href: 'https://mz-fleet-tms-prototype.vercel.app/',
+      skills: ['Dispatch Calendar', 'Fleet Management', 'Bookings'], image: mzFleetImg,
+      stageBg: 'linear-gradient(155deg, #dce8fa, #bfd6f6)',
+      alt: isBm ? 'Papan pemuka demo MZ Fleet dengan data contoh' : 'MZ Fleet dashboard with sample data',
+      host: 'mz-fleet-tms-prototype.vercel.app',
+    },
+    {
+      id: 'kreatif-unggul', name: 'Kreatif Unggul Resources', industry: 'b2b', status: 'ongoing', flagship: false,
+      purpose: isBm ? 'Pratonton laman B2B untuk bekalan perubatan, penyelenggaraan dan pembinaan.' : 'B2B website preview for medical supplies, maintenance and construction services.',
+      href: 'https://kreatif-unggul-web.iffathaikal7.workers.dev/',
+      skills: ['Product Catalogue', 'Project Portfolio', 'Enquiry Flow'], image: kreatifImg,
+      stageBg: 'linear-gradient(155deg, #e2edf9, #c5d8ef)',
+      alt: isBm ? 'Pratonton laman Kreatif Unggul Resources' : 'Kreatif Unggul Resources website preview',
+      host: 'kreatif-unggul-web.iffathaikal7.workers.dev',
+    },
+  );
+
   const archiveWorkItems: WorkItem[] = PROJECTS.map((project) => {
     const matchedImg = archiveImages.find((image) => image.src === project.image);
-    const rawPurpose = isBm ? (bmHome.projects.archivePurpose[project.id] ?? project.purpose) : project.purpose;
+    const rawPurpose = project.id === 'binapro'
+      ? (isBm ? 'Demo laman kontraktor. Lihat bagaimana servis dan kekuatan syarikat diperkenalkan.' : 'Contractor website demo. See how the page presents services and company credentials.')
+      : isBm ? (bmHome.projects.archivePurpose[project.id] ?? project.purpose) : project.purpose;
     return {
       id: project.id,
       name: cleanCopy(project.name),

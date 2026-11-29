@@ -53,6 +53,19 @@ export function getStaticPaths() {
 const { project } = Astro.props as { project: Project };
 const projectImg = projectImages[project.id];
 const related = PROJECTS.filter(p => p.id !== project.id).slice(0, 3);
+const contractorStories: Record<string, { goal: string; flow: string; delivered: string }> = {
+  atone: {
+    goal: 'Help homeowners in Kuala Lumpur find the right fencing, awning or grille service and request a quote.',
+    flow: 'Visitors can read the site in Bahasa Melayu or English, check the services and completed work, and move into the enquiry flow on mobile.',
+    delivered: 'A bilingual service website with project examples, local search basics and a clear route to request a quotation.',
+  },
+  avsbina: {
+    goal: 'Help prospective design-and-build customers picture the work before booking a consultation.',
+    flow: 'Visitors can explore a 3D example and move from that preview to a project enquiry. It gives them a concrete starting point for the conversation.',
+    delivered: 'A website centred on the 3D consultation flow, with service and project information and a clear enquiry path.',
+  },
+};
+const story = contractorStories[project.id];
 ---
 
 <BaseLayout title={`${project.name} — HaikaiTech Portfolio`} description={project.purpose} canonical={`https://haikaitech.my/projects/${project.id}/`}>
@@ -101,6 +114,16 @@ const related = PROJECTS.filter(p => p.id !== project.id).slice(0, 3);
           </span>
         ))}
       </div>
+
+      {story && <section class="mb-16" aria-labelledby="project-journey">
+        <h2 id="project-journey" class="text-2xl font-bold text-slate-900 mb-6 font-sans">The customer journey</h2>
+        <dl class="grid gap-4">
+          <div class="rounded-lg border border-slate-200 bg-white p-4"><dt class="font-semibold text-slate-900">Client goal</dt><dd class="mt-1 text-slate-600">{story.goal}</dd></div>
+          <div class="rounded-lg border border-slate-200 bg-white p-4"><dt class="font-semibold text-slate-900">How visitors use it</dt><dd class="mt-1 text-slate-600">{story.flow}</dd></div>
+          <div class="rounded-lg border border-slate-200 bg-white p-4"><dt class="font-semibold text-slate-900">What shipped</dt><dd class="mt-1 text-slate-600">{story.delivered}</dd></div>
+        </dl>
+        <a href="/contractor-websites/" class="inline-block mt-4 text-sm underline">Explore websites for contractors</a>
+      </section>}
 
       <!-- Tech Stack -->
       <div class="mb-16">

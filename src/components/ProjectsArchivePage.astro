@@ -6,7 +6,7 @@ import MetaPixel from './MetaPixel.astro';
 import LenisScroll from './LenisScroll.astro';
 import HomeFooter from '../../components/HomeFooter';
 import StickyBooking from '../../components/StickyBooking';
-import { getWorkCatalog } from '../data/projects-catalog';
+import { getWorkCatalog, getWorkStatusCopy } from '../data/projects-catalog';
 import type { SiteLocale } from '../utils/i18n';
 import '../styles/tines-home.css';
 
@@ -17,6 +17,12 @@ const { locale = 'en' } = Astro.props;
 const isBm = locale === 'bm';
 
 const { industries, industryById, allProjects, totalCount, liveCount } = getWorkCatalog(locale);
+const statusCopy = getWorkStatusCopy(locale);
+const statusFilters = [
+  { id: 'live', count: liveCount },
+  { id: 'demo', count: allProjects.filter(project => project.status === 'demo').length },
+  { id: 'ongoing', count: allProjects.filter(project => project.status === 'ongoing').length },
+] as const;
 
 const homeHref = isBm ? '/bm/' : '/';
 const canonical = isBm ? 'https://haikaitech.my/bm/projects/' : 'https://haikaitech.my/projects/';
@@ -27,10 +33,10 @@ const alternates = {
 
 const pageTitle = isBm
   ? 'Semua Projek & Demo | HaikaiTech Pulau Pinang'
-  : 'All Projects & Live Builds | HaikaiTech';
+  : 'Projects, Demos & Previews | HaikaiTech';
 const pageDesc = isBm
-  ? `Teroka semua ${totalCount} laman web, kedai dalam talian dan sistem operasi yang dibina oleh HaikaiTech untuk perniagaan Malaysia.`
-  : `Browse all ${totalCount} real websites, ordering flows, and internal business systems built by HaikaiTech across Malaysia.`;
+  ? `Teroka ${totalCount} projek pelanggan, demo dan pratonton daripada HaikaiTech.`
+  : `Browse ${totalCount} client projects, interactive demos and work-in-progress previews from HaikaiTech.`;
 ---
 
 <BaseLayout
@@ -64,12 +70,12 @@ const pageDesc = isBm
             />
 
             <h1 class="ht-work__title">
-              {isBm ? 'Semua binaan & demo kami.' : 'All shipped builds & demos.'}
+              {isBm ? 'Projek, demo dan pratonton.' : 'Projects, demos & previews.'}
             </h1>
             <p class="ht-work__sub">
               {isBm
-                ? `Koleksi lengkap ${totalCount} laman web, sistem operasi dan produk digital dari studio HaikaiTech Pulau Pinang.`
-                : `Full archive of ${totalCount} client websites, ordering flows, and internal business systems built by our Penang studio.`}
+                ? `Teroka ${totalCount} projek pelanggan, demo dan pratonton dari studio Pulau Pinang kami.`
+                : `Browse ${totalCount} client projects, interactive demos and previews from our Penang studio.`}
             </p>
           </div>
 
@@ -80,9 +86,11 @@ const pageDesc = isBm
               <button type="button" class="ht-work-tab" data-archive-filter="all" aria-pressed="true">
                 {isBm ? `Semua (${totalCount})` : `All (${totalCount})`}
               </button>
-              <button type="button" class="ht-work-tab" data-archive-filter="live" aria-pressed="false">
-                {isBm ? `Aktif (${liveCount})` : `Live (${liveCount})`}
-              </button>
+              {statusFilters.map(({ id, count }) => (
+                <button type="button" class="ht-work-tab" data-archive-filter={id} data-title={statusCopy[id].label} aria-pressed="false">
+                  {statusCopy[id].label} ({count})
+                </button>
+              ))}
               {industries.map((ind) => (
                 <button
                   type="button"
@@ -106,13 +114,7 @@ const pageDesc = isBm
               const ind = industryById[project.industry];
               const primaryHref = project.caseStudyHref ?? project.href;
               const isExternal = !project.caseStudyHref;
-              const statusLabel = isBm
-                ? project.status === 'demo'
-                  ? 'Demo'
-                  : 'Aktif'
-                : project.status === 'demo'
-                  ? 'Demo'
-                  : 'Live';
+              const status = statusCopy[project.status];
 
               return (
                 <li
@@ -131,7 +133,7 @@ const pageDesc = isBm
                         </span>
                         <span class={`ht-work-card__status ht-work-card__status--${project.status}`}>
                           <i aria-hidden="true"></i>
-                          {statusLabel}
+                          {status.label}
                         </span>
                       </div>
                       <h2 class="ht-crawford-card__title">
@@ -233,7 +235,7 @@ const pageDesc = isBm
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {isBm ? (project.status === 'demo' ? 'Buka demo' : 'Buka laman') : project.status === 'demo' ? 'Open demo' : 'Open live'}{' '}
+                      {status.action}{' '}
                       <span aria-hidden="true">&#8599;</span>
                     </a>
                   </div>
@@ -272,12 +274,7 @@ const pageDesc = isBm
 
       let visible = 0;
       cards.forEach((card) => {
-        const show =
-          key === 'all'
-            ? true
-            : key === 'live'
-              ? card.dataset.status === 'live'
-              : card.dataset.industry === key;
+        const show = key === 'all' || card.dataset.status === key || card.dataset.industry === key;
 
         card.hidden = !show;
         if (show) visible += 1;
