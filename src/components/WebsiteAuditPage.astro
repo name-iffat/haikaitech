@@ -1,5 +1,6 @@
 ---
 import ServiceDetailLayout from './ServiceDetailLayout.astro';
+import WorkbenchIcon from './WorkbenchIcon.astro';
 import '../styles/website-tools.css';
 import type { SiteLocale } from '../utils/i18n';
 
@@ -53,9 +54,9 @@ const messages = {
 
   <section slot="content" class="sd-content-section" aria-labelledby="audit-example-title">
     <header class="sd-section-heading">
+      <WorkbenchIcon name="globe" size={22} />
       <h2 id="audit-example-title">{t('What we look at', 'Apa yang kami semak')}</h2>
-      <p>{t('Mobile enquiries, project proof, page speed and local search basics.', 'Pertanyaan melalui telefon, contoh projek, kelajuan laman dan asas carian setempat.')}</p>
-      <p><a href={bm ? '/bm/contractor-websites/' : '/contractor-websites/'}>{t('Explore contractor websites', 'Teroka laman web kontraktor')}</a></p>
+      <p>{t('Mobile enquiries, project proof, page speed and local search basics.', 'Pertanyaan melalui telefon, contoh projek, kelajuan laman dan asas carian setempat.')} <a class="sd-text-link" href={bm ? '/bm/contractor-websites/' : '/contractor-websites/'}>{t('Explore contractor websites', 'Teroka laman web kontraktor')}</a></p>
     </header>
     <dl class="sd-row-list">
       <div class="sd-row"><dt><a href="/projects/atone/">AT One Construction</a></dt><dd>{t('A bilingual route from services and completed work to a quote request.', 'Laluan dwibahasa daripada servis dan hasil kerja kepada permintaan sebut harga.')}</dd></div>

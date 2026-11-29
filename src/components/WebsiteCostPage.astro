@@ -1,5 +1,6 @@
 ---
 import ServiceDetailLayout from './ServiceDetailLayout.astro';
+import WorkbenchIcon from './WorkbenchIcon.astro';
 import { websiteStarts } from '../data/website-estimates';
 import '../styles/website-tools.css';
 import type { SiteLocale } from '../utils/i18n';
@@ -72,6 +73,7 @@ const copy = {
 
   <section slot="content" class="sd-content-section" aria-labelledby="estimate-basis-title">
     <header class="sd-section-heading">
+      <WorkbenchIcon name="list-check" size={22} />
       <h2 id="estimate-basis-title">{t('What goes into the estimate', 'Bagaimana anggaran ini dibuat')}</h2>
       <p>{t('The tool uses HaikaiTech’s published starting prices. Extra pages, multilingual content, booking and custom integrations need a scope review.', 'Alat ini menggunakan harga permulaan HaikaiTech. Halaman tambahan, kandungan berbilang bahasa, tempahan dan integrasi tersuai memerlukan semakan skop.')}</p>
     </header>

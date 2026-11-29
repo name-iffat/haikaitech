@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import ServiceDetailLayout from './ServiceDetailLayout.astro';
+import WorkbenchIcon from './WorkbenchIcon.astro';
 import atOne from '../assets/projects/atone.webp';
 import type { SiteLocale } from '../utils/i18n';
 
@@ -25,6 +26,7 @@ const service = {
   </div>
   <section slot="content" class="sd-content-section" aria-labelledby="contractor-work">
     <header class="sd-section-heading">
+      <WorkbenchIcon name="wrench" size={22} />
       <h2 id="contractor-work">{t('From completed work to a quote request', 'Daripada projek siap kepada permintaan sebut harga')}</h2>
       <p>{t('Give homeowners clear service and location details, show examples of the work, then make it easy to ask about the job.', 'Berikan maklumat servis dan kawasan liputan, tunjukkan contoh projek dan mudahkan pelanggan bertanya tentang kerja mereka.')}</p>
     </header>

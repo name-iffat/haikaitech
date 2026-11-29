@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import ServiceDetailLayout from '../../components/ServiceDetailLayout.astro';
+import WorkbenchIcon from '../../components/WorkbenchIcon.astro';
 import storefront from '../../assets/projects/beekaboo-storefront.webp';
 
 const service = {
@@ -20,6 +21,7 @@ const service = {
   </div>
   <section slot="content" class="sd-content-section" aria-labelledby="beekaboo-case-title">
     <header class="sd-section-heading">
+      <WorkbenchIcon name="blocks" size={22} />
       <h2 id="beekaboo-case-title">From product family to cart</h2>
       <p>Beekaboo sells bedding for newborns, toddlers and preschoolers. The shop makes those ranges easy to find and gives each set its own product page.</p>
     </header>
