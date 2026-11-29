@@ -1,12 +1,12 @@
 # Website audit pilot
 
-The Malaysian intake week starts Monday at midnight in Asia/Kuala_Lumpur. The direct EN/BM form and the Business Toolkit use the same D1 queue. The system accepts three websites per week and deduplicates by hostname within that week.
+The public Toolkit page links to the EN/BM audit form. Requests go to a dedicated HubSpot form. Confirm up to three reviews per Malaysia week, starting Monday at midnight in Asia/Kuala_Lumpur.
 
 ## Release order
 
-1. In the Business Toolkit project, apply migration `0003_website_audit_requests.sql` to the environment that will receive the pilot. Confirm that `DB`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL` and `ADMIN_EMAIL` are configured for that environment.
-2. Release the Toolkit first. The new public endpoint is `POST /api/website-audits`. For the main site, leave `PUBLIC_AUDIT_ENDPOINT` unset to use the Toolkit production endpoint. For an isolated preview, point it at that environment's endpoint and allow only the preview origin there.
-3. Release the portfolio after the Toolkit intake is ready. Existing audit leads remain in the previous Toolkit data. The three-slot cap starts with rows in the new queue.
+1. Create a dedicated Website Audit Request form in the HaikaiTech HubSpot account. Add the Email, Website URL and Message properties (`email`, `website`, `message`). Message records the request language and agreement to audit follow-up.
+2. Set the notification recipient and use a request-received confirmation. Keep acceptance of audit slots manual. Use the form submitted date to review requests in order and check duplicate websites before confirming a slot.
+3. Set `PUBLIC_HUBSPOT_AUDIT_FORM_ID` to the dedicated form ID and `PUBLIC_WEBSITE_AUDIT_OPEN=true` in the portfolio build environment. The form stays closed without both settings.
 
 ## Review checklist
 
@@ -33,29 +33,6 @@ Iffat, HaikaiTech
 
 ## Review queue and pilot metrics
 
-Use the audit notification email or query the queue in the Toolkit D1 database. The queue remains the record of accepted requests if an email fails.
+Review the dedicated form submissions in HubSpot. Record when each slot is confirmed, the review is sent, the enquiry qualifies, or a quote is issued. Once three slots are confirmed for a Malaysia week, tell remaining applicants when the next slots open. Confirm their availability before assigning a later slot.
 
-```sql
-SELECT id, website, email, locale, source, created_at
-FROM website_audit_requests
-WHERE completed_at IS NULL
-ORDER BY week_start, slot;
-```
-
-After sending the review, mark the request complete. Use the same reference to record when the enquiry becomes qualified or receives a quotation.
-
-```sql
-UPDATE website_audit_requests
-SET completed_at = COALESCE(completed_at, datetime('now'))
-WHERE id = '<audit reference>';
-
-UPDATE website_audit_requests
-SET qualified_at = COALESCE(qualified_at, datetime('now'))
-WHERE id = '<audit reference>';
-
-UPDATE website_audit_requests
-SET quoted_at = COALESCE(quoted_at, datetime('now'))
-WHERE id = '<audit reference>';
-```
-
-At the end of two weeks, compare accepted requests, completed audits, qualified enquiries and quotations. Use the time between `created_at` and `completed_at` to decide what turnaround to publish.
+After two weeks, compare requests, confirmed slots, completed audits, qualified enquiries and quotations. Use actual review time to decide what turnaround to publish.

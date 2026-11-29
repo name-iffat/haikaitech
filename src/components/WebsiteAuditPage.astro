@@ -5,7 +5,9 @@ import '../styles/website-tools.css';
 import type { SiteLocale } from '../utils/i18n';
 
 const { locale = 'en' } = Astro.props as { locale?: SiteLocale };
-const auditOpen = import.meta.env.PUBLIC_WEBSITE_AUDIT_OPEN === 'true';
+const formId = import.meta.env.PUBLIC_HUBSPOT_AUDIT_FORM_ID?.trim() ?? '';
+const auditOpen = import.meta.env.PUBLIC_WEBSITE_AUDIT_OPEN === 'true'
+  && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(formId);
 const bm = locale === 'bm';
 const t = (en: string, ms: string) => bm ? ms : en;
 const alternates = {
@@ -15,17 +17,15 @@ const alternates = {
 const service = {
   eyebrow: t('Website audit', 'Audit laman web'),
   title: t('Free website audit for contractors.', 'Audit laman web percuma untuk kontraktor.'),
-  description: t('We review how people find your work and request a quote on mobile. You’ll get up to three findings by email, with a simple check and a first fix for each.', 'Kami semak cara pelanggan mencari hasil kerja anda dan meminta sebut harga melalui telefon. Anda akan terima sehingga tiga dapatan melalui e-mel, dengan cara semakan dan cadangan pembaikan untuk setiap dapatan.'),
+  description: t('If we confirm a slot, we’ll review how people find your work and request a quote on mobile, then email up to three findings.', 'Jika slot disahkan, kami akan menyemak cara pelanggan mencari hasil kerja anda dan meminta sebut harga melalui telefon, kemudian menghantar sehingga tiga dapatan melalui e-mel.'),
   pageTitle: t('Free Website Audit for Contractors | HaikaiTech', 'Audit Laman Web Kontraktor Percuma | HaikaiTech'),
   pageDescription: t('A human-reviewed website audit for contractors and renovation businesses in Malaysia. Get practical feedback on your WhatsApp enquiry flow, mobile experience and local search.', 'Semakan laman web untuk kontraktor dan syarikat ubah suai di Malaysia. Dapatkan maklum balas tentang pertanyaan WhatsApp, pengalaman mudah alih dan carian setempat.'),
   heroNote: auditOpen ? t('Three reviews available each week.', 'Tiga slot semakan setiap minggu.') : '',
   icon: 'globe',
 };
-const endpoint = import.meta.env.PUBLIC_AUDIT_ENDPOINT || 'https://invoice.haikaitech.my/api/website-audits';
+const endpoint = 'https://api-na2.hsforms.com/submissions/v3/integration/submit/248131052/' + formId;
 const messages = {
-  accepted: t('Your request is in the queue. We’ll email your review.', 'Permintaan anda sudah dalam giliran. Kami akan e-mel hasil semakan.'),
-  duplicate: t('This website is already in this week’s queue.', 'Laman web ini sudah berada dalam giliran minggu ini.'),
-  full: t('This week is full. Requests reopen on {date}, Malaysia time.', 'Slot minggu ini penuh. Permintaan dibuka semula pada {date}, waktu Malaysia.'),
+  received: t('Request received. We’ll confirm availability by email.', 'Permintaan diterima. Kami akan mengesahkan ketersediaan slot melalui e-mel.'),
   invalid: t('Check the public website address, email and consent checkbox.', 'Semak alamat laman web awam, e-mel dan kotak persetujuan.'),
   error: t('We couldn’t confirm your request. Please try again.', 'Permintaan belum dapat disahkan. Sila cuba lagi.'),
 };
@@ -88,6 +88,18 @@ const messages = {
       event.preventDefault();
       if (button.disabled) return;
       const fields = new FormData(form);
+      if (fields.get('companyFax') || fields.get('consent') !== 'on') return;
+      const rawWebsite = String(fields.get('website') ?? '').trim();
+      let website: URL;
+      try {
+        website = new URL(/^[a-z][a-z\d+.-]*:/i.test(rawWebsite) ? rawWebsite : 'https://' + rawWebsite);
+        if (!['http:', 'https:'].includes(website.protocol) || website.username || website.password || !website.hostname.includes('.')) throw new Error();
+        website.search = '';
+        website.hash = '';
+      } catch {
+        output.textContent = copy.invalid;
+        return;
+      }
       button.disabled = true;
       form.setAttribute('aria-busy', 'true');
       output.textContent = '';
@@ -97,25 +109,19 @@ const messages = {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            website: fields.get('website'), email: fields.get('email'),
-            consent: fields.get('consent') === 'on', companyFax: fields.get('companyFax'), locale,
+            fields: [
+              { name: 'email', value: String(fields.get('email')).trim() },
+              { name: 'website', value: website.href },
+              { name: 'message', value: 'Website audit request · ' + (locale === 'bm' ? 'BM' : 'EN') + ' · Requester agreed to be contacted about this audit.' },
+            ],
+            context: { pageUri: window.location.origin + window.location.pathname, pageName: document.title },
           }),
         });
-        const result = await response.json();
-        const status = typeof result.status === 'string' && Object.hasOwn(copy, result.status) ? result.status : 'error';
-        let message = copy[status];
-        if (status === 'full') {
-          const date = new Date(result.nextOpening);
-          message = Number.isNaN(date.getTime()) ? copy.error : message.replace('{date}', new Intl.DateTimeFormat(locale === 'bm' ? 'ms-MY' : 'en-MY', {
-            weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Kuala_Lumpur',
-          }).format(date));
-        }
-        output.textContent = message;
-        contact.hidden = !['accepted', 'full', 'duplicate'].includes(status);
-        if (status === 'accepted') {
-          form.reset();
-          track('website_audit_accepted', locale);
-        }
+        if (!response.ok) throw new Error();
+        output.textContent = copy.received;
+        contact.hidden = false;
+        form.reset();
+        track('website_audit_requested', locale);
       } catch {
         output.textContent = copy.error;
       } finally {
