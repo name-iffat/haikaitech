@@ -826,8 +826,13 @@ body:has(.tines-home) .paper-texture {
   outline-offset: 3px;
 }
 .tines-hero__credentials img {
-  width: clamp(54px, 7vw, 68px);
+  width: 76px;
   height: auto;
+}
+@media (max-width: 540px) {
+  .tines-hero__credentials img {
+    width: 60px;
+  }
 }
 
 /* 2-Line Display H1 + Flying Koji Mascot */
