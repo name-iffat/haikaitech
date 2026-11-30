@@ -2067,6 +2067,7 @@ a.tines-logo-item:focus-visible {
   gap: 14px;
 }
 .tines-coaching-link {
+  flex-basis: 100%;
   font: 700 11.5px/1 var(--tines-mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;

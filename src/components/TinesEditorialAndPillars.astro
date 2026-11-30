@@ -48,11 +48,11 @@ const copy = isBm
       coaching: {
         badge: 'BAHARU · LATIHAN PRAKTIKAL',
         title: 'Latihan Automasi AI untuk Pengasas & Pasukan',
-        body: 'Sesi praktikal 1-ke-1 atau berkumpulan untuk membina aliran kerja harian, automasi kod dan pembantu bisnes AI menggunakan alat yang kami gunakan. Sesi diadakan secara bersemuka di Pulau Pinang atau dalam talian.',
-        primaryLabel: 'TEMPAH LATIHAN DI WHATSAPP →',
-        primaryHref: waLink(
-          'Salam HaikaiTech, saya berminat dengan Latihan Automasi AI (Hermes, Codex & Claude Code) untuk pasukan kami.'
-        ),
+        body: 'Bawa satu tugasan daripada bisnes anda dan bina aliran kerja AI yang boleh digunakan semula. Pilih sesi 1-ke-1 atau berkumpulan, secara bersemuka di Pulau Pinang atau sepenuhnya dalam talian. Tanya ketersediaan melalui WhatsApp.',
+        bookingOptions: [
+          { label: 'Semak sesi di Pulau Pinang', href: waLink('Salam HaikaiTech, saya berminat dengan latihan automasi AI secara bersemuka di Pulau Pinang. Boleh kongsi slot yang tersedia?') },
+          { label: 'Semak sesi dalam talian', href: waLink('Salam HaikaiTech, saya berminat dengan latihan automasi AI sepenuhnya dalam talian. Boleh kongsi slot yang tersedia?') },
+        ],
         secondaryLabel: 'Lihat automasi & latihan →',
         secondaryHref: localizeHref('/services/automation/', locale),
         tools: [
@@ -142,11 +142,11 @@ const copy = isBm
       coaching: {
         badge: 'NEW · HANDS-ON COACHING',
         title: 'AI Automation Coaching for Founders & Teams',
-        body: 'Practical 1-on-1 or team sessions to build real daily workflows, coding pipelines, and AI business assistants using the tools we work with. Join in person in Penang or online.',
-        primaryLabel: 'BOOK COACHING ON WHATSAPP →',
-        primaryHref: waLink(
-          'Hi HaikaiTech! I want to book AI Automation Coaching (Hermes, Codex & Claude Code) for my team.'
-        ),
+        body: 'Bring a task from your business and build an AI workflow you can use again. Choose a 1-on-1 or team session, in person in Penang or fully online. Ask about availability on WhatsApp.',
+        bookingOptions: [
+          { label: 'Check Penang availability', href: waLink('Hi HaikaiTech! I’m interested in in-person AI automation coaching in Penang. What times are available?') },
+          { label: 'Check online availability', href: waLink('Hi HaikaiTech! I’m interested in fully online AI automation coaching. What times are available?') },
+        ],
         secondaryLabel: 'See automation & coaching →',
         secondaryHref: '/services/automation/',
         tools: [
@@ -326,14 +326,11 @@ const copy = isBm
         <h3>{copy.coaching.title}</h3>
         <p>{copy.coaching.body}</p>
         <div class="tines-coaching-actions">
-          <a
-            class="tines-btn tines-btn--cobalt"
-            href={copy.coaching.primaryHref}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {copy.coaching.primaryLabel}
-          </a>
+          {copy.coaching.bookingOptions.map(({ label, href }) => (
+            <a class="tines-btn tines-btn--cobalt" href={href} target="_blank" rel="noopener noreferrer">
+              {label} <span aria-hidden="true">→</span>
+            </a>
+          ))}
           <a class="tines-coaching-link" href={copy.coaching.secondaryHref}>
             {copy.coaching.secondaryLabel}
           </a>
