@@ -113,20 +113,6 @@ const whatsappHref = 'https://wa.me/60147533499?text=' + encodeURIComponent(copy
   <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
   <link rel="preload" as="image" href={showcaseImages.avsbina.src} fetchpriority="high" />
   <div class="tines-hero__inner">
-    <ul class="tines-hero__credentials" aria-label={isBm ? 'Sijil Credly' : 'Credly certifications'} data-hero-enter>
-      <li class="tines-hero__credential-pill">
-        <span class="tines-hero__credential-issuer">Google</span>
-        <a href={credly('6202db21-c51e-4f8b-b085-1765c9df8793')} aria-label="Google Digital Marketing & E-commerce Professional Certificate">
-          Digital Marketing &amp; E-commerce
-        </a>
-      </li>
-      <li class="tines-hero__credential-pill">
-        <span class="tines-hero__credential-issuer">Google AI</span>
-        <a href={credly('ec6e0ab2-00c0-4342-967c-30b148e758c8')} aria-label="Google AI for Research and Insights">Research &amp; Insights</a>
-        <a href={credly('0e3cc271-73d5-46a1-8058-2535448f958e')} aria-label="Google AI for Brainstorming and Planning">Brainstorming &amp; Planning</a>
-      </li>
-    </ul>
-
     <!-- 2-Line Display H1 + Flying Koji Mascot -->
     <div class="tines-hero__title-wrap">
       <div class="tines-hero__shophouse-anchor" data-hero-shophouse>
@@ -227,6 +213,20 @@ const whatsappHref = 'https://wa.me/60147533499?text=' + encodeURIComponent(copy
         {copy.ctaSecondary}
       </a>
     </div>
+
+    <ul class="tines-hero__credentials" aria-label={isBm ? 'Sijil Credly' : 'Credly certifications'} data-hero-enter>
+      <li class="tines-hero__credential-pill">
+        <span class="tines-hero__credential-issuer">Google</span>
+        <a href={credly('6202db21-c51e-4f8b-b085-1765c9df8793')} aria-label="Google Digital Marketing & E-commerce Professional Certificate">
+          Digital Marketing &amp; E-commerce
+        </a>
+      </li>
+      <li class="tines-hero__credential-pill">
+        <span class="tines-hero__credential-issuer">Google AI</span>
+        <a href={credly('ec6e0ab2-00c0-4342-967c-30b148e758c8')} aria-label="Google AI for Research and Insights">Research &amp; Insights</a>
+        <a href={credly('0e3cc271-73d5-46a1-8058-2535448f958e')} aria-label="Google AI for Brainstorming and Planning">Brainstorming &amp; Planning</a>
+      </li>
+    </ul>
 
     <!-- Interactive Soft-Clay Penang Heritage Toybox Studio Workbench -->
     <div class="tines-wb-wrap" id="workbench-playground">

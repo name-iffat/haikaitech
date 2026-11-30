@@ -12,12 +12,9 @@ const { locale = 'en' } = Astro.props;
 const bm = locale === 'bm';
 const t = (en: string, ms: string) => bm ? ms : en;
 const alternates = { en: 'https://haikaitech.my/website/', bm: 'https://haikaitech.my/bm/website/' };
-const message = t(
-  'Hi HaikaiTech! I’d like a quote for a website.\nMy business: __\nWhat the website needs to do: __\nTarget launch date, if known: __',
-  'Salam HaikaiTech! Saya nak minta sebut harga untuk website.\nBisnes saya: __\nApa yang website perlu buat: __\nTarikh sasaran siap, jika ada: __',
-);
+const message = t('Hi HaikaiTech! I am interested in the website from RM799. My business: __. I need: __. Target launch: __.', 'Salam HaikaiTech! Saya berminat dengan website dari RM799. Perniagaan saya: __. Keperluan: __. Sasaran pelancaran: __.');
 const whatsapp = `https://wa.me/60147533499?text=${encodeURIComponent(message)}`;
-const cta = t('Get a website quote on WhatsApp', 'Minta sebut harga website di WhatsApp');
+const cta = t('Let’s talk about your website', 'Jom cerita pasal website anda');
 const projects = [
   { name: 'HSS Wireless CCTV', image: hss, href: 'https://wirelesscctv.com.my/', kind: t('Security services', 'Servis keselamatan') },
   { name: 'Fuzzfloor', image: fuzzfloor, href: '/projects/fuzzfloor/', kind: t('Flooring services', 'Servis lantai') },

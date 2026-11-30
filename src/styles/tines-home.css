@@ -802,7 +802,7 @@ body:has(.tines-home) .paper-texture {
   justify-content: center;
   max-width: 100%;
   gap: 8px;
-  margin: 0;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
 }
