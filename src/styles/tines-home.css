@@ -797,34 +797,53 @@ body:has(.tines-home) .paper-texture {
 }
 
 .tines-hero__credentials {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: fit-content;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   max-width: 100%;
-  gap: clamp(6px, 2vw, 16px);
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.tines-hero__credentials svg {
-  display: block;
+.tines-hero__credential-pill {
+  display: flex;
+  align-items: stretch;
+  max-width: 100%;
+  border: 1.25px solid var(--tines-cobalt-border, #bfd3f2);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--clay-shadow-sm);
+  color: var(--tines-ink);
+  font: 650 12px/1.2 var(--tines-sans);
+}
+.tines-hero__credential-issuer {
+  display: grid;
+  place-items: center;
+  padding: 6px 10px;
+  border-radius: 999px 0 0 999px;
+  background: #eaf1fb;
+  color: var(--tines-cobalt-deep);
+  white-space: nowrap;
 }
 .tines-hero__credentials a {
-  display: block;
-  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-left: 1px solid var(--tines-cobalt-border, #bfd3f2);
+}
+.tines-hero__credentials a:last-child {
+  border-radius: 0 999px 999px 0;
+}
+.tines-hero__credentials a:hover {
+  background: #f4f8ff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .tines-hero__credentials a:focus-visible {
   outline: 2px solid var(--tines-cobalt);
   outline-offset: 3px;
-}
-.tines-hero__credentials svg {
-  width: 104px;
-  height: auto;
-}
-@media (max-width: 540px) {
-  .tines-hero__credentials svg {
-    width: 84px;
-  }
 }
 
 /* 2-Line Display H1 + Flying Koji Mascot */
