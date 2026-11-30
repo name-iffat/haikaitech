@@ -1,5 +1,8 @@
 ---
 import { getImage, Image } from 'astro:assets';
+import digitalMarketingBadge from '../assets/credentials/google-digital-marketing-ecommerce.webp';
+import researchBadge from '../assets/credentials/google-ai-research-insights.webp';
+import brainstormingBadge from '../assets/credentials/google-ai-brainstorming-planning.webp';
 import PenangBottomLeftCollage from './PenangBottomLeftCollage.astro';
 import ToyboxShowcaseIsland from '../../components/ToyboxShowcaseIsland';
 import { getWorkCatalog } from '../data/projects-catalog';
@@ -84,9 +87,9 @@ const clientLogos = [
 ];
 
 const credentialBadges = [
-  '6202db21-c51e-4f8b-b085-1765c9df8793',
-  'ec6e0ab2-00c0-4342-967c-30b148e758c8',
-  '0e3cc271-73d5-46a1-8058-2535448f958e',
+  { id: '6202db21-c51e-4f8b-b085-1765c9df8793', image: digitalMarketingBadge, name: 'Google Digital Marketing & E-commerce Professional Certificate' },
+  { id: 'ec6e0ab2-00c0-4342-967c-30b148e758c8', image: researchBadge, name: 'Google AI for Research and Insights' },
+  { id: '0e3cc271-73d5-46a1-8058-2535448f958e', image: brainstormingBadge, name: 'Google AI for Brainstorming and Planning' },
 ];
 
 const copy = isBm
@@ -118,14 +121,14 @@ const whatsappHref = 'https://wa.me/60147533499?text=' + encodeURIComponent(copy
   <link rel="preload" as="image" href={showcaseImages.avsbina.src} fetchpriority="high" />
   <div class="tines-hero__inner">
     <ul class="tines-hero__credentials" aria-label={isBm ? 'Sijil Credly' : 'Credly certifications'} data-hero-enter>
-      {credentialBadges.map((id, index) => (
+      {credentialBadges.map(({ id, image, name }) => (
         <li>
-          <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id={id} data-share-badge-host="https://www.credly.com"></div>
-          <noscript><a href={`https://www.credly.com/badges/${id}/public_url`}>{isBm ? 'Lihat sijil' : 'View certificate'} {index + 1}</a></noscript>
+          <a href={`https://www.credly.com/badges/${id}/public_url`} title={name}>
+            <img src={image.src} width="68" height="68" alt={name} decoding="async" />
+          </a>
         </li>
       ))}
     </ul>
-    <script is:inline async src="https://cdn.credly.com/assets/utilities/embed.js"></script>
 
     <!-- 2-Line Display H1 + Flying Koji Mascot -->
     <div class="tines-hero__title-wrap">
