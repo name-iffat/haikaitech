@@ -83,8 +83,6 @@ const clientLogos = [
   { id: 'zakrul', name: 'Zakrul', href: 'https://zakrul.com/', logo: zakrulLogo, external: true },
 ];
 
-const credly = (id: string) => `https://www.credly.com/badges/${id}/public_url`;
-
 const copy = isBm
   ? {
       h1Line1: 'Laman web untuk pelanggan.',
@@ -213,20 +211,6 @@ const whatsappHref = 'https://wa.me/60147533499?text=' + encodeURIComponent(copy
         {copy.ctaSecondary}
       </a>
     </div>
-
-    <ul class="tines-hero__credentials" aria-label={isBm ? 'Sijil Credly' : 'Credly certifications'} data-hero-enter>
-      <li class="tines-hero__credential-pill">
-        <span class="tines-hero__credential-issuer">Google</span>
-        <a href={credly('6202db21-c51e-4f8b-b085-1765c9df8793')} aria-label="Google Digital Marketing & E-commerce Professional Certificate">
-          Digital Marketing &amp; E-commerce
-        </a>
-      </li>
-      <li class="tines-hero__credential-pill">
-        <span class="tines-hero__credential-issuer">Google AI</span>
-        <a href={credly('ec6e0ab2-00c0-4342-967c-30b148e758c8')} aria-label="Google AI for Research and Insights">Research &amp; Insights</a>
-        <a href={credly('0e3cc271-73d5-46a1-8058-2535448f958e')} aria-label="Google AI for Brainstorming and Planning">Brainstorming &amp; Planning</a>
-      </li>
-    </ul>
 
     <!-- Interactive Soft-Clay Penang Heritage Toybox Studio Workbench -->
     <div class="tines-wb-wrap" id="workbench-playground">
