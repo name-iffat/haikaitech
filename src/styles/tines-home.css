@@ -2059,6 +2059,10 @@ a.tines-logo-item:focus-visible {
   color: var(--tines-muted);
   max-width: 52ch;
 }
+.tines-coaching-description strong {
+  color: var(--tines-cobalt-deep);
+  font-weight: 700;
+}
 .tines-coaching-actions {
   margin-top: 18px;
   display: flex;

@@ -48,7 +48,13 @@ const copy = isBm
       coaching: {
         badge: 'BAHARU · LATIHAN PRAKTIKAL',
         title: 'Latihan Automasi AI untuk Pengasas & Pasukan',
-        body: 'Bawa satu tugasan daripada bisnes anda dan bina aliran kerja AI yang boleh digunakan semula. Pilih sesi 1-ke-1 atau berkumpulan, secara bersemuka di Pulau Pinang atau sepenuhnya dalam talian. Tanya ketersediaan melalui WhatsApp.',
+        intro: 'Bawa satu tugasan daripada bisnes anda dan bina',
+        outcome: 'aliran kerja AI yang boleh digunakan semula',
+        formatIntro: 'Pilih sesi 1-ke-1 atau berkumpulan,',
+        inPerson: 'secara bersemuka di Pulau Pinang',
+        or: 'atau',
+        online: 'sepenuhnya dalam talian',
+        bookingNote: 'Tanya ketersediaan melalui WhatsApp.',
         bookingOptions: [
           { label: 'Semak sesi di Pulau Pinang', href: waLink('Salam HaikaiTech, saya berminat dengan latihan automasi AI secara bersemuka di Pulau Pinang. Boleh kongsi slot yang tersedia?') },
           { label: 'Semak sesi dalam talian', href: waLink('Salam HaikaiTech, saya berminat dengan latihan automasi AI sepenuhnya dalam talian. Boleh kongsi slot yang tersedia?') },
@@ -142,7 +148,13 @@ const copy = isBm
       coaching: {
         badge: 'NEW · HANDS-ON COACHING',
         title: 'AI Automation Coaching for Founders & Teams',
-        body: 'Bring a task from your business and build an AI workflow you can use again. Choose a 1-on-1 or team session, in person in Penang or fully online. Ask about availability on WhatsApp.',
+        intro: 'Bring a task from your business and build a',
+        outcome: 'reusable AI workflow',
+        formatIntro: 'Choose a 1-on-1 or team session,',
+        inPerson: 'in person in Penang',
+        or: 'or',
+        online: 'fully online',
+        bookingNote: 'Ask about availability on WhatsApp.',
         bookingOptions: [
           { label: 'Check Penang availability', href: waLink('Hi HaikaiTech! I’m interested in in-person AI automation coaching in Penang. What times are available?') },
           { label: 'Check online availability', href: waLink('Hi HaikaiTech! I’m interested in fully online AI automation coaching. What times are available?') },
@@ -324,7 +336,12 @@ const copy = isBm
       <div class="tines-coaching-card__copy">
         <span class="tines-coaching-badge">{copy.coaching.badge}</span>
         <h3>{copy.coaching.title}</h3>
-        <p>{copy.coaching.body}</p>
+        <p class="tines-coaching-description">
+          {copy.coaching.intro} <strong>{copy.coaching.outcome}</strong>.
+          {copy.coaching.formatIntro} <strong>{copy.coaching.inPerson}</strong>
+          {copy.coaching.or} <strong>{copy.coaching.online}</strong>.
+          {copy.coaching.bookingNote}
+        </p>
         <div class="tines-coaching-actions">
           {copy.coaching.bookingOptions.map(({ label, href }) => (
             <a class="tines-btn tines-btn--cobalt" href={href} target="_blank" rel="noopener noreferrer">
