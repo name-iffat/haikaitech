@@ -5,8 +5,8 @@ import '../styles/website-tools.css';
 import type { SiteLocale } from '../utils/i18n';
 
 const { locale = 'en' } = Astro.props as { locale?: SiteLocale };
-const formId = import.meta.env.PUBLIC_HUBSPOT_AUDIT_FORM_ID?.trim() ?? '';
-const auditOpen = import.meta.env.PUBLIC_WEBSITE_AUDIT_OPEN === 'true'
+const formId = import.meta.env.PUBLIC_HUBSPOT_AUDIT_FORM_ID?.trim() || 'b3f50e75-c517-4c0a-80ec-d0386a63b84a';
+const auditOpen = import.meta.env.PUBLIC_WEBSITE_AUDIT_OPEN !== 'false'
   && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(formId);
 const bm = locale === 'bm';
 const t = (en: string, ms: string) => bm ? ms : en;

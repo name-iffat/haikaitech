@@ -6,7 +6,7 @@ The public Toolkit page links to the EN/BM audit form. Requests go to a dedicate
 
 1. Create a dedicated Website Audit Request form in the HaikaiTech HubSpot account. Add the Email, Website URL and Message properties (`email`, `website`, `message`). Message records the request language and agreement to audit follow-up.
 2. Set the notification recipient and use a request-received confirmation. Keep acceptance of audit slots manual. Use the form submitted date to review requests in order and check duplicate websites before confirming a slot.
-3. Set `PUBLIC_HUBSPOT_AUDIT_FORM_ID` to the dedicated form ID and `PUBLIC_WEBSITE_AUDIT_OPEN=true` in the portfolio build environment. The form stays closed without both settings.
+3. The portfolio defaults to the dedicated published HubSpot form. Set `PUBLIC_HUBSPOT_AUDIT_FORM_ID` to override it for a preview or `PUBLIC_WEBSITE_AUDIT_OPEN=false` to pause requests.
 
 ## Review checklist
 
