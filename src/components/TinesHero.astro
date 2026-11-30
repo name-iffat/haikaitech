@@ -87,7 +87,7 @@ const clientLogos = [
 ];
 
 const credentialBadges = [
-  { id: '6202db21-c51e-4f8b-b085-1765c9df8793', image: digitalMarketingBadge, name: 'Google Digital Marketing & E-commerce Professional Certificate' },
+  { id: '6202db21-c51e-4f8b-b085-1765c9df8793', image: digitalMarketingBadge, name: 'Google Digital Marketing & E-commerce Professional Certificate', label: 'Digital Marketing & E-commerce' },
   { id: 'ec6e0ab2-00c0-4342-967c-30b148e758c8', image: researchBadge, name: 'Google AI for Research and Insights' },
   { id: '0e3cc271-73d5-46a1-8058-2535448f958e', image: brainstormingBadge, name: 'Google AI for Brainstorming and Planning' },
 ];
@@ -121,10 +121,11 @@ const whatsappHref = 'https://wa.me/60147533499?text=' + encodeURIComponent(copy
   <link rel="preload" as="image" href={showcaseImages.avsbina.src} fetchpriority="high" />
   <div class="tines-hero__inner">
     <ul class="tines-hero__credentials" aria-label={isBm ? 'Sijil Credly' : 'Credly certifications'} data-hero-enter>
-      {credentialBadges.map(({ id, image, name }) => (
+      {credentialBadges.map(({ id, image, name, label }) => (
         <li>
-          <a href={`https://www.credly.com/badges/${id}/public_url`} title={name}>
-            <img src={image.src} width="68" height="68" alt={name} decoding="async" />
+          <a href={`https://www.credly.com/badges/${id}/public_url`} aria-label={name}>
+            <img src={image.src} width="68" height="68" alt="" decoding="async" />
+            <span>{label ?? name}</span>
           </a>
         </li>
       ))}
