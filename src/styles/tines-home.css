@@ -806,7 +806,7 @@ body:has(.tines-home) .paper-texture {
   padding: 0;
   list-style: none;
 }
-.tines-hero__credentials img {
+.tines-hero__credentials svg {
   display: block;
 }
 .tines-hero__credentials a {
@@ -817,12 +817,12 @@ body:has(.tines-home) .paper-texture {
   outline: 2px solid var(--tines-cobalt);
   outline-offset: 3px;
 }
-.tines-hero__credentials img {
+.tines-hero__credentials svg {
   width: 104px;
   height: auto;
 }
 @media (max-width: 540px) {
-  .tines-hero__credentials img {
+  .tines-hero__credentials svg {
     width: 84px;
   }
 }
