@@ -83,10 +83,14 @@ const clientLogos = [
   { id: 'zakrul', name: 'Zakrul', href: 'https://zakrul.com/', logo: zakrulLogo, external: true },
 ];
 
+const credentialBadges = [
+  '6202db21-c51e-4f8b-b085-1765c9df8793',
+  'ec6e0ab2-00c0-4342-967c-30b148e758c8',
+  '0e3cc271-73d5-46a1-8058-2535448f958e',
+];
+
 const copy = isBm
   ? {
-      badgeLeft: 'DIBINA DI PULAU PINANG',
-      badgeRight: 'Lihat cara kami membina →',
       h1Line1: 'Laman web untuk pelanggan.',
       h1Line2: 'Sistem untuk pasukan anda.',
       subtitle:
@@ -96,8 +100,6 @@ const copy = isBm
       waDefault: 'Salam HaikaiTech, saya ingin berbincang tentang projek untuk perniagaan saya.',
     }
   : {
-      badgeLeft: 'BUILT IN PENANG',
-      badgeRight: 'Watch how we ship →',
       h1Line1: 'Websites for customers.',
       h1Line2: 'Systems for staff.',
       subtitle:
@@ -115,11 +117,15 @@ const whatsappHref = 'https://wa.me/60147533499?text=' + encodeURIComponent(copy
   <link rel="preload" as="font" type="font/woff2" href="/fonts/source-serif-4-latin.woff2" crossorigin />
   <link rel="preload" as="image" href={showcaseImages.avsbina.src} fetchpriority="high" />
   <div class="tines-hero__inner">
-    <!-- Soft Clay Split Announcement Pill -->
-    <a class="tines-split-pill" href="#workbench-playground" data-hero-enter>
-      <span class="tines-split-pill__kicker">{copy.badgeLeft}</span>
-      <span class="tines-split-pill__text">{copy.badgeRight}</span>
-    </a>
+    <ul class="tines-hero__credentials" aria-label={isBm ? 'Sijil Credly' : 'Credly certifications'} data-hero-enter>
+      {credentialBadges.map((id, index) => (
+        <li>
+          <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id={id} data-share-badge-host="https://www.credly.com"></div>
+          <noscript><a href={`https://www.credly.com/badges/${id}/public_url`}>{isBm ? 'Lihat sijil' : 'View certificate'} {index + 1}</a></noscript>
+        </li>
+      ))}
+    </ul>
+    <script is:inline async src="https://cdn.credly.com/assets/utilities/embed.js"></script>
 
     <!-- 2-Line Display H1 + Flying Koji Mascot -->
     <div class="tines-hero__title-wrap">

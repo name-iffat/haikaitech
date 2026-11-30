@@ -796,39 +796,29 @@ body:has(.tines-home) .paper-texture {
   text-align: center;
 }
 
-/* Soft-Clay Split Announcement Pill */
-.tines-split-pill {
-  display: inline-flex;
-  align-items: stretch;
-  border-radius: 999px;
-  border: 1.25px solid rgba(191, 211, 242, 0.95);
-  background: #ffffff;
-  box-shadow: var(--clay-shadow-sm);
-  color: var(--tines-ink);
-  text-decoration: none;
-  overflow: hidden;
-  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease-out;
+.tines-hero__credentials {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.tines-split-pill:hover {
-  background: #f4f8ff;
-  transform: translateY(-1px);
+.tines-hero__credentials li {
+  width: 150px;
+  min-height: 270px;
 }
-.tines-split-pill__kicker {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 15px;
-  font: 700 11px/1 var(--tines-mono);
-  letter-spacing: 0.04em;
-  color: var(--tines-cobalt-deep);
-  background: rgba(220, 232, 250, 0.52);
-  border-right: 1px solid rgba(191, 211, 242, 0.9);
+.tines-hero__credentials iframe {
+  display: block;
 }
-.tines-split-pill__text {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 15px;
-  font: 500 12.5px/1 var(--tines-sans);
-  color: var(--tines-ink);
+@media (max-width: 540px) {
+  .tines-hero__credentials {
+    gap: 4px;
+  }
+  .tines-hero__credentials li {
+    zoom: 0.6;
+  }
 }
 
 /* 2-Line Display H1 + Flying Koji Mascot */
