@@ -15,11 +15,11 @@ const whatsapp = 'https://wa.me/60147533499?text=' + encodeURIComponent(
 
 const faqs: [string, string][] = [
   ['Is this an official Hermes product?', 'No. This is an independent, practical guide written by HaikaiTech Solutions. Hermes Desktop is built by Nous Research; the guide teaches you how to set it up and use it for everyday business tasks, with screenshots, examples and troubleshooting.'],
-  ['What exactly do I get?', 'A digital PDF with ten illustrated chapters (218 pages), real screenshots, exercises, a glossary and business-memory starter material, plus a ZIP with the lightweight invoice browser kit. Bonus sections list curated open-source tools. The 20-prompt pack is also available separately for free — the paid guide adds the walkthroughs, stories and context around them.'],
-  ['How much does it cost?', 'You name a fair price starting from RM24.65 on Gumroad. Note: model providers and optional tools may charge separately for usage.'],
+  ['What exactly do I get?', 'A digital PDF with ten illustrated chapters (218 pages), real screenshots, exercises, a glossary and business-memory starter material, plus a ZIP with the lightweight invoice browser kit. Bonus sections list curated open-source tools. The 20-prompt pack is also available as a separate free download.'],
+  ['How much does it cost?', 'The ebook is free on Gumroad. Model providers and optional tools may charge separately for usage.'],
   ['I am not technical. Is this for me?', 'Yes — it is written for freelancers, entrepreneurs and small-business owners with little technical experience, from planning the setup to practising useful business tasks.'],
-  ['Can I get a refund?', 'Gumroad lists this product as no refunds, so please read the product page carefully before buying. If you are unsure, start with the free 20-prompt pack first.'],
-  ['Can HaikaiTech set this up for me instead?', 'Yes. If you want Hermes Desktop configured around your business — instructions, context, research and drafting workflows — chat with us on WhatsApp and we will quote it as an automation setup.'],
+  ['Where is coaching available?', 'Coaching is available in person in Penang or remotely online.'],
+  ['Can HaikaiTech set this up for me instead?', 'Yes. If you get stuck or are short on time, ask us on WhatsApp for a quote to set up Hermes Desktop for your business.'],
 ];
 
 const bookSchema = {
@@ -34,7 +34,7 @@ const bookSchema = {
   offers: {
     '@type': 'Offer',
     priceCurrency: 'MYR',
-    price: '24.65',
+    price: '0',
     availability: 'https://schema.org/InStock',
     url: gumroad,
   },
@@ -49,7 +49,7 @@ const faqSchema = {
 
 <BaseLayout
   title="Hermes Desktop Guide for Business | Ebook by HaikaiTech"
-  description="Your Own AI Business Assistant: a practical 218-page illustrated guide to setting up Hermes Desktop for everyday business tasks. From RM24.65 on Gumroad — written by HaikaiTech Solutions, Penang."
+  description="Your Own AI Business Assistant: a practical 218-page illustrated guide to setting up Hermes Desktop for everyday business tasks. Free on Gumroad from HaikaiTech Solutions, Penang."
   canonical={canonical}
   socialImage="https://haikaitech.my/og/hermes-guide-og.jpg"
   socialImageAlt="Your Own AI Business Assistant — a practical illustrated guide to Hermes Desktop, by Iffat Haikal, HaikaiTech"
@@ -65,10 +65,10 @@ const faqSchema = {
           <p class="wb-eyebrow">Own product · Ebook · 218 pages</p>
           <h1 id="hg-title">Your own AI business assistant.<br /><em>Without hiring anyone.</em></h1>
           <p class="hg-intro">A practical, illustrated guide to getting started with Hermes Desktop: plan your setup, give your assistant clear instructions, and use it for everyday business tasks — client messages, research notes, invoice and email drafts — with you in control of the decisions.</p>
-          <p class="hg-price">Ebook from <strong>RM24.65</strong><span>you name a fair price · PDF + ZIP · 28 MB</span></p>
+          <p class="hg-price"><strong>Free on Gumroad</strong><span>PDF + ZIP · 28 MB</span></p>
           <div class="hg-actions">
-            <a class="wb-button wb-button--painted" href={gumroad} target="_blank" rel="noopener noreferrer"><span>Get the ebook</span></a>
-            <a class="wb-button wb-secondary" href={whatsapp} target="_blank" rel="noopener noreferrer"><span>Want setup help instead?</span></a>
+            <a class="wb-button wb-button--painted" href={gumroad} target="_blank" rel="noopener noreferrer"><span>Get the free ebook</span></a>
+            <a class="wb-button wb-secondary" href={whatsapp} target="_blank" rel="noopener noreferrer"><span>Ask about paid setup help</span></a>
           </div>
           <p class="hg-note">Independent guide by HaikaiTech Solutions. Hermes Desktop is built by Nous Research — this book teaches you how to use it, step by step, with screenshots.</p>
         </div>
@@ -88,7 +88,7 @@ const faqSchema = {
           <li><strong>Fix things</strong> — troubleshooting plus honest limits of optional connections and maintenance.</li>
           <li><strong>Keep going</strong> — glossary, exercises and business-memory starter material.</li>
         </ul>
-        <p>Bonus: a curated open-source tools list — and 20 standalone prompts that are also free on their own. The paid guide adds the stories, walkthroughs and context around them. The ZIP includes the lightweight invoice browser kit.</p>
+        <p>The guide includes a curated list of open-source tools. You can also download the 20-prompt pack for free. The ZIP includes the lightweight invoice browser kit.</p>
       </section>
 
       <section class="hg-section" aria-labelledby="hg-who">
@@ -98,19 +98,19 @@ const faqSchema = {
       </section>
 
       <section class="hg-section" aria-labelledby="hg-faq">
-        <p class="wb-eyebrow">Before you buy</p>
+        <p class="wb-eyebrow">Ebook and setup FAQs</p>
         <h2 id="hg-faq">Fair questions.</h2>
         {faqs.map(([q, a]) => <details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}
       </section>
 
       <section class="hg-section hg-final" aria-labelledby="hg-start">
         <p class="wb-eyebrow">Your next step</p>
-        <h2 id="hg-start">Start with the book. Or skip to done-for-you.</h2>
+        <h2 id="hg-start">Set up Hermes at your own pace.</h2>
         <div class="hg-actions">
-          <a class="wb-button wb-button--painted" href={gumroad} target="_blank" rel="noopener noreferrer"><span>Get the ebook from RM24.65</span></a>
+          <a class="wb-button wb-button--painted" href={gumroad} target="_blank" rel="noopener noreferrer"><span>Get the free ebook</span></a>
           <a class="wb-button wb-secondary" href="/services/automation/"><span>See automation services</span></a>
         </div>
-        <p>The ebook teaches you to fish. If you would rather we cook — <a href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp us for an automation setup quote</a>.</p>
+        <p>If you get stuck or are short on time, <a href={whatsapp} target="_blank" rel="noopener noreferrer">ask us for a setup quote on WhatsApp</a>. Coaching is available in person in Penang or remotely online.</p>
       </section>
     </main>
     <FooterWorkbench client:load locale="en" />
