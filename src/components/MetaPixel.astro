@@ -5,10 +5,10 @@ const bm = locale === 'bm';
 // Public identifier only. Never expose a Conversions API token here.
 const pixelId = import.meta.env.PUBLIC_META_PIXEL_ID?.trim() ?? '';
 const enabled = /^\d{5,25}$/.test(pixelId);
-// The two homepages supply an in-flow choice immediately after the hero.
-const homepage = ['/', '/bm', '/bm/'].includes(Astro.url.pathname);
+// These pages render the preferences control in their own content.
+const inlinePreferencePage = ['/', '/bm', '/bm/', '/hermes-guide', '/hermes-guide/'].includes(Astro.url.pathname);
 ---
-{enabled && (inlineChoice || !homepage) && <>
+{enabled && (inlineChoice || !inlinePreferencePage) && <>
   <div id="meta-preference" class:list={[inlineChoice && 'meta-inline']} data-pixel-id={pixelId}>
     <section id="meta-choice" hidden aria-label={bm ? 'Pilihan iklan' : 'Advertising preferences'}>
       <p>{bm ? 'Benarkan Meta Pixel untuk mengukur iklan Facebook dan Instagram? Pilihan ini berasingan daripada analitik laman web.' : 'Allow Meta Pixel to measure Facebook and Instagram ads? This choice is separate from site analytics.'} <a href="/privacy-policy/">{bm ? 'Privasi (EN)' : 'Privacy'}</a></p>
