@@ -206,7 +206,7 @@ const shareImageAlt = Astro.props.socialImageAlt ?? (locale === 'bm'
 <body>
   {import.meta.env.DEV && <aside style="padding:8px;background:#fff3cd;color:#332701;text-align:center;font:14px monospace;position:relative;z-index:9999">Local review only — legacy articles are unapproved. Production builds remain blocked pending review.</aside>}
   <slot />
-  <MetaPixel locale={locale} />
+  {!Astro.props.inlineAdPreferences && <MetaPixel locale={locale} />}
   <div class="paper-texture"></div>
 </body>
 </html>
