@@ -1,9 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import WorkbenchNav from './WorkbenchNav.astro';
-import FooterWorkbench from '../../components/FooterWorkbench';
+import TinesNav from './TinesNav.astro';
+import LenisScroll from './LenisScroll.astro';
+import HomeFooter from '../../components/HomeFooter';
 import StickyBooking from '../../components/StickyBooking';
-import '../styles/workbench.css';
+import '../styles/tines-home.css';
+
+interface RelatedLink {
+  label: string;
+  href: string;
+}
 
 interface Props {
   pageTitle: string;
@@ -21,12 +27,13 @@ interface Props {
   serviceName: string;
   serviceDescription: string;
   areaServedNames: string[];
+  relatedLinks?: RelatedLink[];
 }
 
 const {
   pageTitle, pageDescription, canonical, eyebrow, h1Lead, h1Emphasis,
   intro, baseNote, areas, whatsapp, whatsappLabel, faqs,
-  serviceName, serviceDescription, areaServedNames,
+  serviceName, serviceDescription, areaServedNames, relatedLinks = [],
 } = Astro.props;
 
 const serviceSchema = {
@@ -53,105 +60,491 @@ const faqSchema = {
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} canonical={canonical}>
-  <div class="workbench geo-landing bg-paper bg-grid-pattern">
-    <WorkbenchNav />
+  <div class="tines-home geo-landing min-h-screen relative selection:bg-violet-200 selection:text-slate-900">
+    <TinesNav />
     <main class="geo-main">
       <section class="geo-hero" aria-labelledby="geo-title">
-        <nav class="geo-breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a><span aria-hidden="true">/</span><span>{eyebrow}</span>
-        </nav>
-        <p class="wb-eyebrow">{eyebrow}</p>
-        <h1 id="geo-title">{h1Lead}<br /><em>{h1Emphasis}</em></h1>
-        <p class="geo-intro">{intro}</p>
-        <p class="geo-price">Website starter from <strong>RM799</strong><span>one page · up to 5 sections · 1 year hosting + standard domain</span></p>
-        <div class="geo-actions">
-          <a class="wb-button wb-button--painted" href={whatsapp} target="_blank" rel="noopener noreferrer"><span>{whatsappLabel}</span></a>
-          <a class="wb-button wb-secondary" href="/services/"><span>Compare all packages</span></a>
+        <div class="geo-hero-inner">
+          <nav class="geo-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>{eyebrow}</span>
+          </nav>
+          <p class="geo-eyebrow">{eyebrow}</p>
+          <h1 id="geo-title">{h1Lead}<br /><em>{h1Emphasis}</em></h1>
+          <p class="geo-intro">{intro}</p>
+          <div class="geo-price-card">
+            <span class="geo-price-tag">Website starter from <strong>RM799</strong></span>
+            <span class="geo-price-meta">1 page · up to 5 sections · 1 year hosting + standard domain</span>
+          </div>
+          <div class="geo-actions">
+            <a class="geo-btn geo-btn--primary" href={whatsapp} target="_blank" rel="noopener noreferrer">
+              <span>{whatsappLabel}</span>
+            </a>
+            <a class="geo-btn geo-btn--secondary" href="/services/">
+              <span>Compare all packages</span>
+            </a>
+          </div>
+          <p class="geo-note">{baseNote}</p>
         </div>
-        <p class="geo-note">{baseNote}</p>
       </section>
 
-      <section class="geo-section" aria-labelledby="geo-areas">
-        <p class="wb-eyebrow">Areas served</p>
-        <h2 id="geo-areas">Built in Penang, working across {eyebrow.includes('Selangor') ? 'Selangor' : 'the island and the mainland'}.</h2>
-        <ul class="geo-areas">
-          {areas.map((area) => <li>{area}</li>)}
-        </ul>
-        <p>Outside these towns? If your customers are in Malaysia, the process is the same — everything runs over WhatsApp, with reviews on a staging link before launch.</p>
-      </section>
+      <div class="geo-body">
+        <section class="geo-section" aria-labelledby="geo-areas">
+          <p class="geo-eyebrow">Areas served</p>
+          <h2 id="geo-areas">Built in Penang, working across {eyebrow.includes('Selangor') ? 'Selangor' : 'the island and the mainland'}.</h2>
+          <ul class="geo-areas">
+            {areas.map((area) => <li>{area}</li>)}
+          </ul>
+          <p class="geo-copy">Outside these towns? If your customers are in Malaysia, the process is the same: everything runs over WhatsApp, with reviews on a staging link before launch.</p>
+          {relatedLinks.length > 0 && (
+            <div class="geo-related" aria-label="Local Penang web design pages">
+              <span>Local pages:</span>
+              {relatedLinks.map((item) => (
+                <a href={item.href}>{item.label}</a>
+              ))}
+            </div>
+          )}
+        </section>
 
-      <section class="geo-section" aria-labelledby="geo-scope">
-        <p class="wb-eyebrow">What RM799 covers</p>
-        <h2 id="geo-scope">A focused starter, scoped before you pay.</h2>
-        <ul class="geo-scope">
-          <li><strong>Custom one-page website</strong> with up to five sections — services, proof, contact, nothing generic.</li>
-          <li><strong>Mobile-first design</strong> matched to your branding and photos.</li>
-          <li><strong>WhatsApp enquiry button</strong> so customers reach you in one tap.</li>
-          <li><strong>Basic SEO setup</strong> — titles, descriptions and sitemap handled.</li>
-          <li><strong>One year of hosting plus a standard domain</strong> included.</li>
-          <li><strong>Two minor content updates</strong> after launch.</li>
-        </ul>
-        <p>Need online payments, booking, a store, or more pages? Those are quoted separately — see the <a href="/services/">full services and pricing</a> or <a href="/services/ecommerce/">ecommerce builds</a>.</p>
-      </section>
+        <section class="geo-section" aria-labelledby="geo-scope">
+          <p class="geo-eyebrow">What RM799 covers</p>
+          <h2 id="geo-scope">A focused starter, scoped before you pay.</h2>
+          <ul class="geo-scope">
+            <li><strong>Custom one-page website</strong> with up to five sections: services, proof, and contact, nothing generic.</li>
+            <li><strong>Mobile-first design</strong> matched to your branding and photos.</li>
+            <li><strong>WhatsApp enquiry button</strong> so customers reach you in one tap.</li>
+            <li><strong>Basic SEO setup</strong> with titles, descriptions, and sitemap handled.</li>
+            <li><strong>One year of hosting plus a standard domain</strong> included.</li>
+            <li><strong>Two minor content updates</strong> after launch.</li>
+          </ul>
+          <p class="geo-copy">Need online payments, booking, a store, or more pages? Those are quoted separately. See the <a href="/services/">full services and pricing</a> or <a href="/services/ecommerce/">ecommerce builds</a>.</p>
+        </section>
 
-      <section class="geo-section" aria-labelledby="geo-work">
-        <p class="wb-eyebrow">Real client work</p>
-        <h2 id="geo-work">Recent builds, real businesses.</h2>
-        <ul class="geo-work">
-          <li><a href="https://wirelesscctv.com.my/" target="_blank" rel="noopener noreferrer"><strong>HSS Wireless CCTV</strong><span>Security services website</span></a></li>
-          <li><a href="/projects/fuzzfloor/"><strong>Fuzzfloor</strong><span>Flooring services</span></a></li>
-          <li><a href="/projects/atone/"><strong>AT One Construction</strong><span>Construction portfolio</span></a></li>
-        </ul>
-      </section>
+        <section class="geo-section" aria-labelledby="geo-work">
+          <p class="geo-eyebrow">Real client work</p>
+          <h2 id="geo-work">Recent builds, real businesses.</h2>
+          <ul class="geo-work">
+            <li><a href="https://wirelesscctv.com.my/" target="_blank" rel="noopener noreferrer"><strong>HSS Wireless CCTV</strong><span>Security services website</span></a></li>
+            <li><a href="/projects/fuzzfloor/"><strong>Fuzzfloor</strong><span>Flooring services</span></a></li>
+            <li><a href="/projects/atone/"><strong>AT One Construction</strong><span>Construction portfolio</span></a></li>
+          </ul>
+        </section>
 
-      <section class="geo-section" aria-labelledby="geo-faq">
-        <p class="wb-eyebrow">Before you ask</p>
-        <h2 id="geo-faq">Common questions.</h2>
-        {faqs.map(([q, a]) => <details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}
-      </section>
+        <section class="geo-section" aria-labelledby="geo-faq">
+          <p class="geo-eyebrow">Before you ask</p>
+          <h2 id="geo-faq">Common questions.</h2>
+          <div class="geo-faq-list">
+            {faqs.map(([q, a]) => <details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}
+          </div>
+        </section>
 
-      <section class="geo-section geo-final" aria-labelledby="geo-start">
-        <p class="wb-eyebrow">Your next step</p>
-        <h2 id="geo-start">Tell us about your business.</h2>
-        <a class="wb-button wb-button--painted" href={whatsapp} target="_blank" rel="noopener noreferrer"><span>{whatsappLabel}</span></a>
-        <p>Asking about scope costs nothing — you approve a formal quotation before paying anything.</p>
-      </section>
+        <section class="geo-cta" aria-labelledby="geo-start">
+          <div>
+            <p class="geo-eyebrow">Your next step</p>
+            <h2 id="geo-start">Tell us about your business.</h2>
+            <p>Asking about scope costs nothing. You approve a formal quotation before paying anything.</p>
+          </div>
+          <div class="geo-cta-actions">
+            <a class="geo-btn geo-btn--gold" href={whatsapp} target="_blank" rel="noopener noreferrer">
+              <span>{whatsappLabel}</span>
+            </a>
+            <a class="geo-cta-link" href="/services/">See all pricing</a>
+          </div>
+        </section>
+      </div>
     </main>
-    <FooterWorkbench client:load locale="en" />
-    <StickyBooking client:load locale="en" />
+    <HomeFooter client:visible={{ rootMargin: '350px' }} locale="en" />
+    <StickyBooking client:idle locale="en" />
+    <LenisScroll />
   </div>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </BaseLayout>
 
 <style>
-  .geo-landing { min-height: 100vh; }
-  .geo-main { max-width: 880px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-  .geo-hero { padding: 2rem 0 2.5rem; border-bottom: 2px dashed rgba(15, 23, 42, 0.15); }
-  .geo-breadcrumb { font-size: 0.85rem; margin-bottom: 1rem; opacity: 0.75; }
-  .geo-breadcrumb a { text-decoration: underline; }
-  .geo-breadcrumb span[aria-hidden="true"] { margin: 0 0.4rem; }
-  .geo-hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; margin: 0.75rem 0 1rem; }
-  .geo-hero h1 em { font-style: italic; }
-  .geo-intro { font-size: 1.1rem; line-height: 1.65; max-width: 62ch; }
-  .geo-price { font-size: 1.05rem; margin-top: 1.25rem; }
-  .geo-price span { display: block; font-size: 0.9rem; opacity: 0.75; }
-  .geo-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0 0.75rem; }
-  .geo-note { font-size: 0.92rem; opacity: 0.8; }
-  .geo-section { padding: 2.5rem 0; border-bottom: 2px dashed rgba(15, 23, 42, 0.15); }
-  .geo-section h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin: 0.6rem 0 1rem; line-height: 1.25; }
-  .geo-section p { line-height: 1.65; max-width: 68ch; }
-  .geo-areas { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 1rem 0; }
-  .geo-areas li { border: 1.5px solid rgba(15, 23, 42, 0.35); border-radius: 999px; padding: 0.3rem 0.9rem; font-size: 0.92rem; }
-  .geo-scope { line-height: 1.7; padding-left: 1.25rem; max-width: 68ch; }
-  .geo-scope li { margin-bottom: 0.6rem; }
-  .geo-work { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.75rem; }
-  .geo-work a { display: block; border: 1.5px solid rgba(15, 23, 42, 0.25); border-radius: 0.75rem; padding: 0.9rem 1.1rem; text-decoration: none; }
-  .geo-work a span { display: block; font-size: 0.9rem; opacity: 0.75; }
-  .geo-section details { border-top: 1px solid rgba(15, 23, 42, 0.2); padding: 0.9rem 0; max-width: 68ch; }
-  .geo-section details:last-of-type { border-bottom: 1px solid rgba(15, 23, 42, 0.2); }
-  .geo-section summary { cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; gap: 1rem; }
-  .geo-section summary span { font-weight: 400; }
-  .geo-final { border-bottom: none; }
-  .geo-final .wb-button { margin: 1rem 0; }
+  .geo-main {
+    background: var(--tines-canvas, #faf8f3);
+  }
+  .geo-hero {
+    padding: 48px var(--tines-gutter, clamp(20px, 4vw, 56px)) 56px;
+    border-bottom: 1px solid var(--tines-cobalt-border, #bfd3f2);
+    background: linear-gradient(180deg, rgba(220, 232, 250, 0.34) 0%, #faf8f3 100%);
+  }
+  .geo-hero-inner,
+  .geo-body {
+    max-width: 1020px;
+    margin-inline: auto;
+  }
+  .geo-body {
+    padding: 0 var(--tines-gutter, clamp(20px, 4vw, 56px)) 64px;
+  }
+  .geo-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: var(--tines-cobalt-deep, #0d3b8e);
+    font: 600 11px/1.5 var(--tines-mono, monospace);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .geo-breadcrumb a {
+    color: var(--tines-ink, #1b2430);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .geo-breadcrumb a:hover {
+    color: var(--tines-cobalt, #1368e6);
+  }
+  .geo-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 16px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--tines-cobalt-border, #bfd3f2);
+    background: rgba(220, 232, 250, 0.58);
+    color: var(--tines-cobalt-deep, #0d3b8e);
+    font: 600 11px/1.2 var(--tines-mono, monospace);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .geo-hero h1 {
+    margin: 0;
+    font: 400 clamp(40px, 5vw, 66px) / 1.04 var(--tines-serif, Georgia, serif);
+    letter-spacing: -0.028em;
+    color: #16202a;
+  }
+  .geo-hero h1 em {
+    font-style: italic;
+    color: var(--tines-cobalt, #1368e6);
+  }
+  .geo-intro {
+    max-width: 62ch;
+    margin: 22px 0 0;
+    color: var(--tines-muted, #475569);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .geo-price-card {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-top: 24px;
+    padding: 12px 18px;
+    border: 1.25px solid var(--tines-cobalt-border, #bfd3f2);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: var(--clay-shadow-sm);
+  }
+  .geo-price-tag {
+    color: #16202a;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .geo-price-tag strong {
+    color: var(--tines-cobalt, #1368e6);
+    font-family: var(--tines-mono, monospace);
+  }
+  .geo-price-meta {
+    color: var(--tines-muted, #475569);
+    font: 500 12.5px/1.4 var(--tines-mono, monospace);
+  }
+  .geo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0 16px;
+  }
+  .geo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font: 700 13px/1 var(--tines-sans, sans-serif);
+    text-decoration: none;
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+  }
+  .geo-btn--primary {
+    border: 1.5px solid #0d3b8e;
+    background: var(--tines-cobalt, #1368e6);
+    color: #ffffff;
+    box-shadow: var(--clay-cobalt-shadow);
+  }
+  .geo-btn--primary:hover {
+    transform: translateY(-2px);
+    background: #0f5cd0;
+  }
+  .geo-btn--secondary {
+    border: 1.25px solid var(--tines-cobalt-border, #bfd3f2);
+    background: #ffffff;
+    color: var(--tines-cobalt-deep, #0d3b8e);
+    box-shadow: var(--clay-shadow-sm);
+  }
+  .geo-btn--secondary:hover {
+    transform: translateY(-2px);
+    background: #f4f8ff;
+  }
+  .geo-btn--gold {
+    border: 1.5px solid #f4d35e;
+    background: #f4d35e;
+    color: #16202a;
+    box-shadow: var(--clay-gold-shadow);
+  }
+  .geo-btn--gold:hover {
+    transform: translateY(-2px);
+    background: #fae078;
+  }
+  .geo-note {
+    margin: 0;
+    color: var(--tines-muted, #475569);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .geo-section {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--tines-cobalt-border, #bfd3f2);
+  }
+  .geo-section h2 {
+    margin: 0 0 18px;
+    font: 400 clamp(28px, 3.4vw, 40px) / 1.1 var(--tines-serif, Georgia, serif);
+    letter-spacing: -0.025em;
+    color: #16202a;
+  }
+  .geo-copy {
+    margin: 16px 0 0;
+    max-width: 66ch;
+    color: var(--tines-muted, #475569);
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+  .geo-copy a {
+    color: var(--tines-cobalt-deep, #0d3b8e);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .geo-areas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .geo-areas li {
+    padding: 7px 15px;
+    border: 1.25px solid var(--tines-cobalt-border, #bfd3f2);
+    border-radius: 999px;
+    background: #ffffff;
+    color: #16202a;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: var(--clay-shadow-sm);
+  }
+  .geo-related {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-top: 20px;
+  }
+  .geo-related span {
+    color: var(--tines-cobalt-deep, #0d3b8e);
+    font: 600 11px/1.2 var(--tines-mono, monospace);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .geo-related a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.25px solid var(--tines-cobalt-border, #bfd3f2);
+    background: #f4f8ff;
+    color: var(--tines-cobalt-deep, #0d3b8e);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .geo-related a:hover {
+    background: var(--tines-cobalt, #1368e6);
+    border-color: var(--tines-cobalt, #1368e6);
+    color: #ffffff;
+  }
+  .geo-scope {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .geo-scope li {
+    padding: 18px 20px;
+    border: 1.25px solid var(--tines-cobalt-border, #bfd3f2);
+    border-radius: 16px;
+    background: #ffffff;
+    color: var(--tines-muted, #475569);
+    font-size: 14.5px;
+    line-height: 1.6;
+    box-shadow: var(--clay-shadow-sm);
+  }
+  .geo-scope li strong {
+    color: #16202a;
+  }
+  .geo-work {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .geo-work a {
+    display: block;
+    padding: 20px 22px;
+    border: 1.25px solid var(--tines-cobalt-border, #bfd3f2);
+    border-radius: 18px;
+    background: #ffffff;
+    color: #16202a;
+    text-decoration: none;
+    box-shadow: var(--clay-shadow-sm);
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .geo-work a:hover {
+    transform: translateY(-2px);
+    border-color: var(--tines-cobalt, #1368e6);
+    box-shadow: var(--clay-shadow-md);
+  }
+  .geo-work a strong {
+    display: block;
+    font-size: 16.5px;
+  }
+  .geo-work a span {
+    display: block;
+    margin-top: 6px;
+    color: var(--tines-muted, #475569);
+    font-size: 13.5px;
+  }
+  .geo-faq-list {
+    display: grid;
+    gap: 10px;
+  }
+  .geo-faq-list details {
+    padding: 0 22px;
+    border: 1.25px solid var(--tines-cobalt-border, #bfd3f2);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: var(--clay-shadow-sm);
+  }
+  .geo-faq-list summary {
+    display: flex;
+    min-height: 58px;
+    cursor: pointer;
+    list-style: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 12px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #16202a;
+  }
+  .geo-faq-list summary::-webkit-details-marker {
+    display: none;
+  }
+  .geo-faq-list summary span {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1.25px solid var(--tines-cobalt-border, #bfd3f2);
+    border-radius: 999px;
+    background: #eef4fd;
+    color: var(--tines-cobalt-deep, #0d3b8e);
+    font: 500 18px/1 var(--tines-sans, sans-serif);
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .geo-faq-list details[open] summary span {
+    transform: rotate(45deg);
+    background: var(--tines-cobalt, #1368e6);
+    border-color: var(--tines-cobalt, #1368e6);
+    color: #ffffff;
+  }
+  .geo-faq-list details p {
+    margin: 0;
+    padding: 0 36px 20px 0;
+    color: var(--tines-muted, #475569);
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+  .geo-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) auto;
+    gap: 32px;
+    align-items: center;
+    margin-top: 48px;
+    padding: 44px 48px;
+    border: 1.5px solid #0d3b8e;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #0d3b8e 0%, #1368e6 100%);
+    color: #ffffff;
+    box-shadow: var(--clay-shadow-lg);
+  }
+  .geo-cta .geo-eyebrow {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #f4d35e;
+  }
+  .geo-cta h2 {
+    margin: 0 0 10px;
+    font: 400 clamp(28px, 3.4vw, 42px) / 1.08 var(--tines-serif, Georgia, serif);
+    color: #ffffff;
+  }
+  .geo-cta p {
+    margin: 0;
+    max-width: 44ch;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+  .geo-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .geo-cta-link {
+    color: #ffffff;
+    font: 600 12.5px/1.4 var(--tines-mono, monospace);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 820px) {
+    .geo-scope,
+    .geo-work,
+    .geo-cta {
+      grid-template-columns: 1fr;
+    }
+    .geo-cta {
+      padding: 36px 28px;
+    }
+  }
+  @media (max-width: 560px) {
+    .geo-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .geo-btn {
+      width: 100%;
+    }
+  }
 </style>

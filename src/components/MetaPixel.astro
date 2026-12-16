@@ -74,6 +74,27 @@ const inlinePreferencePage = ['/', '/bm', '/bm/', '/hermes-guide', '/hermes-guid
     });
   }
 </script>
+<script is:inline>
+  (function (c, l, a, r, i) {
+    if (c.__htClarityInit) return;
+    c.__htClarityInit = true;
+    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+    var loadClarity = function () {
+      var t = l.createElement(r);
+      t.async = 1;
+      t.src = "https://www.clarity.ms/tag/" + i;
+      var y = l.getElementsByTagName(r)[0];
+      y.parentNode.insertBefore(t, y);
+    };
+    if ("requestIdleCallback" in c) {
+      c.requestIdleCallback(loadClarity, { timeout: 2000 });
+    } else if (l.readyState === "complete") {
+      loadClarity();
+    } else {
+      c.addEventListener("load", loadClarity, { once: true });
+    }
+  })(window, document, "clarity", "script", "zld5q222gv");
+</script>
 <style>
   #meta-choice { position:fixed; inset:auto 16px 96px; max-width:600px; margin-inline:auto; z-index:100; padding:24px; background:#fdfbf7; color:#16202a; border:1px solid #16202a; border-radius:4px; box-shadow:0 4px 24px #16202a22; font:14px/1.6 Inter,Arial,sans-serif; }
   #meta-choice[hidden] { display:none; }
