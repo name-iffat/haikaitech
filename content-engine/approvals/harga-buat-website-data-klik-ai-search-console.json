@@ -4,8 +4,8 @@
   "route": "/blog/harga-buat-website-data-klik-ai-search-console/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-02T00:45:06.312Z",
-  "digest": "sha256:53d3eb92f208101541dec99d84324a38281b9357b0c4401d6f2c5f6c22e9d6ce",
+  "approvedAt": "2026-12-18T02:05:00+08:00",
+  "digest": "sha256:66c6b55632bc03e6130cca3d9b811819061e548253060e0a64da52ea45e80723",
   "checks": {
     "accuracy": true,
     "evidence": true,

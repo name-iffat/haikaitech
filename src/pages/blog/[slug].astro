@@ -3,10 +3,11 @@ import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import { getPublicPosts } from '../../lib/content/posts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import WorkbenchNav from '../../components/WorkbenchNav.astro';
+import TinesNav from '../../components/TinesNav.astro';
+import LenisScroll from '../../components/LenisScroll.astro';
 import StickyBooking from '../../../components/StickyBooking';
-import FooterWorkbench from '../../../components/FooterWorkbench';
-import '../../styles/workbench.css';
+import HomeFooter from '../../../components/HomeFooter';
+import '../../styles/tines-home.css';
 import '../../styles/article.css';
 
 export async function getStaticPaths() {
@@ -21,7 +22,7 @@ const locale = isBm ? 'bm' : 'en';
 const articleHeadings = headings.filter((heading) => heading.depth === 2);
 const copy = isBm ? {
   back: 'Nota / semua artikel', eyebrow: 'Nota dari bengkel', minutes: 'minit bacaan', words: 'perkataan',
-  file: 'FAIL BENGKEL', filed: 'Tarikh', read: 'Bacaan', topics: 'Topik', note: 'nota untuk disimpan.',
+  file: 'FAIL BENGKEL', filed: 'Tarikh', updated: 'Dikemas kini', read: 'Bacaan', topics: 'Topik', note: 'nota untuk disimpan.',
   contents: 'Dalam artikel ini', sections: 'bahagian', field: 'NOTA', author: 'Ditulis oleh HaikaiTech Solutions',
   location: 'Pulau Pinang, Malaysia · untuk perniagaan di seluruh Malaysia.',
   project: 'Ada projek dalam fikiran?', projectTitle: 'Jom bina sesuatu yang berguna.',
@@ -30,7 +31,7 @@ const copy = isBm ? {
   keepReading: 'Teruskan membaca.', readNote: 'Baca artikel',
 } : {
   back: 'Insights / all field notes', eyebrow: 'Insights / Field note', minutes: 'min read', words: 'words',
-  file: 'WORKSHOP FILE', filed: 'Filed', read: 'Read', topics: 'Topics', note: 'notes worth keeping.',
+  file: 'WORKSHOP FILE', filed: 'Filed', updated: 'Updated', read: 'Read', topics: 'Topics', note: 'notes worth keeping.',
   contents: 'In this article', sections: 'sections', field: 'FIELD NOTE', author: 'Filed by HaikaiTech Solutions',
   location: 'Penang, Malaysia · serving businesses across Malaysia.',
   project: 'Have a project in mind?', projectTitle: "Let's make the useful version.",
@@ -48,6 +49,7 @@ const readingTime = Math.max(1, Math.round(wordCount / 200));
 const formatDate = (date: Date) =>
   new Date(date).toLocaleDateString(isBm ? 'ms-MY' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
 const pubDate = new Date(post.data.pubDate).toISOString();
+const updatedDate = post.data.updatedDate ? new Date(post.data.updatedDate).toISOString() : undefined;
 const canonical = `https://haikaitech.my/blog/${post.id}/`;
 
 const coverMap: Record<string, { image: string; alt: string }> = {
@@ -66,6 +68,8 @@ const blogSchema = {
   headline: post.data.title,
   description: post.data.description,
   datePublished: pubDate,
+  ...(updatedDate ? { dateModified: updatedDate } : {}),
+  image: cover ? cover.image : 'https://haikaitech.my/og-home-services.jpg',
   inLanguage: post.data.lang,
   wordCount: wordCount,
   url: canonical,
@@ -86,9 +90,10 @@ const blogSchema = {
 ---
 
 <BaseLayout title={`${post.data.title} | HaikaiTech Blog`} description={post.data.description} canonical={canonical} locale={locale}{...(cover ? { socialImage: cover.image, socialImageAlt: cover.alt } : {})}>
-  <div class="workbench wb-article-page">
+  <div class="tines-home min-h-screen relative selection:bg-violet-200 selection:text-slate-900">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(blogSchema, null, 2)}></script>
-    <WorkbenchNav locale={locale} />
+    <TinesNav locale={locale} />
+    <div class="wb-article-page">
 
     <main class="wa-main">
       <a class="wa-back" href="/blog/">
@@ -117,6 +122,7 @@ const blogSchema = {
           <p class="wa-docket-label">{copy.file}</p>
           <dl>
             <div><dt>{copy.filed}</dt><dd>{formatDate(post.data.pubDate)}</dd></div>
+            {post.data.updatedDate && <div><dt>{copy.updated}</dt><dd>{formatDate(post.data.updatedDate)}</dd></div>}
             <div><dt>{copy.read}</dt><dd>{readingTime} min</dd></div>
             <div><dt>{copy.topics}</dt><dd>{post.data.tags.length}</dd></div>
           </dl>
@@ -176,12 +182,12 @@ const blogSchema = {
           <p>{copy.projectDescription}</p>
           <div>
             <a
-              class="wb-button wb-primary wb-button--painted"
+              class="wa-btn wa-btn--primary"
               href={isBm ? 'https://wa.me/60147533499?text=Salam%20HaikaiTech%2C%20saya%20membaca%20artikel%20anda%20dan%20ingin%20berbincang%20tentang%20projek.' : 'https://wa.me/60147533499?text=Hi%20HaikaiTech!%20I%20read%20your%20blog%20and%20have%20a%20project%20in%20mind.'}
               target="_blank"
               rel="noopener noreferrer"
             >{copy.whatsapp}</a>
-            <a class="wb-button wb-secondary" href={isBm ? '/bm/services/' : '/services/'}>{copy.services}</a>
+            <a class="wa-btn wa-btn--secondary" href={isBm ? '/bm/services/' : '/services/'}>{copy.services}</a>
           </div>
         </div>
       </section>
@@ -204,9 +210,11 @@ const blogSchema = {
         </section>
       )}
     </main>
+    </div>
 
-    <FooterWorkbench client:load newsletterSource="blog" locale={locale} />
-    <StickyBooking client:load locale={locale} readingMode />
+    <HomeFooter client:visible={{ rootMargin: '350px' }} newsletterSource="blog" locale={locale} />
+    <StickyBooking client:idle locale={locale} readingMode />
+    <LenisScroll />
   </div>
 <script>
   const contents = document.querySelector<HTMLDetailsElement>('.wa-toc-disclosure');

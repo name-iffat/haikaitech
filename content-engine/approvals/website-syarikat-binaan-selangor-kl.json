@@ -4,8 +4,8 @@
   "route": "/blog/website-syarikat-binaan-selangor-kl/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-11-23T04:29:52.489Z",
-  "digest": "sha256:3edc4b90509f02061f546ff7126ca60fc03fc37e0bf650a3d3403057b9ac113f",
+  "approvedAt": "2026-12-18T02:05:00+08:00",
+  "digest": "sha256:fc6d0d4d83d23f26e0c17a78fc39929b2c5381ebde6f4c1e2dabff8a33ff1856",
   "checks": {
     "accuracy": true,
     "evidence": true,

@@ -1,6 +1,6 @@
 ---
-title: "Website Maintenance Malaysia 2026: Packages & Costs (Incl. RM199 Plan)"
-description: "Website maintenance costs and packages in Malaysia 2026 — monthly vs ad-hoc rates, e-commerce support, and what's inside the RM199 managed plan."
+title: "Website Maintenance Malaysia 2026: Upkeep Costs & Ownership, No Monthly Lock-In"
+description: "Website upkeep costs in Malaysia 2026 — renewals, per-task fixes and ownership handover without a monthly subscription, plus when a monthly plan actually suits you."
 pubDate: 2026-08-20
 tags: [websites, maintenance, pricing, malaysia]
 status: published

@@ -4,8 +4,8 @@
   "route": "/blog/how-to-choose-a-web-developer-in-kuala-lumpur/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-11-23T04:29:52.489Z",
-  "digest": "sha256:4661c84ba5089ea3689a39e956e599479d5f78500ab14f1fee77e3e93c2c3c9a",
+  "approvedAt": "2026-12-18T02:05:00+08:00",
+  "digest": "sha256:b244238bac750df4e8d21169ee2fe1833249892d05d7cdfa99467df542373532",
   "checks": {
     "accuracy": true,
     "evidence": true,

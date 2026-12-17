@@ -4,8 +4,8 @@
   "route": "/blog/lead-generation-malaysia-sme/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-11-23T04:29:52.489Z",
-  "digest": "sha256:91b53efe2667f0face44be536c217a6208ac44989fcf6f0245764fa07a9de75f",
+  "approvedAt": "2026-12-18T02:05:00+08:00",
+  "digest": "sha256:905f1b582e93784aff6e051bf27124e8c2437806ec78310b492825cbdf4879f7",
   "checks": {
     "accuracy": true,
     "evidence": true,

@@ -4,8 +4,8 @@
   "route": "/blog/website-agensi-umrah-penang/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-11-23T04:29:52.489Z",
-  "digest": "sha256:65cc0cee30544e9df89a812527d954e64b8fd72db26953cd1b972103cff7ccd4",
+  "approvedAt": "2026-12-18T02:05:00+08:00",
+  "digest": "sha256:9af92fa3e53383cab0b7f0891f842734072ffa9e27536ab30706bec55f44401a",
   "checks": {
     "accuracy": true,
     "evidence": true,

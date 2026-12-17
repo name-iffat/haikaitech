@@ -4,8 +4,8 @@
   "route": "/blog/website-maintenance-cost-malaysia/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-11-23T04:29:52.489Z",
-  "digest": "sha256:4ea615e9901de0a61e6638ebe1a8d1ec0554ab25e9d4085c4ddf5c14ca08c982",
+  "approvedAt": "2026-12-18T02:05:00+08:00",
+  "digest": "sha256:2ff3917a6ca90304f472de12b7dc42a7e26155d86bf2f17f3695f923aceff619",
   "checks": {
     "accuracy": true,
     "evidence": true,
