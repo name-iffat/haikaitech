@@ -4,7 +4,11 @@ description: "Google Search Console tunjuk klik palsu sejak hujung Oktober. Sebe
 lang: ms-MY
 pubDate: 2026-11-25
 tags: [harga-buat-website, seo, google-search-console, sme, whatsapp]
-status: draft
+status: published
+authorId: 'iffat-haikal'
+review:
+  evidence: verified
+  disclosure: cleared
 ---
 
 # Harga Buat Website: Jangan Panik Bila Data Google Goyang
@@ -12,6 +16,8 @@ status: draft
 Post ni tercetus dari video Edward Sturm, ["Joy Hawkins: Google Search Console Is Showing Fake Clicks (And Rank Trackers Are Wrong)"](https://www.youtube.com/watch?v=RB0XFVlaaek). Joy Hawkins ni pakar local SEO. Dia perasan benda pelik. Sejak hujung Oktober, Search Console tunjuk klik naik mencanak. Tapi impression flat. Klik berganda-ganda semalaman, padahal ranking tak bergerak. Kesimpulan dia senang. Itu bukan orang betul. Itu bot.
 
 Aku translate untuk SME Malaysia. Kalau korang buka dashboard dan nampak trafik naik atau turun tiba-tiba, jangan terus buat keputusan besar. Jangan terus bayar orang redesign website. Semak dulu.
+
+> TL;DR: Angka klik Search Console tercemar sejak hujung Oktober (lonjakan bot, impression flat) — jangan buat keputusan duit berdasarkannya. Semak tiga benda: enquiry WhatsApp minggu ni vs bulan lepas, pecahan desktop vs mobile, dan lebih dari satu sumber. Stabil bermakna simpan duit.
 
 ## Apa yang jadi, versi senang
 
@@ -68,5 +74,7 @@ Ikut skop. Satu halaman fokus mula RM799 dengan kami. Website bisnes penuh ikut 
 Catat bilangan WhatsApp masuk setiap minggu. Itu baseline korang. Angka dashboard boleh goyang, tapi mesej masuk tak menipu.
 
 Dashboard boleh salah. Mesej pelanggan jarang salah. Buat keputusan duit berdasarkan yang kedua.
+
+**Kesimpulan:** Dashboard boleh salah, mesej pelanggan jarang salah. Catat bilangan WhatsApp masuk setiap minggu — itu baseline yang tak boleh digoyang bot.
 
 Nak semak sama ada website korang memang ada masalah atau cuma data yang goyang? WhatsApp kami di [https://wa.me/60147533499](https://wa.me/60147533499). Cerita apa yang korang nampak, kami bagi pendapat jujur. Tak perlu terus commit apa-apa.

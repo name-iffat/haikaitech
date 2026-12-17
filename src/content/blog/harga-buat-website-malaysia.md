@@ -48,7 +48,7 @@ Ramai taip "cara buat website free". Boleh buat — Wix dengan Squarespace sekit
 
 *Anggaran masa dengan julat freelancer panduan umum pasaran; harga tepat ikut skop dengan siapa yang buat.*
 
-Kira sendiri. Kalau masa korang lagi berbaloi layan pelanggan dari lawan template, RM799 sekali bayar lagi murah dari "percuma". Lagipun website korang tak sama dengan template beribu bisnes lain — ia direka ikut bisnes korang, butang WhatsApp dengan SEO asas siap dari hari pertama.
+Kira sendiri. Kalau masa korang lagi berbaloi layan pelanggan dari lawan template, RM799 sekali bayar lagi murah dari "percuma". Lagipun website korang tak sama dengan template beribu bisnes lain — ia direka ikut bisnes korang, butang WhatsApp dengan SEO asas siap dari hari pertama. Kalau korang masih nak cuba bina sendiri dulu dari kosong, ikut [panduan cara buat website sendiri](/blog/cara-buat-website-sendiri/) kami untuk semak 5 langkah asas dan kiraan kosnya.
 
 ## Apa buat harga naik turun
 

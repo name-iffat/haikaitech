@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contentId": "buat-website-sendiri-untuk-ai-search-agent",
+  "route": "/blog/buat-website-sendiri-untuk-ai-search-agent/",
+  "decision": "approved",
+  "reviewer": "Iffat Haikal (owner)",
+  "approvedAt": "2026-12-18T01:35:00+08:00",
+  "digest": "sha256:17cb2513a6cd36d4bc231ee9c256b93a430df21601464b119f7869f1a718d393",
+  "checks": {
+    "accuracy": true,
+    "evidence": true,
+    "disclosure": true,
+    "assetRights": true
+  }
+}

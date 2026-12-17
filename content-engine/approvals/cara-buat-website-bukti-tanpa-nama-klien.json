@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contentId": "cara-buat-website-bukti-tanpa-nama-klien",
+  "route": "/blog/cara-buat-website-bukti-tanpa-nama-klien/",
+  "decision": "approved",
+  "reviewer": "Iffat Haikal (owner)",
+  "approvedAt": "2026-12-08T16:31:01.025Z",
+  "digest": "sha256:58d521145353651f23d89251e6f5f48972c4dc9e4ca6f4f73c156a7d84549b8a",
+  "checks": {
+    "accuracy": true,
+    "evidence": true,
+    "disclosure": true,
+    "assetRights": true
+  }
+}

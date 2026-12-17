@@ -1,1 +1,28 @@
-{"assets": [], "claims": [{"checkedOn": "2026-11-23", "claim": "Five-step DIY path (goal, content, route, five core sections, launch/Search Console) is general procedural guidance, not platform documentation.", "source": "Practitioner guidance — owner-reviewed 2026-11-16; readers must follow their chosen platform's current docs"}, {"checkedOn": "2026-11-23", "claim": "DIY builder bands (RM300–RM800/year) and freelancer bands (RM1,000–RM3,000) are indicative market guidance; HaikaiTech Starter RM799 scope per package ladder.", "source": "Indicative market guidance labeled as such in-article + sales/quotation-packages.md (Starter tier), owner-reviewed 2026-11-16"}, {"checkedOn": "2026-11-23", "claim": "Stalled-DIY rescue is a scoping invitation (reuse assessment + fair quotation), not a fixed-price promise.", "source": "Article CTA as written 2026-11-16 — quotation-gated, owner-reviewed"}], "contentId": "cara-buat-website-sendiri", "schemaVersion": 1, "summary": "BM DIY guide with done-for-you pivot; practitioner guidance, quotation-gated CTA."}
+{
+  "schemaVersion": 1,
+  "contentId": "cara-buat-website-sendiri",
+  "summary": "Expanded BM step-by-step DIY guide with indicative platform comparison, hidden time-cost math, common DIY pitfalls, FAQs, and done-for-you pivot CTA.",
+  "claims": [
+    {
+      "claim": "Five-step DIY path (single offer/goal, content prep, domain .com/.my, platform choice including local FPX/DuitNow gateways like Chip/ToyyibPay/Billplz, five core mobile-ready sections, SSL, Google Search Console, and Google Business Profile) and four DIY pitfalls are practitioner guidance.",
+      "source": "Practitioner guidance, owner-reviewed 2026-12-18; readers follow their chosen provider docs for registration/DNS steps",
+      "checkedOn": "2026-12-18"
+    },
+    {
+      "claim": "Third-party platform cost and time bands (free builders RM0-RM90/yr 8-15 hrs, drag-and-drop RM300-RM800/yr 15-25 hrs, WordPress + hosting RM250-RM600/yr 20-35 hrs) and RM30/hr worked example are indicative market guidance labeled in-article.",
+      "source": "Indicative market guidance labeled in-article; HaikaiTech pricing ladder (Starter RM799, Lite CMS RM1,700, Full CMS RM3,300, WooCommerce RM3,500, Custom from RM5,000) matches approved offer facts",
+      "checkedOn": "2026-12-18"
+    },
+    {
+      "claim": "Internal links reference published HaikaiTech blog posts and BM service/website routes; no ranking or enquiry guarantees are stated.",
+      "source": "Verified published routes in src/content/blog/ and src/pages/bm/, checked 2026-12-18",
+      "checkedOn": "2026-12-18"
+    },
+    {
+      "claim": "Stalled-DIY rescue CTA is a scoping invitation with upfront quotation agreement before payment, not a fixed-price guarantee.",
+      "source": "Article CTA as written, owner-reviewed 2026-12-18",
+      "checkedOn": "2026-12-18"
+    }
+  ],
+  "assets": []
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contentId": "harga-buat-website-jangan-panik-data-google-goyang",
+  "route": "/blog/harga-buat-website-jangan-panik-data-google-goyang/",
+  "decision": "approved",
+  "reviewer": "Iffat Haikal (owner)",
+  "approvedAt": "2026-11-26T02:01:05.980Z",
+  "digest": "sha256:fc001079b6ff2b843b95546af31663b853953671de271049d22c570375c1b248",
+  "checks": {
+    "accuracy": true,
+    "evidence": true,
+    "disclosure": true,
+    "assetRights": true
+  }
+}

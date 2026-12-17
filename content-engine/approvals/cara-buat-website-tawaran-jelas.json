@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contentId": "cara-buat-website-tawaran-jelas",
+  "route": "/blog/cara-buat-website-tawaran-jelas/",
+  "decision": "approved",
+  "reviewer": "Iffat Haikal (owner)",
+  "approvedAt": "2026-11-30T09:55:50.546Z",
+  "digest": "sha256:116aa1f49b06dc3057ef65a0248362860bf4b4622d8907d14b7d1256645db1e9",
+  "checks": {
+    "accuracy": true,
+    "evidence": true,
+    "disclosure": true,
+    "assetRights": true
+  }
+}
