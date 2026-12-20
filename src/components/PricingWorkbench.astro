@@ -283,6 +283,41 @@ const cards: PricingCard[] = isBm
       ))}
     </div>
 
+    <aside class="ht-pricing__coaching" aria-label={isBm ? 'Harga Latihan AI 1-ke-1' : '1-1 AI Coaching Pricing'}>
+      <div class="ht-pricing__coaching-copy">
+        <span class="ht-pricing__coaching-pill">
+          {isBm ? 'Latihan AI 1-ke-1 · 3 jam' : '1-1 AI Coaching · 3 hours'}
+        </span>
+        <h3>
+          {isBm
+            ? 'Hands-on, kita bina bersama untuk aliran kerja anda.'
+            : 'Hands-on, we build together for your own workflow.'}
+        </h3>
+        <p>
+          {isBm
+            ? 'Saya ajar cara setup AI (Hermes, Codex & Claude Code) mengikut aliran kerja harian anda. Bersemuka di Pulau Pinang atau dalam talian.'
+            : "I'll teach you how to set up AI (Hermes, Codex & Claude Code) around your daily workflow. In person in Penang or online."}
+        </p>
+      </div>
+      <div class="ht-pricing__coaching-action">
+        <p class="ht-pricing__coaching-price">
+          <strong>RM1,499</strong>
+          <span>{isBm ? '/ 3 jam · 1-ke-1' : '/ 3 hours · 1-on-1'}</span>
+        </p>
+        <a
+          class="ht-pricing__coaching-cta"
+          href={isBm
+            ? 'https://wa.me/60147533499?text=Salam%20HaikaiTech%2C%20saya%20datang%20dari%20harga%20laman%20utama%20dan%20berminat%20dengan%20Latihan%20AI%201-ke-1%20RM1%2C499%20(3%20jam).'
+            : 'https://wa.me/60147533499?text=Hi%20HaikaiTech!%20I%20came%20from%20homepage%20pricing%20and%20am%20interested%20in%201-1%20AI%20Coaching%20RM1%2C499%20(3%20hours).'}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>{isBm ? 'Tempah sesi 1-ke-1' : 'Book 1-1 session'}</span>
+          <span aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
+    </aside>
+
     <p class="ht-pricing__note">
       {isBm ? 'Bayaran fleksibel ikut fasa atau ansuran • Skop jelas sebelum mula' : 'Flexible milestone or installment terms • Scope agreed upfront'} · <a href={localizeHref('/services/', locale)}>{isBm ? 'Lihat semua harga & skop' : 'See full services & pricing'}</a>
     </p>

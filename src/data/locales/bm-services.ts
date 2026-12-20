@@ -21,7 +21,7 @@ export const bmServiceDetails = {
         title: 'Bengkel, sistem dan alat kami.',
         intro: 'Pilih lapisan paling ringkas yang menyelesaikan tugas. Teknologi mengikut aliran kerja, bukan sebaliknya.',
         rows: [
-          ['Latihan AI (Hermes, Codex & Claude Code)', 'Sesi praktikal 1-ke-1 atau berkumpulan untuk membina aliran kerja bisnes dan saluran kod menggunakan Hermes, OpenAI Codex dan Claude Code.'],
+          ['Latihan AI 1-ke-1 · RM1,499 (3 jam)', 'Sesi hands-on selama 3 jam di mana kita bina bersama dan saya ajar cara setup AI untuk aliran kerja anda sendiri menggunakan Hermes, OpenAI Codex dan Claude Code. Bersemuka di Pulau Pinang atau dalam talian.'],
           ['Ejen Hermes', 'Sediakan ejen untuk menjalankan tugasan dengan skop dan arahan yang jelas, serta semakan manusia apabila diperlukan.'],
           ['Aliran kerja n8n', 'Sambungkan servis dan langkah berulang secara visual supaya setiap serahan mudah diperiksa dan diselenggara.'],
           ['Sistem operasi & binaan tersuai', 'Bina platform Web B2B, sistem Tempahan & Order WhatsApp, Inventori & POS, CRM Tersuai dan ERP Tersuai mengikut pasukan anda.'],
