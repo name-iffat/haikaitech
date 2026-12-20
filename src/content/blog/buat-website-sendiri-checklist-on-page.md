@@ -11,8 +11,6 @@ review:
   disclosure: cleared
 ---
 
-# Buat Website Sendiri: Checklist On-Page Sebelum Tekan Publish
-
 Post ni tercetus dari video pendek Edward Sturm, ["An on-page SEO checklist to get your pages ranking with little volatility"](https://www.youtube.com/watch?v=BU73JOf8_AU). Point dia senang. Page yang ranking lama dan stabil bukan page yang paling cantik. Page yang paling jelas. Satu page jawab satu benda, tulis cara manusia, baru Google berani hantar orang kat korang.
 
 Aku setuju, dan aku nampak ramai owner yang buat website sendiri gagal kat benda asas. Bukan sebab malas. Sebab tak ada orang bagi checklist dalam bahasa yang masuk akal. Ni versi aku, ikut realiti bisnes kecil Malaysia.

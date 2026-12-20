@@ -11,8 +11,6 @@ review:
   disclosure: cleared
 ---
 
-# Cara Buat Website dengan Satu Tawaran Jelas (Bukan Semua Benda Sekali)
-
 Idea post ni datang dari video MoreMozi, ["Your Firm Does Too Many Things for the Offer to Be Clear"](https://www.youtube.com/watch?v=f2D-sqKwLeY). Point dia simple. Bila firm buat sepuluh benda, tawarannya jadi kabur. Prospek baca, tak faham korang jual apa sebenarnya, dia blah. Aku olah untuk website SME Malaysia.
 
 > TL;DR: Satu muka, satu janji, satu tindakan. Kalau website korang cuba jual semua servis kepada semua orang serentak, prospek tak nampak diri dia dalam mana-mana. Pilih satu tawaran utama untuk muka utama; yang lain jadi muka sokongan.

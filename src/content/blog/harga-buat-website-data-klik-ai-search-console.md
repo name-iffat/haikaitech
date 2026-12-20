@@ -11,8 +11,6 @@ review:
   disclosure: cleared
 ---
 
-# Harga Buat Website: Data Klik AI Search Console Mula Tiba, Kekal Tenang Dulu
-
 Idea post ni datang dari short Edward Sturm, ["AI click data is finally coming to Google Search Console"](https://www.youtube.com/watch?v=St5f7yAPtfE). Cerita dia menarik. Katanya ada sumber tanpa nama beritahu Barry Schwartz, orang lama dalam dunia SEO, yang data klik dari AI Overviews dan AI Mode akan masuk Search Console dalam beberapa minggu. Dia tunjuk mockup rupa laporan tu. Aku olah untuk SME Malaysia, sebab benda ni ada kaitan terus dengan keputusan belanja website korang.
 
 > TL;DR: Search Console hari ni tunjuk impressions saja untuk ciri AI Google, bukan klik. Khabar angin kata data klik akan datang, tapi yang ditunjuk dalam video tu mockup, bukan screenshot sebenar. Jangan belanja atas khabar angin. Ukur enquiry WhatsApp dulu.

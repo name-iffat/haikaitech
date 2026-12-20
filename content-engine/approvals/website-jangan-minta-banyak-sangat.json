@@ -4,8 +4,8 @@
   "route": "/blog/website-jangan-minta-banyak-sangat/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:d35497b1308da77a2e23296637d4ad45809c8096e01a11de92511263e308f124",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:677552feb00cfad93634a7c6d2606326a20fa661562dede95f0cbc00855896f4",
   "checks": {
     "accuracy": true,
     "evidence": true,

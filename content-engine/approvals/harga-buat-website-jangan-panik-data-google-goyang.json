@@ -4,8 +4,8 @@
   "route": "/blog/harga-buat-website-jangan-panik-data-google-goyang/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:273919006ee3f1d9d60e8962c236ec8489f568888900c4826d3ea20760154b73",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:3d75e2cbe61a8fa92ea6eba7de7bf26522842ce295fb9ec7299679d631f1a545",
   "checks": {
     "accuracy": true,
     "evidence": true,

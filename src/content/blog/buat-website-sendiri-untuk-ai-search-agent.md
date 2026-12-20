@@ -11,8 +11,6 @@ review:
   disclosure: cleared
 ---
 
-# Buat Website Sendiri: Tulis Bagi AI Agent Google Faham dan Petik
-
 Idea post ni datang dari video Edward Sturm, ["Google's Leaked Plan to Turn Search Into a Personal AI Agent (And the SEO That Still Wins)"](https://www.youtube.com/watch?v=Ku45e5pazC0). Cerita dia pasal dokumen dalaman Google yang bocor. Katanya Search nak jadi ejen peribadi sekitar 2027. Faham minat user, ingat konteks, lepas tu tolong buat kerja macam banding pilihan dan tempah servis.
 
 Aku olah untuk korang yang buat website sendiri. Sebab benda ni ada kesan terus pada cara korang tulis page.

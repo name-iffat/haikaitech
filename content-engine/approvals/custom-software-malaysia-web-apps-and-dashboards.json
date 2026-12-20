@@ -4,8 +4,8 @@
   "route": "/blog/custom-software-malaysia-web-apps-and-dashboards/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:c486eda8f205a567788f0ed43d33f17a79b5b9c92c781bc9f5451fd11cb42021",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:f844d47b1a5cc34dacdd46c2632b7ffdcc9e415308b34e2dbd41f94146d3c1e9",
   "checks": {
     "accuracy": true,
     "evidence": true,

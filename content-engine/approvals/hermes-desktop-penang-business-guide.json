@@ -4,8 +4,8 @@
   "route": "/blog/hermes-desktop-penang-business-guide/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:e70c8223a5a3be1019cb54286b33a0a22ab8a209e68b270f64108dd497946686",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:330981abe23f4c5fc5c3dc6b13cea61daaefc96d676cd7fb4f5420899b6293b1",
   "checks": {
     "accuracy": true,
     "evidence": true,

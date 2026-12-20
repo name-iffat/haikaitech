@@ -4,8 +4,8 @@
   "route": "/blog/cara-buat-website-bukti-tanpa-nama-klien/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:15da53f04676dceebb7b4a610ae634b96b7faa885b1684c9cb270dce0e186c3b",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:51289e43850469a6c6180ddb74fdbfa874f73fb6db35018339663bc9a9ea30b7",
   "checks": {
     "accuracy": true,
     "evidence": true,

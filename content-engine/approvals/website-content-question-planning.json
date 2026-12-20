@@ -4,8 +4,8 @@
   "route": "/blog/website-content-question-planning/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:8fc64d756efe351db40466103583b0cd7aabdf25ad68cf995ef8a83df085a4ac",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:cd06c429f26210b3bb84d6e6a059a9ca5322c4216177ab9ee857a7fb152981a5",
   "checks": {
     "accuracy": true,
     "evidence": true,

@@ -11,8 +11,6 @@ review:
   disclosure: cleared
 ---
 
-# Harga Buat Website: Market Rasa Tepu Sebab Korang Tunggu Orang Jumpa
-
 Idea post ni datang dari video MoreMozi, ["Your Market Feels Capped Because You're Waiting to Be Found"](https://www.youtube.com/watch?v=Hqa8jva41c8). Point dia simple tapi pedih. Market korang rasa sempit bukan sebab customer takde. Sebab korang duduk tunggu orang datang.
 
 Aku olah untuk realiti SME Malaysia. Ramai bisnes kat sini hidup atas tiga benda. Referral kawan. Walk-in. Post Facebook bila rajin. Tiga-tiga ni jenis tunggu. Bila referral slow sebulan dua, terus rasa ekonomi teruk, market tepu, semua salah kerajaan. Padahal cara cari customer tu yang pasif.

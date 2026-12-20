@@ -4,8 +4,8 @@
   "route": "/blog/buat-website-sendiri-checklist-on-page/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:27677c9a0ca19ccce53302bf2ba42d3092356ff6df5dbe84f8db5d84fbb2564e",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:fe6ccfa91148a152076751d730751232f2620d583e2c616e945f6d885201669e",
   "checks": {
     "accuracy": true,
     "evidence": true,

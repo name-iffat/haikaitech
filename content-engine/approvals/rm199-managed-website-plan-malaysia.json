@@ -4,8 +4,8 @@
   "route": "/blog/rm199-managed-website-plan-malaysia/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:44e0c842f2d2bf9b7f3401ac48ae0c6efbc6f1b831d3b2f64b6075bd67f845ec",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:598686ba69f800f3f33f8c6f4d7dd9a125de88c8bcf31926c145337858c13e22",
   "checks": {
     "accuracy": true,
     "evidence": true,

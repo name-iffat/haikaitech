@@ -4,8 +4,8 @@
   "route": "/blog/cara-buat-website-tawaran-jelas/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:56d3e52d5b05dd5b54d67c25e6e985c2dfa976cbabe4c5b40a901670394960b2",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:9374f3556b75d8ce15d9192ab6b2905cb56614c079911aaaca869f80de99b3ce",
   "checks": {
     "accuracy": true,
     "evidence": true,

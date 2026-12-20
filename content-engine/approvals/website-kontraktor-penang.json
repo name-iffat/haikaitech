@@ -4,8 +4,8 @@
   "route": "/blog/website-kontraktor-penang/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:4bde7e871da28171fc69512ba2851192ded868b47833e9b3e48542c5246faca1",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:55694b50631c2d9c7a23fee5d8b4926ed1bc3f8c48357d318dd3d69d53ceee4f",
   "checks": {
     "accuracy": true,
     "evidence": true,

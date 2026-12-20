@@ -4,8 +4,8 @@
   "route": "/blog/buat-website-sendiri-untuk-ai-search-agent/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:177b069ae4c53a8475ad54393f1df321ece0e1da99be31b6a9abdc7ba733cac3",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:14d0d62f6e1b1e60334cfbcd365fbcacb6a1b979ae34624760005dda5c7b1c5a",
   "checks": {
     "accuracy": true,
     "evidence": true,

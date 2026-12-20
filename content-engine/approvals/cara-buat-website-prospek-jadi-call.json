@@ -4,8 +4,8 @@
   "route": "/blog/cara-buat-website-prospek-jadi-call/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:798dba1fd0eacc378de1df86a7e4786173a59c1476cb97b7b91721cba9c68f58",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:f17dedabb69cf729311eeb4855f7f8b3cbff075c38d16d3f1caa442107743ae0",
   "checks": {
     "accuracy": true,
     "evidence": true,

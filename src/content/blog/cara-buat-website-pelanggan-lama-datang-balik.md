@@ -11,8 +11,6 @@ review:
   disclosure: cleared
 ---
 
-# Cara Buat Website yang Buat Pelanggan Lama Datang Balik
-
 Idea post ni datang dari video MoreMozi, ["Keep Members Longer Before You Start Paying for Leads"](https://www.youtube.com/watch?v=JZGGWSje0VI). Point dia simple tapi pedih. Selagi pelanggan sedia ada bocor, tambah lead baru ni macam tuang air dalam baldi berlubang.
 
 Aku olah untuk realiti SME Malaysia. Kat sini ramai owner obses dengan iklan. Boost post, hire ejen ads, kejar follower. Lepas tu pelanggan yang dah pernah bayar dulu dilayan macam orang asing. Dia nak order kali kedua pun susah. Kena mesej tanya harga balik, tunggu reply, ulang cerita dari kosong.

@@ -4,8 +4,8 @@
   "route": "/blog/website-cost-malaysia-november-core-update-ai-content/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:a673dd467b426fe990895cd834f00b26e2e479d620c127f5bc97bc777a833659",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:7e522fe25dec5ffa987794ea5136da20deb08b9aa01717b9edfa04d6c9bd9882",
   "checks": {
     "accuracy": true,
     "evidence": true,

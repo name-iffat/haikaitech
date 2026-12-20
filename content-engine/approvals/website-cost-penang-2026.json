@@ -4,8 +4,8 @@
   "route": "/blog/website-cost-penang-2026/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:3dd93f81e68c9a5ef716e49194ef3f1db18c3d0ac5f51b39cbbe079e8953b514",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:1c52f83a1e17eb16a9c8fe18933c25cf723c92333ce7f56472bd118e522461b1",
   "checks": {
     "accuracy": true,
     "evidence": true,

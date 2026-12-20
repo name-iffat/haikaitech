@@ -41,7 +41,21 @@ const serviceSchema = {
   '@type': 'Service',
   name: serviceName,
   description: serviceDescription,
-  provider: { '@type': 'Organization', name: 'HaikaiTech Solutions', url: 'https://haikaitech.my/' },
+  provider: {
+    '@type': 'ProfessionalService',
+    name: 'HaikaiTech Solutions',
+    url: 'https://haikaitech.my/',
+    telephone: '+60147533499',
+    priceRange: 'RM799 - RM25,000+',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '2-U, Jalan Sultan Azlan Shah, Bandar Bayan Baru',
+      addressLocality: 'Bayan Lepas',
+      addressRegion: 'Penang',
+      postalCode: '11950',
+      addressCountry: 'MY',
+    },
+  },
   areaServed: areaServedNames.map((name) => ({ '@type': 'City', name })),
   offers: {
     '@type': 'Offer',
@@ -50,6 +64,15 @@ const serviceSchema = {
     url: canonical,
     description: 'Introductory one-page business website: custom mobile-first design with up to five sections, WhatsApp enquiry integration, basic SEO, one year of hosting and a standard domain, plus two minor content updates after launch. Final scope confirmed in a formal quotation.',
   },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://haikaitech.my/' },
+    { '@type': 'ListItem', position: 2, name: eyebrow, item: canonical },
+  ],
 };
 
 const faqSchema = {
@@ -160,6 +183,7 @@ const faqSchema = {
   </div>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 </BaseLayout>
 
 <style>

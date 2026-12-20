@@ -4,8 +4,8 @@
   "route": "/blog/company-profile-website-cost-malaysia/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:29d2c186c88cc9408d70430d9715d65fde4144de335d7b777d399910af7c9663",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:b1daf29ee29b55dadfcfa137bc6fa64de6550d6b3e845cb52a2b75cd5bc5f846",
   "checks": {
     "accuracy": true,
     "evidence": true,

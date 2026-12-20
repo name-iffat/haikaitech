@@ -4,8 +4,8 @@
   "route": "/blog/harga-buat-website-jangan-tunggu-orang-jumpa/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:3c277f19b7928091f78b0e6093e4046dc38449d8fb82ff938604b6902f6ab26e",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:50521bc064671af905fb51849249ebaf038a7005eadf80039df4947294a9c9e8",
   "checks": {
     "accuracy": true,
     "evidence": true,

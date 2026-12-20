@@ -4,8 +4,8 @@
   "route": "/blog/website-traffic-malaysia-platform-dependence/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:4130d386470233c69bc8e7e42e1c124f746e46f520afba90d5dcf60baa51d99f",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:362d959e8ff456192b96e9949afbea60cdf12afbc71dc0ac94703ab93724e9f9",
   "checks": {
     "accuracy": true,
     "evidence": true,

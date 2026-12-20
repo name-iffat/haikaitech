@@ -53,16 +53,25 @@ Facts: prices ONLY from this ladder. Starter RM799 (one page, 5 sections,
 2 updates, 1 year hosting + domain). Professional + Lite CMS RM1,700. Full
 CMS RM3,300. WooCommerce RM3,500. Custom software from RM5,000.
 
-Structure: keyword in H1, practical body, 3-6 question FAQ, 1-3 internal links
-(e.g. `/services/`, `/website/`, `/web-design-penang/`,
-`/web-design-selangor/`, `/blog/<published-slug>/`). Credit the video as
-inspiration with a link and our Malaysian SME take. End with a low-pressure
-WhatsApp CTA to `https://wa.me/60147533499`.
+**Video is the hook, never the payload.** Max 2 short paragraphs up top: what
+the video claims plus why it matters to Malaysian SMEs, with link. No recap
+beyond that. No transcript reproduction (ideas in own words plus a link).
 
-Never reproduce transcript text or video scripts (ideas in your own words plus
-a link — no copyright issues). No fake rankings, no client names, no invented
-statistics (label indicative ranges as indicative), no enquiry or ranking
-guarantees, no links to unpublished posts.
+**Every draft must carry one original payload** — at least one of: a
+price/cost table using the ladder above; a checklist the reader can act on
+today; a worked Malaysian example with concrete numbers (label indicative
+ranges as indicative); a decision rule (if-X-then-Y). A draft with hook but
+no payload is a failed run — pick another video or angle, do not ship the
+recap.
+
+Structure: keyword in frontmatter title (never add a duplicate # H1 inside the Markdown body, since the template renders <h1> from title), TL;DR blockquote right after the intro, practical
+body with the payload, `**Key takeaway:**` / `**Kesimpulan:**` line before
+the close, 3-6 question FAQ, 1-3 internal links (only to published slugs,
+`/services/`, `/website/`, geo pages). End with a low-pressure WhatsApp CTA
+to `https://wa.me/60147533499`.
+
+Never fake rankings, client names, statistics, testimonials, or results. No
+enquiry or ranking guarantees. No links to unpublished posts.
 
 ## Verify
 

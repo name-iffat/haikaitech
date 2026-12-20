@@ -51,6 +51,7 @@ const formatDate = (date: Date) =>
 const pubDate = new Date(post.data.pubDate).toISOString();
 const updatedDate = post.data.updatedDate ? new Date(post.data.updatedDate).toISOString() : undefined;
 const canonical = `https://haikaitech.my/blog/${post.id}/`;
+const pageTitle = post.data.title.length > 52 ? post.data.title : `${post.data.title} | HaikaiTech`;
 
 const coverMap: Record<string, { image: string; alt: string }> = {
   'best-web-design-penang-guide': { image: 'https://haikaitech.my/og/blog-best-web-design-penang-guide.png', alt: 'Best Web Design Penang? 2026 Guide — papercut cover by HaikaiTech' },
@@ -87,11 +88,22 @@ const blogSchema = {
     identifier: '202603149868',
   },
 };
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://haikaitech.my/' },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://haikaitech.my/blog/' },
+    { '@type': 'ListItem', position: 3, name: post.data.title, item: canonical },
+  ],
+};
 ---
 
-<BaseLayout title={`${post.data.title} | HaikaiTech Blog`} description={post.data.description} canonical={canonical} locale={locale}{...(cover ? { socialImage: cover.image, socialImageAlt: cover.alt } : {})}>
+<BaseLayout title={pageTitle} description={post.data.description} canonical={canonical} locale={locale}{...(cover ? { socialImage: cover.image, socialImageAlt: cover.alt } : {})}>
   <div class="tines-home min-h-screen relative selection:bg-violet-200 selection:text-slate-900">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(blogSchema, null, 2)}></script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema, null, 2)}></script>
     <TinesNav locale={locale} />
     <div class="wb-article-page">
 

@@ -4,8 +4,8 @@
   "route": "/blog/harga-buat-website-malaysia/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:c76beacabde2eeda063d13301cb6a39eb5ce1df49f98d01933c0ab3de68e2c42",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:85c5be17f4f4140a3844083b73c8955d836d5d4c1bf910ec52c7b64dce6dd096",
   "checks": {
     "accuracy": true,
     "evidence": true,

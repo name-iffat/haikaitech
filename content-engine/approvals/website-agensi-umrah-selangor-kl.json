@@ -4,8 +4,8 @@
   "route": "/blog/website-agensi-umrah-selangor-kl/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:e7501ddcd2932b5b08f3084179df78303e177058a3e129793276c84690295ced",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:d8d75d75232df6fdee62347b98a9475b1a397c34be09ec589734c762e42a7336",
   "checks": {
     "accuracy": true,
     "evidence": true,

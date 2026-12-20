@@ -343,6 +343,8 @@ export default function HomeFooter({ newsletterSource = 'footer', locale = 'en' 
                 {!bm && (
                   <>
                     <a href="/web-design-penang/">Web Design Penang</a>
+                    <a href="/web-design-bayan-lepas-penang/">Web Design Bayan Lepas</a>
+                    <a href="/web-design-george-town-penang/">Web Design George Town</a>
                     <a href="/web-design-selangor/">Web Design Selangor</a>
                   </>
                 )}

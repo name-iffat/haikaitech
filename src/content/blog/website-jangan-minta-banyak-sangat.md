@@ -11,8 +11,6 @@ review:
   disclosure: cleared
 ---
 
-# Cara Buat Website yang Orang Berani Tekan WhatsApp
-
 Korang pernah buka website bisnes, baru lima saat dah kena soal siasat? Nama penuh. Email. Bajet. Tarikh. Daftar akaun dulu. Terus rasa malas. Terus tutup.
 
 Itu idea utama video MoreMozi terbaru, ["The Dangers of Making An Ask"](https://www.youtube.com/watch?v=nUmU9JT8XTk). Makin besar apa yang korang minta, makin sikit orang yang kata ya. Aku ambil idea itu dan olah untuk website SME Malaysia. Bukan salin skrip dia.

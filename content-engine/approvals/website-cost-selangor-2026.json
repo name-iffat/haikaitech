@@ -4,8 +4,8 @@
   "route": "/blog/website-cost-selangor-2026/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:73aa6cde5fb7a7bb64608645493c1a4e3af3d6330acb2caa310422155163bfd6",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:7ad9041a8b8318df4c8c6d076a17415a0997510ebba69a51ea29819148114453",
   "checks": {
     "accuracy": true,
     "evidence": true,

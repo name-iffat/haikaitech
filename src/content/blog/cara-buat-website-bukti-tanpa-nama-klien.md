@@ -11,8 +11,6 @@ review:
   disclosure: cleared
 ---
 
-# Cara Buat Website yang Meyakinkan Walaupun Klien Terbaik Kena Rahsia
-
 Idea post ni datang dari video MoreMozi, ["Your Best Client Win Is Confidential. What Proof Can You Show?"](https://www.youtube.com/watch?v=V65AV7lRB6Y). Soalan dia pedas. Kerja terbaik korang, hasil paling cantik, tapi nama klien tak boleh sebut. Kontrak kata rahsia. Klien kata jangan. Jadi apa bukti yang tinggal untuk website?
 
 Aku olah untuk realiti SME Malaysia. Kat sini ramai yang hidup dalam situasi ni. Kontraktor yang kerja dengan kilang. Supplier yang bekal ke hotel. Freelancer yang buat sistem untuk syarikat besar. Semua ada hasil, semua tak boleh sebut nama.

@@ -11,8 +11,6 @@ review:
   disclosure: cleared
 ---
 
-# Cara Buat Website yang Tukar Prospek Jadi Call
-
 Idea post ni datang dari video MoreMozi, ["Why These Qualified Leads Aren't Getting to a Sales Call"](https://www.youtube.com/watch?v=u51jxHF3VCM). Point dia pedas. Prospek dah layak, dah berminat, tapi tak sampai ke call. Masalahnya jarang iklan. Masalahnya apa jadi lepas mereka tekan butang.
 
 Aku olah untuk realiti SME Malaysia. Kat sini prospek masuk ikut WhatsApp, bukan booking calendar. Kalau website korang sekadar cantik tapi tak tolong close, korang bayar iklan untuk bagi kompetitor close.

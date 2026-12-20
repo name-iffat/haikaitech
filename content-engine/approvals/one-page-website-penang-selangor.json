@@ -4,8 +4,8 @@
   "route": "/blog/one-page-website-penang-selangor/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:5a252485ea7490bfabf81f54fca564d8cb566acf4f6d226110d87d805b458531",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:e423475e6a3b3d18031cf76a0f58317ec9ca0f922c41c15c108d8b4b911f814f",
   "checks": {
     "accuracy": true,
     "evidence": true,

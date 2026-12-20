@@ -4,8 +4,8 @@
   "route": "/blog/how-much-does-a-business-website-cost-in-malaysia/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:db4f9eafa54ea4bc62b6a7f1859de3817d69cebaf0f5298277f3fd7827bb910a",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:10d587dcb6c951a1fb27608f1b826821985ac17816fcaf0049e9eeb3e85b15c1",
   "checks": {
     "accuracy": true,
     "evidence": true,

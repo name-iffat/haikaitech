@@ -4,8 +4,8 @@
   "route": "/blog/cara-buat-website-pelanggan-lama-datang-balik/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:e404c35999857618bc3e0025122706a1aa4d108e98cabe6a76ee21b8b4f54da3",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:5feb12b4219e1a8cd72f6b851441be307c516f3d0c7ee19ae11209f3a475977b",
   "checks": {
     "accuracy": true,
     "evidence": true,

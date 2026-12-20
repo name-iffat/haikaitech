@@ -4,8 +4,8 @@
   "route": "/blog/cara-buat-website-sendiri/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:f05bbc8c66afa3b0f3a47c568774c380f314f85f86f4ce939701640ae0a5717b",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:75f6bc91afda46106c7c31175c03ce28e1aa5f27349cbbd7ba07322954c4609d",
   "checks": {
     "accuracy": true,
     "evidence": true,

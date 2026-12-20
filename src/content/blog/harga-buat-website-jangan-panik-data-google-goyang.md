@@ -11,8 +11,6 @@ review:
   disclosure: cleared
 ---
 
-# Harga Buat Website: Jangan Panik Bila Data Google Goyang
-
 Post ni tercetus dari video Edward Sturm, ["Joy Hawkins: Google Search Console Is Showing Fake Clicks (And Rank Trackers Are Wrong)"](https://www.youtube.com/watch?v=RB0XFVlaaek). Joy Hawkins ni pakar local SEO. Dia perasan benda pelik. Sejak hujung Oktober, Search Console tunjuk klik naik mencanak. Tapi impression flat. Klik berganda-ganda semalaman, padahal ranking tak bergerak. Kesimpulan dia senang. Itu bukan orang betul. Itu bot.
 
 Aku translate untuk SME Malaysia. Kalau korang buka dashboard dan nampak trafik naik atau turun tiba-tiba, jangan terus buat keputusan besar. Jangan terus bayar orang redesign website. Semak dulu.

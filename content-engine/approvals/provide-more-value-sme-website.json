@@ -4,8 +4,8 @@
   "route": "/blog/provide-more-value-sme-website/",
   "decision": "approved",
   "reviewer": "Iffat Haikal (owner)",
-  "approvedAt": "2026-12-18T02:05:00+08:00",
-  "digest": "sha256:2a5db7a702f8176f67ebe84952c4ff4e4234ae6d340729b833d1537400952e1f",
+  "approvedAt": "2026-12-20T20:20:00+08:00",
+  "digest": "sha256:2b06491ba5fad18cfb61cf9c6a0d76a66a56ed5ddcb555ee7e5715c48773b321",
   "checks": {
     "accuracy": true,
     "evidence": true,

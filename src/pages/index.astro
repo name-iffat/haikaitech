@@ -22,6 +22,30 @@ import LenisScroll from '../components/LenisScroll.astro';
 const blogPosts = (await getPublicPosts())
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 4);
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'HaikaiTech Solutions',
+  url: 'https://haikaitech.my/',
+  image: 'https://haikaitech.my/og-home-services.jpg',
+  telephone: '+60147533499',
+  email: 'hq@haikaitech.my',
+  priceRange: 'RM799 - RM25,000+',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '2-U, Jalan Sultan Azlan Shah, Bandar Bayan Baru',
+    addressLocality: 'Bayan Lepas',
+    addressRegion: 'Penang',
+    postalCode: '11950',
+    addressCountry: 'MY',
+  },
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Penang, Malaysia' },
+    { '@type': 'AdministrativeArea', name: 'Selangor, Malaysia' },
+    { '@type': 'Country', name: 'Malaysia' },
+  ],
+};
 ---
 
 <BaseLayout
@@ -52,4 +76,5 @@ const blogPosts = (await getPublicPosts())
     <StickyBooking client:idle />
     <LenisScroll />
   </div>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)}></script>
 </BaseLayout>
