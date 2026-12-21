@@ -338,6 +338,7 @@ export default function HomeFooter({ newsletterSource = 'footer', locale = 'en' 
                 <h3>{copy?.explore ?? 'Explore'}</h3>
                 <a href={localizeHref('/#projects', locale)}>{copy?.work ?? 'Work'}</a>
                 <a href={localizeHref('/services/', locale)}>{copy?.services ?? 'Services'}</a>
+                <a href={localizeHref('/ai-agent/', locale)}>{bm ? 'Setup AI Agent' : 'AI Agent Setup'}</a>
                 <a href={localizeHref('/#about', locale)}>{copy?.about ?? 'About'}</a>
                 <a href="/blog/">{copy?.insights ?? 'Insights'}</a>
                 {!bm && (

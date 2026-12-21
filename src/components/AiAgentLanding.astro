@@ -1,0 +1,1359 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TinesNav from './TinesNav.astro';
+import LenisScroll from './LenisScroll.astro';
+import HomeFooter from '../../components/HomeFooter';
+import StickyBooking from '../../components/StickyBooking';
+import '../styles/tines-home.css';
+
+interface Props {
+  locale: 'en' | 'bm';
+}
+
+const { locale } = Astro.props;
+const bm = locale === 'bm';
+
+const canonical = bm ? 'https://haikaitech.my/bm/ai-agent/' : 'https://haikaitech.my/ai-agent/';
+const alternates = {
+  en: 'https://haikaitech.my/ai-agent/',
+  bm: 'https://haikaitech.my/bm/ai-agent/',
+};
+
+const waBase = 'https://wa.me/60147533499?text=';
+const waLink = (msg: string) => `${waBase}${encodeURIComponent(msg)}`;
+
+interface InstallmentOption {
+  months: number; // 0 = Full
+  label: string;
+  perMonth: number;
+  total: number;
+}
+
+interface Tier {
+  id: 'coaching' | 'dwy' | 'dfy';
+  tag: string;
+  name: string;
+  subtitle: string;
+  priceLabel: string;
+  fullPrice: number;
+  slotsText: string;
+  highlight?: boolean;
+  bullets: string[];
+  ctaLabel: string;
+  waTopic: string;
+  options: InstallmentOption[];
+}
+
+// Indicative installment math matching ~4.6% (3 mo) / ~6.8% (6 mo) / ~8.9% (9 mo) / ~11% (12 mo)
+const makeOption = (fullPrice: number, months: number, label: string): InstallmentOption => {
+  if (months === 0) return { months: 0, label, perMonth: fullPrice, total: fullPrice };
+  const feeMap: Record<number, number> = { 3: 0.046, 6: 0.068, 9: 0.089, 12: 0.11 };
+  const total = Math.round(fullPrice * (1 + (feeMap[months] ?? 0.05)));
+  const perMonth = Math.round(total / months);
+  return { months, label, perMonth, total };
+};
+
+const tiers: Tier[] = bm
+  ? [
+      {
+        id: 'dfy',
+        tag: 'Saya siapkan & jalankan',
+        name: 'Done-For-You',
+        subtitle: 'Tak nak belajar semua ni? Kami pasang AI agent + asas CRM/ERP milik anda sampai jalan.',
+        priceLabel: 'Dari RM9,999',
+        fullPrice: 9999,
+        slotsText: '3 slot tersedia',
+        bullets: [
+          'Setup penuh AI agent ikut operasi bisnes anda sampai berjalan',
+          'Termasuk asas dashboard CRM / operasi milik sendiri (tiada caj per-user bulanan)',
+          'Automasi carian prospek, draf WhatsApp/email, kandungan & laporan harian',
+          'Sokongan & penyelenggaraan 3 bulan termasuk (pilihan lanjutan ikut skop)',
+        ],
+        ctaLabel: 'Tempah Slot Done-For-You',
+        waTopic: 'Done-For-You AI Agent + Sistem (Dari RM9,999)',
+        options: [
+          makeOption(9999, 0, 'Penuh'),
+          makeOption(9999, 3, '3 bln'),
+          makeOption(9999, 6, '6 bln'),
+          makeOption(9999, 9, '9 bln'),
+          makeOption(9999, 12, '12 bln'),
+        ],
+      },
+      {
+        id: 'dwy',
+        tag: 'Paling berbaloi',
+        name: 'Do-With-You',
+        subtitle: 'Kita bina sama-sama. Kami setup, anda faham setiap langkah, sistem jadi milik penuh anda.',
+        priceLabel: 'RM4,999',
+        fullPrice: 4999,
+        slotsText: '3 slot tersedia',
+        highlight: true,
+        bullets: [
+          'Sesi kerja bersama (bersemuka di Pulau Pinang atau online) sampai agent siap jalan',
+          'Setup Hermes + automasi utama ikut aliran kerja harian pasukan anda',
+          'Anda belajar cara kawal, ubah & tambah automasi sendiri tanpa bergantung pada orang',
+          'Sokongan WhatsApp 30 hari selepas setup selesai',
+        ],
+        ctaLabel: 'Tempah Slot Do-With-You',
+        waTopic: 'Do-With-You AI Agent Setup (RM4,999)',
+        options: [
+          makeOption(4999, 0, 'Penuh'),
+          makeOption(4999, 3, '3 bln'),
+          makeOption(4999, 6, '6 bln'),
+        ],
+      },
+      {
+        id: 'coaching',
+        tag: 'Belajar 1-ke-1',
+        name: 'AI Agent Coaching 1-1',
+        subtitle: 'Hands-on, kita bina bersama & saya ajar cara setup AI untuk aliran kerja anda sendiri.',
+        priceLabel: 'RM1,499',
+        fullPrice: 1499,
+        slotsText: '3 slot tersedia',
+        bullets: [
+          'Sesi 1-ke-1 selama 3 jam penuh (hands-on, bukan teori)',
+          'Online (Google Meet) atau bersemuka di kawasan Pulau Pinang',
+          'Hermes / AI agent dipasang terus di komputer anda sendiri',
+          '1 aliran kerja automatik pertama siap jalan bersama dalam sesi',
+        ],
+        ctaLabel: 'Tempah Sesi RM1,499',
+        waTopic: '1-1 AI Agent Coaching (RM1,499 / 3 jam)',
+        options: [
+          makeOption(1499, 0, 'Penuh'),
+          makeOption(1499, 3, '3 bln'),
+        ],
+      },
+    ]
+  : [
+      {
+        id: 'dfy',
+        tag: 'Built & run for you',
+        name: 'Done-For-You',
+        subtitle: "Don't want to learn the tech? We set up your AI agent plus an owned CRM/ops foundation end to end.",
+        priceLabel: 'From RM9,999',
+        fullPrice: 9999,
+        slotsText: '3 slots available',
+        bullets: [
+          'End-to-end AI agent setup wired around your daily business operations',
+          'Includes owned CRM / ops dashboard foundation (zero monthly per-seat SaaS fees)',
+          'Prospect finder, WhatsApp/email draft flows, content & daily summary automation',
+          '3 months support & maintenance included (optional ongoing care quoted by scope)',
+        ],
+        ctaLabel: 'Reserve Done-For-You Slot',
+        waTopic: 'Done-For-You AI Agent + System (From RM9,999)',
+        options: [
+          makeOption(9999, 0, 'Full'),
+          makeOption(9999, 3, '3 mo'),
+          makeOption(9999, 6, '6 mo'),
+          makeOption(9999, 9, '9 mo'),
+          makeOption(9999, 12, '12 mo'),
+        ],
+      },
+      {
+        id: 'dwy',
+        tag: 'Best value',
+        name: 'Do-With-You',
+        subtitle: 'We build together. I set it up while you follow every step, and you keep full ownership.',
+        priceLabel: 'RM4,999',
+        fullPrice: 4999,
+        slotsText: '3 slots available',
+        highlight: true,
+        bullets: [
+          'Working build sessions (in person in Penang or online) until your agent runs live',
+          'Hermes + core automations tailored to your team workflow and daily tools',
+          'Learn how to steer, tweak, and add new automations without vendor lock-in',
+          '30-day WhatsApp support after setup handover',
+        ],
+        ctaLabel: 'Reserve Do-With-You Slot',
+        waTopic: 'Do-With-You AI Agent Setup (RM4,999)',
+        options: [
+          makeOption(4999, 0, 'Full'),
+          makeOption(4999, 3, '3 mo'),
+          makeOption(4999, 6, '6 mo'),
+        ],
+      },
+      {
+        id: 'coaching',
+        tag: 'Learn 1-on-1',
+        name: '1-1 AI Agent Coaching',
+        subtitle: "Hands-on, we build together and I'll teach you how to set up AI for your own workflow.",
+        priceLabel: 'RM1,499',
+        fullPrice: 1499,
+        slotsText: '3 slots available',
+        bullets: [
+          '3-hour 1-on-1 hands-on session (live build, zero fluff slides)',
+          'Online (Google Meet) or in person in Penang (Bayan Baru area)',
+          'Hermes / AI agent installed directly on your own computer',
+          'Your first automated business workflow running live before we wrap',
+        ],
+        ctaLabel: 'Book RM1,499 Session',
+        waTopic: '1-1 AI Agent Coaching (RM1,499 / 3 hours)',
+        options: [
+          makeOption(1499, 0, 'Full'),
+          makeOption(1499, 3, '3 mo'),
+        ],
+      },
+    ];
+
+const copy = bm
+  ? {
+      pageTitle: 'Setup AI Agent & Coaching 1-1 Penang | Dari RM1,499',
+      pageDesc: 'Hands-on setup AI agent (Hermes, Codex & Claude Code) untuk bisnes Malaysia & Pulau Pinang. Dari RM1,499 (3 jam) atau ansuran ~RM523/bln. 3 slot setiap pakej.',
+      eyebrow: 'Hermes, Codex & Claude Code · Pulau Pinang & Online',
+      h1Lead: 'AI Agent Buat Kerja.',
+      h1Accent: 'Anda Fokus Bisnes.',
+      heroPrice: 'Dari RM1,499',
+      heroInstallment: 'atau ansuran anggaran dari ~RM523/bln · 3 slot setiap pakej',
+      ctaPrimary: 'Pilih Pakej',
+      ctaSecondary: 'Lihat Apa Boleh Automasi',
+      heroSub: 'Hands-on, kita bina bersama dan saya ajar cara setup AI agent yang buat kerja sebenar untuk bisnes anda: cari prospek B2B setiap pagi, draf balasan WhatsApp & email, kemas kini website dan sediakan laporan harian. Bersemuka di Pulau Pinang atau online.',
+      slotBar: [
+        { label: 'Done-For-You', status: '3 slot' },
+        { label: 'Do-With-You', status: '3 slot' },
+        { label: 'Coaching 1-1', status: '3 slot' },
+      ],
+      termTitle: 'Contoh jadual harian AI agent',
+      termLive: 'aktif',
+      termRows: [
+        ['08:00', 'Cari 10 prospek B2B Pulau Pinang + draf opener'],
+        ['09:00', 'Ringkasan pertanyaan WhatsApp & email masuk'],
+        ['11:30', 'Senarai sebut harga & follow-up belum dibalas'],
+        ['14:00', 'Draf kandungan media sosial & nota blog'],
+        ['16:30', 'Semak kelajuan, SEO & uptime website'],
+        ['03:00', 'Backup data & sedia briefing pagi esok'],
+      ],
+      termCaption: 'Contoh aliran kerja berjadual yang boleh dibina secara berperingkat. Kita mulakan dengan 1 tugasan paling berimpak dulu.',
+      painKicker: 'Masalah sebenar',
+      painTitle: 'Bisnes jalan. Tapi semua kerja ulang, anda yang buat.',
+      painLead: 'Kalau salah satu ni kena dengan rutin harian anda, AI agent boleh jimat banyak masa.',
+      pains: [
+        ['01', 'Kerja sama berulang tiap hari', 'Cari prospek, salin nota WhatsApp ke Excel, buat draf sebut harga, kejar follow-up. Penting, tapi telan masa untuk close sales.'],
+        ['02', 'Dah guna ChatGPT, tapi masih copy-paste', 'ChatGPT bagi jawapan, tapi anda tetap kena buka fail, salin, tampal dan hantar sendiri. Belum jadi sistem yang jalan automatik.'],
+        ['03', 'Tutorial semua teknikal & untuk coder', 'Banyak panduan AI dalam Bahasa Inggeris dan tak kena dengan aliran kerja SME Malaysia. Pasang separuh jalan, terus tersadai.'],
+      ],
+      mathNum: '2 jam sehari',
+      mathText: 'untuk kerja admin berulang bersamaan ~60 jam sebulan. Masa yang sepatutnya untuk jumpa klien, tutup jualan, atau berehat dengan keluarga.',
+      howKicker: 'Cara ia berjalan',
+      howTitle: 'Hands-on. Ikut bisnes anda.',
+      howLead: 'Bukan silibus teori kosong. Anda bawa satu kerja yang paling makan masa, kita bina dan uji terus atas komputer anda.',
+      steps: [
+        ['01', 'Pilih pakej & semak slot', 'Tekan WhatsApp untuk sahkan salah satu daripada 3 slot yang tersedia dan bincang pilihan bayaran penuh atau ansuran.'],
+        ['02', 'Senaraikan kerja paling leceh', 'Kongsi 1 hingga 3 tugasan berulang yang paling banyak makan masa minggu ni supaya sesi terus fokus pada hasil.'],
+        ['03', 'Sesi bina bersama', 'Online melalui Google Meet atau bersemuka di Pulau Pinang (Bayan Baru). Kita pasang, sambung alat dan uji dengan contoh sebenar.'],
+        ['04', 'Agent terus berjalan', 'Anda balik dengan AI agent yang dah jalan di komputer/akaun sendiri, lengkap dengan langkah mudah untuk guna setiap hari.'],
+      ],
+      modKicker: 'Apa boleh dibina',
+      modTitle: 'Enam tugasan paling berguna untuk SME.',
+      modLead: 'Pilih yang paling penting dulu. Dalam sesi 3 jam, kita fokus siapkan satu tugasan utama sampai betul-betul jalan.',
+      modules: [
+        ['01', 'Pencari Prospek Pagi', 'Cari syarikat B2B ikut industri dan kawasan setiap pagi, lengkap dengan pautan web & draf mesej pembuka untuk semakan anda.'],
+        ['02', 'Draf WhatsApp & Email', 'Ubah mesej pelanggan yang berterabur jadi draf balasan atau sebut harga tersusun. Anda semak dulu, baru hantar.'],
+        ['03', 'Kandungan & Media Sosial', 'Sediakan idea harian, draf artikel blog dan ringkasan post ikut nada bisnes anda sendiri.'],
+        ['04', 'Website & SEO', 'Bantu kemas kini halaman, semakan tajuk/meta, serta audit halaman rosak supaya laman sentiasa terjaga.'],
+        ['05', 'Admin Invois & Laporan', 'Susun nota mesyuarat, senarai tugasan tertunggak, dan ringkasan harian terus ke Telegram atau email.'],
+        ['06', 'Jambatan ke CRM / ERP Sendiri', 'Bila data dah banyak, salurkan prospek terus masuk ke papan pemuka CRM atau ERP milik sendiri tanpa caj per-user bulanan.'],
+      ],
+      proofKicker: 'Jujur, bukan gimik',
+      proofTitle: 'Lihat demo kerja sebenar sebelum bayar.',
+      proofBody: 'HaikaiTech memang membina sistem operasi, papan pemuka web dan panduan praktikal untuk perniagaan di Malaysia. Sebelum anda pilih pakej, anda boleh semak sendiri contoh demo hidup dan buku panduan percuma kami.',
+      proofHonest: 'Jujur: automasi penuh yang banyak tugasan dibina secara berperingkat. Dalam sesi 3 jam (RM1,499), anda takkan dapat 50 automasi serentak. Anda dapat asas yang betul, AI agent yang berjalan di komputer anda, dan tugasan pertama yang terus jimat masa.',
+      proofCards: [
+        ['Demo Sistem Pekerja', 'Contoh papan pemuka operasi & semakan permit tenaga kerja.', 'https://mzdemo.haikaitech.my/', 'Buka demo MZE'],
+        ['Demo Sistem Fleet', 'Contoh penjadualan lori, pemandu & tugasan harian.', 'https://mz-fleet-tms-prototype.vercel.app/', 'Buka demo Fleet'],
+        ['Ebook Percuma 218 m/s', 'Panduan bergambar Hermes Desktop untuk bisnes kecil Malaysia.', '/hermes-guide/', 'Baca panduan percuma'],
+      ],
+      pricingKicker: 'Pakej & slot',
+      pricingTitle: 'Pilih ikut tahap bisnes anda.',
+      pricingLead: 'Setiap pakej terhad kepada 3 slot tersedia. Toggle pilihan ansuran untuk anggaran bulanan (terma muktamad disahkan melalui WhatsApp sebelum bayaran).',
+      whySlotsTitle: 'Kenapa setiap pakej ada 3 slot sahaja?',
+      whySlotsBody: 'Saya bimbing dan bina sendiri satu-satu bersama projek klien lain di Pulau Pinang. Bila 3 slot penuh, pendaftaran ditutup sementara sehingga sesi semasa selesai.',
+      payNote: 'Anggaran ansuran dikira sebagai panduan awal (sekitar 4.6% hingga 11% caj pemprosesan bergantung pada tempoh). Checkout automatik belum dibuka buat masa ini; tekan WhatsApp untuk kunci slot dan sahkan terma bayaran penuh atau ansuran sebelum bayar. Kos langganan model AI / pelayan ditanggung sendiri (lihat FAQ).',
+      fullNotePrefix: 'Bayar sekali',
+      perMonthNote: (m: number, total: number) => `Anggaran ${m} bulan (jumlah ~RM${total.toLocaleString('en-US')})`,
+      askFirst: 'Tanya dulu di WhatsApp sebelum bayar. Saya jawab sendiri.',
+      bioKicker: 'Siapa di sebalik HaikaiTech',
+      bioTitle: 'Iffat Haikal. Jurutera perisian yang bina sistem milik sendiri.',
+      bioBody: 'Berpusat di Bandar Bayan Baru, Pulau Pinang (SSM: 202603149868). Saya membina laman web, sistem CRM/ERP tersuai dan aliran kerja AI untuk perniagaan di Pulau Pinang, Selangor dan seluruh Malaysia. Anda berurusan terus dengan orang yang membina sistem anda.',
+      faqKicker: 'Soalan lazim',
+      faqTitle: 'Perkara yang patut jelas dulu.',
+      faqs: [
+        ['Apa yang saya perlu sediakan sendiri?', 'Komputer atau laptop (Windows / Mac), akaun percuma Telegram atau Discord untuk terima laporan agent, dan langganan/API model AI pilihan anda (contoh Claude atau OpenAI). Saya tunjukkan pilihan permulaan yang paling jimat.'],
+        ['Apa beza Coaching 1-1, Do-With-You dan Done-For-You?', 'Coaching 1-1 (RM1,499, 3 jam) fokus ajar anda pasang dan siapkan 1 workflow pertama di komputer sendiri. Do-With-You (RM4,999) kita bina beberapa workflow bersama termasuk sokongan 30 hari. Done-For-You (dari RM9,999) kami siapkan AI agent berserta asas CRM/operasi milik sendiri dan jaga selama 3 bulan.'],
+        ['Boleh bayar ansuran?', 'Ya, anggaran ansuran ditunjukkan pada setiap kad pakej (Coaching 3 bulan, Do-With-You 3–6 bulan, Done-For-You 3–12 bulan). Oleh sebab pautan checkout automatik belum diaktifkan, semua jadual bayaran muktamad disahkan secara bertulis di WhatsApp sebelum sebarang bayaran dibuat.'],
+        ['Apa jadi lepas tempoh sokongan tamat?', 'Do-With-You termasuk sokongan 30 hari; Done-For-You termasuk 3 bulan. Selepas itu, anda bebas urus sendiri kerana semuanya di bawah akaun anda, atau sambung sokongan pilihan mengikut skop.'],
+        ['Apa beza AI agent (Hermes) dengan ChatGPT biasa?', 'ChatGPT menunggu anda bertanya dan menjawab dalam kotak chat. AI agent boleh membaca fail, mengurus tugasan berjadual, mencari maklumat, menyediakan draf dan menghantar laporan automatik dengan semakan manusia sebelum tindakan penting dihantar.'],
+        ['Saya langsung tak reti coding. Boleh ikut?', 'Boleh. Jika anda selesa guna WhatsApp, email dan browser, anda boleh ikut sesi ni. Fokus kita ialah proses bisnes anda, bukan menulis kod secara manual.'],
+        ['Sesi dibuat online atau bersemuka?', 'Dua-dua boleh. Bersemuka tersedia di sekitar Pulau Pinang (Bayan Baru / Bayan Lepas / George Town). Untuk pemilik bisnes di Selangor, KL atau negeri lain, sesi berjalan melalui Google Meet.'],
+        ['Boleh fokus satu kerja sahaja dalam sesi 3 jam?', 'Ya, memang sangat digalakkan. Lebih fokus satu masalah sebenar (contoh: pencari prospek pagi atau draf sebut harga WhatsApp), lebih banyak yang siap berjalan sebelum sesi tamat.'],
+        ['Apa berlaku selepas saya WhatsApp untuk tempah slot?', 'Saya balas dalam 1 hari bekerja untuk sahkan skop, tarikh sesi dan terma bayaran/ansuran bertulis. Kerja bermula dan slot dikunci hanya selepas anda bersetuju.'],
+        ['Hermes ni produk rasmi HaikaiTech ke?', 'Tidak. Hermes Agent ialah projek sumber terbuka oleh Nous Research. Program ini ialah perkhidmatan bimbingan dan pemasangan bebas oleh HaikaiTech Solutions (SSM: 202603149868) dan tidak berafiliasi dengan Nous Research.'],
+      ] as [string, string][],
+      finalTitle: 'Biar AI agent urus kerja ulang. Anda fokus bisnes.',
+      finalSub: 'Tak pasti pakej mana sesuai, atau nak baca panduan percuma dulu? Pilih langkah paling selesa untuk anda.',
+      finalWa: 'WhatsApp Saya Terus',
+      finalGuide: 'Muat Turun Ebook Hermes Percuma',
+      waGeneral: 'Salam Iffat, saya tengok halaman AI Agent HaikaiTech dan ingin tanya pakej yang paling sesuai untuk bisnes saya.',
+      homeLabel: 'Laman Utama',
+      crumbLabel: 'AI Agent & Coaching',
+    }
+  : {
+      pageTitle: 'AI Agent Setup & 1-1 Coaching Penang | From RM1,499',
+      pageDesc: 'Hands-on AI agent setup (Hermes, Codex & Claude Code) in Penang or online. From RM1,499 (3 hours) or ~RM523/mo. 3 slots open per tier.',
+      eyebrow: 'Hermes, Codex & Claude Code · Penang & Online',
+      h1Lead: 'Your AI Agent Does the Work.',
+      h1Accent: 'You Run the Business.',
+      heroPrice: 'From RM1,499',
+      heroInstallment: 'or indicative installments from ~RM523/mo · 3 slots per tier',
+      ctaPrimary: 'See Packages',
+      ctaSecondary: 'What You Can Automate',
+      heroSub: "Hands-on, we build together and I'll teach you how to set up an AI agent that handles real daily work: morning B2B prospect research, WhatsApp and email drafts, website checks, and daily summaries. In person in Penang or online across Malaysia.",
+      slotBar: [
+        { label: 'Done-For-You', status: '3 slots' },
+        { label: 'Do-With-You', status: '3 slots' },
+        { label: '1-1 Coaching', status: '3 slots' },
+      ],
+      termTitle: 'Sample daily AI agent schedule',
+      termLive: 'running',
+      termRows: [
+        ['08:00', 'Find 10 Penang B2B prospects + draft openers'],
+        ['09:00', 'Summarize overnight WhatsApp & email enquiries'],
+        ['11:30', 'Flag pending quotes & overdue follow-ups'],
+        ['14:00', 'Draft social posts & SEO blog notes'],
+        ['16:30', 'Audit site speed, links & uptime'],
+        ['03:00', 'Run backups & prepare morning briefing'],
+      ],
+      termCaption: 'Example scheduled workflows built over time. We start by getting your highest-impact task running first.',
+      painKicker: 'The problem',
+      painTitle: 'Business is moving. Yet every repeat job lands on you.',
+      painLead: 'If any of these sound like your week, an AI agent can give you real hours back.',
+      pains: [
+        ['01', 'Same admin tasks, every single day', 'Finding leads, copying WhatsApp notes into Excel, drafting quotes, chasing follow-ups. Important work, yet it eats the time meant for closing sales.'],
+        ['02', 'Using ChatGPT, still copy-pasting', 'ChatGPT gives answers, but you still open files, paste prompts, edit, and send everything manually. It is a tool, not an automated workflow.'],
+        ['03', 'Coder-heavy tutorials that stall', 'Most AI tutorials assume you are a developer in the US. You try installing it halfway, hit errors, and give up.'],
+      ],
+      mathNum: '2 hours a day',
+      mathText: 'on repetitive admin equals ~60 hours a month. That is time you could spend meeting customers, closing deals, or getting home earlier.',
+      howKicker: 'How it works',
+      howTitle: 'Hands-on. Built around your business.',
+      howLead: 'No generic slides. Bring the task eating your week and we build and test it live on your own machine.',
+      steps: [
+        ['01', 'Pick a tier & check a slot', 'Message on WhatsApp to reserve one of the 3 open slots and confirm full payment or installment terms.'],
+        ['02', 'List your top bottleneck', 'Share 1 to 3 repetitive tasks slowing your team down so the session targets real time saved from minute one.'],
+        ['03', 'Live build session', 'Online via Google Meet or in person in Penang (Bayan Baru area). We install, connect tools, and test with real examples.'],
+        ['04', 'Your agent goes live', 'Walk away with a working AI agent on your own computer/accounts plus a clear guide for running it daily.'],
+      ],
+      modKicker: 'What we can build',
+      modTitle: 'Six practical workflows for Malaysian SMEs.',
+      modLead: 'Start with the one that saves the most time. In a 3-hour session, we focus deeply on shipping one working flow first.',
+      modules: [
+        ['01', 'Morning Prospect Finder', 'Search B2B companies by industry and area each morning, returning website links and draft openers for your human review.'],
+        ['02', 'WhatsApp & Email Drafts', 'Turn messy customer enquiries into structured replies and quotation drafts. You review and approve before sending.'],
+        ['03', 'Content & Social Pipeline', 'Draft weekly social posts, blog outlines, and captions tailored to your business voice.'],
+        ['04', 'Website & SEO Checks', 'Update landing pages, check meta titles, and flag broken links without chasing a vendor for every tiny tweak.'],
+        ['05', 'Admin & Daily Briefings', 'Compile meeting notes, open quotes, and overdue tasks into one crisp morning summary via Telegram or email.'],
+        ['06', 'Owned CRM / ERP Bridge', 'When spreadsheets hit their limit, feed leads straight into your own custom CRM or ERP with zero per-seat SaaS fees.'],
+      ],
+      proofKicker: 'Honest, zero hype',
+      proofTitle: 'See real systems before you spend a ringgit.',
+      proofBody: 'HaikaiTech builds custom web systems, operations dashboards, and free SME guides in Malaysia. Explore our clickable demos and 218-page Hermes ebook before deciding.',
+      proofHonest: 'Straight talk: a sprawling multi-task setup is built over months. In a 3-hour session (RM1,499), you will not get 50 automations. You leave with the right foundation, a running AI agent under your own account, and your first workflow saving time.',
+      proofCards: [
+        ['Workforce Ops Demo', 'Live operations & permit-tracking dashboard prototype.', 'https://mzdemo.haikaitech.my/', 'Open MZE demo'],
+        ['Fleet Dispatch Demo', 'Vehicle scheduling, driver assignment & dispatch view.', 'https://mz-fleet-tms-prototype.vercel.app/', 'Open Fleet demo'],
+        ['Free 218-Page Ebook', 'Illustrated Hermes Desktop guide for Malaysian SMEs.', '/hermes-guide/', 'Get the free guide'],
+      ],
+      pricingKicker: 'Packages & slots',
+      pricingTitle: 'Pick the route that fits your stage.',
+      pricingLead: 'Each tier is capped at 3 open slots. Toggle installment buttons for indicative monthly estimates (final terms confirmed on WhatsApp before payment).',
+      whySlotsTitle: 'Why only 3 slots per tier?',
+      whySlotsBody: 'I coach and build hands-on myself in Penang alongside client software projects. Once 3 slots fill, intake pauses until the current batch finishes.',
+      payNote: 'Installment figures are indicative estimates (~4.6% to 11% processing buffer depending on tenure). Automated card checkout is not enabled yet; message on WhatsApp to hold a slot and confirm full or installment terms upfront before paying. Third-party AI model API/server usage is paid directly by you (see FAQ).',
+      fullNotePrefix: 'One-time payment',
+      perMonthNote: (m: number, total: number) => `Est. ${m} months (total ~RM${total.toLocaleString('en-US')})`,
+      askFirst: 'Ask on WhatsApp first. I reply personally.',
+      bioKicker: 'Who builds this',
+      bioTitle: 'Iffat Haikal. Software engineer building systems you actually own.',
+      bioBody: 'Based at Bandar Bayan Baru, Penang (SSM: 202603149868). I build fast business websites, custom CRM/ERP software, and practical AI agent workflows for SMEs in Penang, Selangor, and across Malaysia. You work directly with the builder.',
+      faqKicker: 'FAQ',
+      faqTitle: 'Clear answers before you book.',
+      faqs: [
+        ['What do I need to have ready?', 'A laptop/computer (Windows or Mac), a free Telegram or Discord account to receive agent updates, and your own AI model subscription/API key (e.g., Claude or OpenAI). I show you the leanest starter options.'],
+        ['What is the difference between 1-1 Coaching, Do-With-You, and Done-For-You?', '1-1 Coaching (RM1,499, 3 hrs) teaches you hands-on to set up your first working workflow on your machine. Do-With-You (RM4,999) builds multiple workflows together plus 30-day support. Done-For-You (from RM9,999) delivers your AI agent plus an owned CRM/ops dashboard foundation with 3 months of support.'],
+        ['Are installments available?', 'Yes, indicative estimates are shown on each card (3 mo for Coaching, 3 to 6 mo for Do-With-You, 3 to 12 mo for Done-For-You). Because online checkout is not wired yet, final payment schedules are agreed in writing on WhatsApp before any payment.'],
+        ['What happens after support ends?', 'Do-With-You includes 30 days of support; Done-For-You includes 3 months. Because everything runs under your own accounts, you keep full ownership and control, with optional ongoing support quoted by scope.'],
+        ['How is an AI agent (Hermes) different from regular ChatGPT?', 'ChatGPT waits for you to type and copy answers out. An AI agent can read files, run scheduled tasks, gather research, prepare drafts, and send summaries automatically with human review before anything sensitive goes out.'],
+        ['I cannot code. Is this still for me?', 'Yes. If you are comfortable using WhatsApp, email, and a browser, you can follow along. We focus on your business workflow, not manual coding.'],
+        ['Is this online or in person?', 'Both. In-person sessions are available around Penang (Bayan Baru, Bayan Lepas, George Town). Clients in Selangor, KL, or other states join via Google Meet.'],
+        ['Can we focus on just one task in the 3-hour session?', 'Yes, and that is recommended. Picking one concrete bottleneck (like a morning prospect finder or WhatsApp quote drafter) gets much more running live before the session ends.'],
+        ['What happens after I message on WhatsApp?', 'I reply within 1 business day to confirm your target workflow, session date, and written full/installment terms. Your slot is locked only after you agree.'],
+        ['Is Hermes an official HaikaiTech product?', 'No. Hermes Agent is an open-source project by Nous Research. This is an independent coaching and setup service by HaikaiTech Solutions (SSM: 202603149868) and is not affiliated with Nous Research.'],
+      ] as [string, string][],
+      finalTitle: 'Let the AI agent handle repeat work. You run the business.',
+      finalSub: 'Unsure which tier fits, or prefer to read the free guide first? Pick whichever step feels easiest.',
+      finalWa: 'WhatsApp Iffat Directly',
+      finalGuide: 'Get the Free Hermes Ebook',
+      waGeneral: "Hi Iffat! I saw HaikaiTech's AI Agent page and would like to ask which package fits my business.",
+      homeLabel: 'Home',
+      crumbLabel: 'AI Agent & Coaching',
+    };
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: bm ? 'Setup AI Agent & Latihan 1-1' : 'AI Agent Setup & 1-1 Coaching',
+  description: copy.pageDesc,
+  provider: {
+    '@type': 'ProfessionalService',
+    name: 'HaikaiTech Solutions',
+    url: 'https://haikaitech.my/',
+    telephone: '+60147533499',
+    priceRange: 'RM1,499 - RM9,999+',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '2-U, Jalan Sultan Azlan Shah, Bandar Bayan Baru',
+      addressLocality: 'Bayan Lepas',
+      addressRegion: 'Penang',
+      postalCode: '11950',
+      addressCountry: 'MY',
+    },
+  },
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Penang, Malaysia' },
+    { '@type': 'AdministrativeArea', name: 'Selangor, Malaysia' },
+    { '@type': 'Country', name: 'Malaysia' },
+  ],
+  offers: {
+    '@type': 'AggregateOffer',
+    priceCurrency: 'MYR',
+    lowPrice: '1499',
+    highPrice: '9999',
+    offerCount: '3',
+    url: canonical,
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: copy.faqs.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: copy.homeLabel, item: bm ? 'https://haikaitech.my/bm/' : 'https://haikaitech.my/' },
+    { '@type': 'ListItem', position: 2, name: copy.crumbLabel, item: canonical },
+  ],
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={copy.pageTitle}
+  description={copy.pageDesc}
+  canonical={canonical}
+  alternates={alternates}
+  socialImage="https://haikaitech.my/og-home-services.jpg"
+>
+  <div class="tines-home ai-page min-h-screen relative selection:bg-violet-200 selection:text-slate-900">
+    <TinesNav locale={locale} />
+    <main class="ai-main">
+      <!-- Hero -->
+      <section class="ai-hero" aria-labelledby="ai-hero-title">
+        <div class="ai-container ai-hero__grid">
+          <div class="ai-hero__copy">
+            <nav class="ai-crumb" aria-label="Breadcrumb">
+              <a href={bm ? '/bm/' : '/'}>{copy.homeLabel}</a>
+              <span aria-hidden="true">/</span>
+              <span>{copy.crumbLabel}</span>
+            </nav>
+            <p class="ai-pill">{copy.eyebrow}</p>
+            <h1 id="ai-hero-title">
+              {copy.h1Lead}<br />
+              <em>{copy.h1Accent}</em>
+            </h1>
+            <p class="ai-hero__price">
+              <strong>{copy.heroPrice}</strong>
+              <span>{copy.heroInstallment}</span>
+            </p>
+            <p class="ai-hero__sub">{copy.heroSub}</p>
+            <div class="ai-actions">
+              <a class="ai-btn ai-btn--primary" href="#pricing">{copy.ctaPrimary}</a>
+              <a class="ai-btn ai-btn--secondary" href="#modules">{copy.ctaSecondary}</a>
+            </div>
+            <div class="ai-slot-bar" aria-label={bm ? 'Status slot' : 'Slot availability'}>
+              {copy.slotBar.map((s) => (
+                <span class="ai-slot-chip">
+                  <i class="ai-dot" aria-hidden="true"></i>
+                  {s.label}: <strong>{s.status}</strong>
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <aside class="ai-terminal" aria-label={copy.termTitle}>
+            <div class="ai-terminal__head">
+              <span>{copy.termTitle}</span>
+              <span class="ai-terminal__live"><i class="ai-dot" aria-hidden="true"></i>{copy.termLive}</span>
+            </div>
+            <ul class="ai-terminal__list">
+              {copy.termRows.map(([time, task]) => (
+                <li>
+                  <span class="ai-terminal__time">{time}</span>
+                  <span class="ai-terminal__task">{task}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="ai-terminal__cap">{copy.termCaption}</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Problems -->
+      <section class="ai-section" aria-labelledby="ai-pain-title">
+        <div class="ai-container">
+          <p class="ai-kicker">{copy.painKicker}</p>
+          <h2 id="ai-pain-title" class="ai-h2">{copy.painTitle}</h2>
+          <p class="ai-lead">{copy.painLead}</p>
+          <div class="ai-grid-3">
+            {copy.pains.map(([num, title, body]) => (
+              <article class="ai-card">
+                <span class="ai-num">{num}</span>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </article>
+            ))}
+          </div>
+
+          <div class="ai-callout">
+            <strong>{copy.mathNum}</strong>
+            <p>{copy.mathText}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="ai-section ai-section--tint" id="how" aria-labelledby="ai-how-title">
+        <div class="ai-container">
+          <p class="ai-kicker">{copy.howKicker}</p>
+          <h2 id="ai-how-title" class="ai-h2">{copy.howTitle}</h2>
+          <p class="ai-lead">{copy.howLead}</p>
+          <div class="ai-grid-4">
+            {copy.steps.map(([num, title, body]) => (
+              <article class="ai-card ai-card--step">
+                <span class="ai-num">{num}</span>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 Modules -->
+      <section class="ai-section" id="modules" aria-labelledby="ai-mod-title">
+        <div class="ai-container">
+          <p class="ai-kicker">{copy.modKicker}</p>
+          <h2 id="ai-mod-title" class="ai-h2">{copy.modTitle}</h2>
+          <p class="ai-lead">{copy.modLead}</p>
+          <div class="ai-grid-3">
+            {copy.modules.map(([num, title, body]) => (
+              <article class="ai-card">
+                <span class="ai-num">{num}</span>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Honest Proof -->
+      <section class="ai-section ai-section--tint" aria-labelledby="ai-proof-title">
+        <div class="ai-container">
+          <p class="ai-kicker">{copy.proofKicker}</p>
+          <h2 id="ai-proof-title" class="ai-h2">{copy.proofTitle}</h2>
+          <p class="ai-lead">{copy.proofBody}</p>
+          <div class="ai-honest-box">
+            <p>{copy.proofHonest}</p>
+          </div>
+          <div class="ai-grid-3">
+            {copy.proofCards.map(([title, desc, href, label]) => (
+              <a
+                class="ai-card ai-card--link"
+                href={href}
+                target={href.startsWith('http') ? '_blank' : undefined}
+                rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
+                <h3>{title}</h3>
+                <p>{desc}</p>
+                <span class="ai-card__cta">{label} &rarr;</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Tier Pricing with Installment Toggle -->
+      <section class="ai-section" id="pricing" aria-labelledby="ai-pricing-title">
+        <div class="ai-container">
+          <p class="ai-kicker">{copy.pricingKicker}</p>
+          <h2 id="ai-pricing-title" class="ai-h2">{copy.pricingTitle}</h2>
+          <p class="ai-lead">{copy.pricingLead}</p>
+
+          <div class="ai-pricing-grid">
+            {tiers.map((tier) => {
+              const defaultMsg = bm
+                ? `Salam Iffat! Saya ingin tempah salah satu daripada 3 slot untuk ${tier.waTopic} (Bayar penuh RM${tier.fullPrice.toLocaleString('en-US')}).`
+                : `Hi Iffat! I'd like to reserve one of the 3 slots for ${tier.waTopic} (Full payment RM${tier.fullPrice.toLocaleString('en-US')}).`;
+              return (
+                <article
+                  class={`ai-tier ${tier.highlight ? 'ai-tier--hot' : ''}`}
+                  data-tier={tier.id}
+                  data-topic={tier.waTopic}
+                  data-locale={locale}
+                >
+                  <div class="ai-tier__top">
+                    <span class="ai-tier__tag">{tier.tag}</span>
+                    <span class="ai-slot-badge">
+                      <i class="ai-dot" aria-hidden="true"></i>
+                      {tier.slotsText}
+                    </span>
+                  </div>
+                  <h3>{tier.name}</h3>
+                  <p class="ai-tier__sub">{tier.subtitle}</p>
+                  <p class="ai-tier__price" data-price-display>{tier.priceLabel}</p>
+                  <p class="ai-tier__plan-note" data-plan-note>
+                    {copy.fullNotePrefix} RM{tier.fullPrice.toLocaleString('en-US')}
+                  </p>
+
+                  <div class="ai-plan-toggle" role="group" aria-label={bm ? 'Pilihan bayaran' : 'Payment options'}>
+                    {tier.options.map((opt, idx) => (
+                      <button
+                        type="button"
+                        class={`ai-plan-btn ${idx === 0 ? 'is-active' : ''}`}
+                        aria-pressed={idx === 0 ? 'true' : 'false'}
+                        data-months={opt.months}
+                        data-per-month={opt.perMonth}
+                        data-total={opt.total}
+                        data-price-label={tier.priceLabel}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <ul class="ai-tier__list">
+                    {tier.bullets.map((b) => <li>{b}</li>)}
+                  </ul>
+
+                  <a
+                    class={`ai-btn ai-btn--block ${tier.highlight ? 'ai-btn--gold' : 'ai-btn--primary'}`}
+                    data-wa-btn
+                    href={waLink(defaultMsg)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {tier.ctaLabel} &rarr;
+                  </a>
+                  <p class="ai-tier__hint">{copy.askFirst}</p>
+                </article>
+              );
+            })}
+          </div>
+
+          <div class="ai-why-slots">
+            <strong>{copy.whySlotsTitle}</strong>
+            <p>{copy.whySlotsBody}</p>
+          </div>
+          <p class="ai-pay-note">{copy.payNote}</p>
+        </div>
+      </section>
+
+      <!-- Bio -->
+      <section class="ai-section ai-section--tint" aria-labelledby="ai-bio-title">
+        <div class="ai-container ai-bio">
+          <div class="ai-bio__mark" aria-hidden="true">HT</div>
+          <div>
+            <p class="ai-kicker">{copy.bioKicker}</p>
+            <h2 id="ai-bio-title" class="ai-h2">{copy.bioTitle}</h2>
+            <p class="ai-lead">{copy.bioBody}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="ai-section" id="faq" aria-labelledby="ai-faq-title">
+        <div class="ai-container ai-faq-wrap">
+          <p class="ai-kicker">{copy.faqKicker}</p>
+          <h2 id="ai-faq-title" class="ai-h2">{copy.faqTitle}</h2>
+          <div class="ai-faqs">
+            {copy.faqs.map(([q, a]) => (
+              <details>
+                <summary>{q}<span aria-hidden="true">+</span></summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="ai-section ai-section--final" id="contact" aria-labelledby="ai-final-title">
+        <div class="ai-container ai-final">
+          <h2 id="ai-final-title" class="ai-h2">{copy.finalTitle}</h2>
+          <p class="ai-lead">{copy.finalSub}</p>
+          <div class="ai-actions ai-actions--center">
+            <a class="ai-btn ai-btn--primary" href={waLink(copy.waGeneral)} target="_blank" rel="noopener noreferrer">
+              {copy.finalWa} &rarr;
+            </a>
+            <a class="ai-btn ai-btn--secondary" href="/hermes-guide/">
+              {copy.finalGuide}
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <HomeFooter client:visible={{ rootMargin: '350px' }} locale={locale} />
+    <StickyBooking client:idle locale={locale} />
+    <LenisScroll />
+  </div>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tier]').forEach((card) => {
+    const isBm = card.dataset.locale === 'bm';
+    const topic = card.dataset.topic ?? '';
+    const priceEl = card.querySelector<HTMLElement>('[data-price-display]');
+    const noteEl = card.querySelector<HTMLElement>('[data-plan-note]');
+    const waBtn = card.querySelector<HTMLAnchorElement>('[data-wa-btn]');
+    const buttons = [...card.querySelectorAll<HTMLButtonElement>('.ai-plan-btn')];
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const months = Number(btn.dataset.months ?? 0);
+        const perMonth = Number(btn.dataset.perMonth ?? 0);
+        const total = Number(btn.dataset.total ?? 0);
+        const fullLabel = btn.dataset.priceLabel ?? '';
+
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        if (months === 0) {
+          if (priceEl) priceEl.textContent = fullLabel;
+          if (noteEl) {
+            noteEl.textContent = (isBm ? 'Bayar sekali RM' : 'One-time payment RM') + total.toLocaleString('en-US');
+          }
+          const msg = isBm
+            ? `Salam Iffat! Saya ingin tempah salah satu daripada 3 slot untuk ${topic} (Bayar penuh RM${total.toLocaleString('en-US')}).`
+            : `Hi Iffat! I'd like to reserve one of the 3 slots for ${topic} (Full payment RM${total.toLocaleString('en-US')}).`;
+          if (waBtn) waBtn.href = `https://wa.me/60147533499?text=${encodeURIComponent(msg)}`;
+        } else {
+          const unit = isBm ? '/bln' : '/mo';
+          if (priceEl) priceEl.textContent = `~RM${perMonth.toLocaleString('en-US')}${unit}`;
+          if (noteEl) {
+            noteEl.textContent = isBm
+              ? `Anggaran ${months} bulan (jumlah ~RM${total.toLocaleString('en-US')})`
+              : `Est. ${months} months (total ~RM${total.toLocaleString('en-US')})`;
+          }
+          const msg = isBm
+            ? `Salam Iffat! Saya ingin tempah salah satu daripada 3 slot untuk ${topic} (Pilihan ansuran ${months} bulan, anggaran ~RM${perMonth.toLocaleString('en-US')}/bln).`
+            : `Hi Iffat! I'd like to reserve one of the 3 slots for ${topic} (${months}-month installment estimate ~RM${perMonth.toLocaleString('en-US')}/mo).`;
+          if (waBtn) waBtn.href = `https://wa.me/60147533499?text=${encodeURIComponent(msg)}`;
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .ai-main {
+    background: var(--tines-canvas, #faf8f3);
+    color: var(--tines-ink, #1b2430);
+  }
+  .ai-container {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: var(--tines-gutter, clamp(20px, 4vw, 48px));
+  }
+  .ai-hero {
+    padding: clamp(32px, 5vw, 60px) 0 clamp(44px, 6vw, 72px);
+    border-bottom: 1px solid var(--tines-cobalt-border, #bfd3f2);
+    background: linear-gradient(180deg, rgba(220, 232, 250, 0.36) 0%, #faf8f3 100%);
+  }
+  .ai-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+  .ai-crumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+    font: 600 11px/1.4 var(--tines-mono, monospace);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tines-cobalt-deep, #0d3b8e);
+  }
+  .ai-crumb a {
+    color: var(--tines-ink, #1b2430);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .ai-pill,
+  .ai-kicker {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 16px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--tines-cobalt-border, #bfd3f2);
+    background: rgba(220, 232, 250, 0.62);
+    color: var(--tines-cobalt-deep, #0d3b8e);
+    font: 600 11px/1.2 var(--tines-mono, monospace);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ai-hero h1 {
+    margin: 0;
+    color: #16202a;
+    font: 400 clamp(38px, 5vw, 62px) / 1.05 var(--tines-serif, 'Source Serif 4', Georgia, serif);
+    letter-spacing: -0.025em;
+  }
+  .ai-hero h1 em {
+    font-style: italic;
+    color: var(--tines-cobalt, #1368e6);
+  }
+  .ai-hero__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 12px;
+    margin: 18px 0 0;
+  }
+  .ai-hero__price strong {
+    font: 700 clamp(24px, 2.4vw, 30px) / 1 var(--tines-sans, sans-serif);
+    color: var(--tines-cobalt-deep, #0d3b8e);
+  }
+  .ai-hero__price span {
+    font: 500 13.5px/1.4 var(--tines-mono, monospace);
+    color: var(--tines-muted, #475569);
+  }
+  .ai-hero__sub {
+    max-width: 56ch;
+    margin: 18px 0 0;
+    font: 400 17px/1.68 var(--tines-sans, sans-serif);
+    color: var(--tines-muted, #475569);
+  }
+  .ai-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .ai-actions--center {
+    justify-content: center;
+  }
+  .ai-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font: 700 14px/1 var(--tines-sans, sans-serif);
+    text-decoration: none;
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease, border-color 160ms ease;
+  }
+  .ai-btn:hover {
+    transform: translateY(-2px);
+  }
+  .ai-btn--block {
+    width: 100%;
+  }
+  .ai-btn--primary {
+    border: 1.5px solid #0d3b8e;
+    background: var(--tines-cobalt, #1368e6);
+    color: #ffffff;
+    box-shadow: var(--clay-cobalt-shadow);
+  }
+  .ai-btn--primary:hover {
+    background: #0f5cd0;
+  }
+  .ai-btn--secondary {
+    border: 1.25px solid var(--tines-cobalt-border, #bfd3f2);
+    background: #ffffff;
+    color: #16202a;
+    box-shadow: var(--clay-shadow-sm);
+  }
+  .ai-btn--gold {
+    border: 1.5px solid #b45309;
+    background: linear-gradient(180deg, #fef08a 0%, #f4d35e 100%);
+    color: #16202a;
+    box-shadow: var(--clay-gold-shadow);
+  }
+  .ai-slot-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .ai-slot-chip,
+  .ai-slot-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid #b6e3d4;
+    background: #ecfdf5;
+    color: #065f46;
+    font: 600 11px/1.2 var(--tines-mono, monospace);
+  }
+  .ai-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #0e8a68;
+    box-shadow: 0 0 0 3px rgba(14, 138, 104, 0.2);
+    display: inline-block;
+    flex: 0 0 auto;
+  }
+  .ai-terminal {
+    border: 1.5px solid #16202a;
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow: var(--clay-shadow-lg);
+    overflow: hidden;
+  }
+  .ai-terminal__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    background: #152238;
+    color: #faf8f3;
+    font: 600 11.5px/1.2 var(--tines-mono, monospace);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .ai-terminal__live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #6ee7b7;
+  }
+  .ai-terminal__list {
+    list-style: none;
+    margin: 0;
+    padding: 6px 20px;
+  }
+  .ai-terminal__list li {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--tines-cobalt-border, #bfd3f2);
+    font: 500 13.5px/1.45 var(--tines-mono, monospace);
+  }
+  .ai-terminal__list li:last-child {
+    border-bottom: 0;
+  }
+  .ai-terminal__time {
+    color: var(--tines-cobalt, #1368e6);
+    font-weight: 700;
+  }
+  .ai-terminal__task {
+    color: #16202a;
+  }
+  .ai-terminal__cap {
+    margin: 0;
+    padding: 12px 20px 16px;
+    background: #f3f7fe;
+    border-top: 1px solid var(--tines-cobalt-border, #bfd3f2);
+    font: 400 12.5px/1.5 var(--tines-sans, sans-serif);
+    color: var(--tines-muted, #475569);
+  }
+
+  .ai-section {
+    padding: clamp(52px, 6vw, 84px) 0;
+  }
+  .ai-section--tint {
+    background: linear-gradient(180deg, rgba(238, 242, 249, 0.72) 0%, #faf8f3 100%);
+    border-block: 1px solid var(--tines-cobalt-border, #bfd3f2);
+  }
+  .ai-section--final {
+    border-top: 1px solid var(--tines-cobalt-border, #bfd3f2);
+    background: linear-gradient(180deg, #f3f7fe 0%, #faf8f3 100%);
+  }
+  .ai-h2 {
+    margin: 0;
+    max-width: 24ch;
+    color: #16202a;
+    font: 400 clamp(30px, 3.6vw, 46px) / 1.08 var(--tines-serif, 'Source Serif 4', Georgia, serif);
+    letter-spacing: -0.025em;
+  }
+  .ai-lead {
+    max-width: 62ch;
+    margin: 14px 0 0;
+    font: 400 16.5px/1.65 var(--tines-sans, sans-serif);
+    color: var(--tines-muted, #475569);
+  }
+  .ai-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 32px;
+  }
+  .ai-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .ai-card {
+    padding: 24px;
+    border: 1.25px solid var(--tines-cobalt-border, #bfd3f2);
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: var(--clay-shadow-sm);
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ai-card--link {
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease;
+  }
+  .ai-card--link:hover {
+    transform: translateY(-2px);
+    border-color: var(--tines-cobalt, #1368e6);
+  }
+  .ai-num {
+    font: 700 12px/1 var(--tines-mono, monospace);
+    color: var(--tines-cobalt, #1368e6);
+    letter-spacing: 0.08em;
+  }
+  .ai-card h3 {
+    margin: 0;
+    font: 600 19px/1.25 var(--tines-sans, sans-serif);
+    color: #16202a;
+  }
+  .ai-card p {
+    margin: 0;
+    font: 400 14.5px/1.6 var(--tines-sans, sans-serif);
+    color: var(--tines-muted, #475569);
+  }
+  .ai-card__cta {
+    margin-top: auto;
+    padding-top: 6px;
+    font: 700 12px/1 var(--tines-mono, monospace);
+    text-transform: uppercase;
+    color: var(--tines-cobalt, #1368e6);
+  }
+  .ai-callout {
+    margin-top: 28px;
+    padding: 24px 28px;
+    border: 1.5px solid #16202a;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #fef9c3 0%, #ffffff 100%);
+    box-shadow: var(--clay-shadow-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 14px;
+  }
+  .ai-callout strong {
+    font: 700 clamp(24px, 2.6vw, 32px) / 1 var(--tines-sans, sans-serif);
+    color: #16202a;
+  }
+  .ai-callout p {
+    margin: 0;
+    font: 400 16px/1.6 var(--tines-sans, sans-serif);
+    color: #1b2430;
+    flex: 1 1 320px;
+  }
+  .ai-honest-box {
+    margin-top: 24px;
+    padding: 18px 22px;
+    border-radius: 14px;
+    border: 1.25px solid var(--tines-cobalt-border, #bfd3f2);
+    border-left: 4px solid var(--tines-cobalt, #1368e6);
+    background: #ffffff;
+  }
+  .ai-honest-box p {
+    margin: 0;
+    font: 500 15px/1.65 var(--tines-sans, sans-serif);
+    color: #16202a;
+  }
+
+  /* Pricing */
+  .ai-pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 34px;
+    align-items: stretch;
+  }
+  .ai-tier {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 24px;
+    border-radius: 24px;
+    border: 1.5px solid var(--tines-cobalt-border, #bfd3f2);
+    background: #ffffff;
+    box-shadow: var(--clay-shadow-md);
+  }
+  .ai-tier--hot {
+    background: linear-gradient(160deg, #1368e6 0%, #0d3b8e 100%);
+    color: #ffffff;
+    border-color: #16202a;
+    box-shadow: 0 24px 50px rgba(13, 59, 142, 0.24);
+  }
+  .ai-tier__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ai-tier__tag {
+    font: 700 10.5px/1.2 var(--tines-mono, monospace);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tines-cobalt-deep, #0d3b8e);
+  }
+  .ai-tier--hot .ai-tier__tag {
+    color: #f4d35e;
+  }
+  .ai-tier h3 {
+    margin: 14px 0 6px;
+    font: 700 24px/1.15 var(--tines-sans, sans-serif);
+    color: #16202a;
+  }
+  .ai-tier--hot h3 {
+    color: #ffffff;
+  }
+  .ai-tier__sub {
+    margin: 0;
+    font: 400 14.5px/1.55 var(--tines-sans, sans-serif);
+    color: var(--tines-muted, #475569);
+  }
+  .ai-tier--hot .ai-tier__sub {
+    color: rgba(255, 255, 255, 0.86);
+  }
+  .ai-tier__price {
+    margin: 20px 0 4px;
+    font: 700 clamp(30px, 3vw, 38px) / 1 var(--tines-sans, sans-serif);
+    letter-spacing: -0.03em;
+    color: var(--tines-cobalt-deep, #0d3b8e);
+  }
+  .ai-tier--hot .ai-tier__price {
+    color: #ffffff;
+  }
+  .ai-tier__plan-note {
+    margin: 0 0 14px;
+    font: 500 12.5px/1.4 var(--tines-mono, monospace);
+    color: var(--tines-muted, #475569);
+  }
+  .ai-tier--hot .ai-tier__plan-note {
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .ai-plan-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .ai-plan-btn {
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--tines-cobalt-border, #bfd3f2);
+    background: #f3f7fe;
+    color: #16202a;
+    font: 600 11px/1 var(--tines-mono, monospace);
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+  .ai-plan-btn.is-active {
+    background: #16202a;
+    color: #ffffff;
+    border-color: #16202a;
+  }
+  .ai-tier--hot .ai-plan-btn {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+  }
+  .ai-tier--hot .ai-plan-btn.is-active {
+    background: #ffffff;
+    color: #0d3b8e;
+    border-color: #ffffff;
+  }
+  .ai-tier__list {
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .ai-tier__list li {
+    padding-left: 20px;
+    position: relative;
+    font: 400 14px/1.55 var(--tines-sans, sans-serif);
+    color: #1b2430;
+  }
+  .ai-tier__list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #0e8a68;
+    font-weight: 700;
+  }
+  .ai-tier--hot .ai-tier__list li {
+    color: rgba(255, 255, 255, 0.94);
+  }
+  .ai-tier--hot .ai-tier__list li::before {
+    color: #f4d35e;
+  }
+  .ai-tier__hint {
+    margin: 10px 0 0;
+    text-align: center;
+    font: 400 12px/1.4 var(--tines-sans, sans-serif);
+    color: var(--tines-muted, #475569);
+  }
+  .ai-tier--hot .ai-tier__hint {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .ai-why-slots {
+    margin-top: 24px;
+    padding: 18px 22px;
+    border-radius: 16px;
+    border: 1px solid var(--tines-cobalt-border, #bfd3f2);
+    background: #f3f7fe;
+  }
+  .ai-why-slots strong {
+    display: block;
+    margin-bottom: 4px;
+    font: 700 15px/1.4 var(--tines-sans, sans-serif);
+    color: #16202a;
+  }
+  .ai-why-slots p {
+    margin: 0;
+    font: 400 14.5px/1.6 var(--tines-sans, sans-serif);
+    color: var(--tines-muted, #475569);
+  }
+  .ai-pay-note {
+    margin: 14px 0 0;
+    font: 400 13px/1.6 var(--tines-sans, sans-serif);
+    color: var(--tines-muted, #475569);
+  }
+
+  .ai-bio {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .ai-bio__mark {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    border: 1.5px solid #0d3b8e;
+    background: var(--tines-cobalt, #1368e6);
+    color: #ffffff;
+    font: 700 20px/1 var(--tines-mono, monospace);
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    box-shadow: var(--clay-cobalt-shadow);
+  }
+  .ai-faq-wrap {
+    max-width: 860px;
+  }
+  .ai-faqs {
+    margin-top: 28px;
+    display: grid;
+    gap: 12px;
+  }
+  .ai-faqs details {
+    border: 1.25px solid var(--tines-cobalt-border, #bfd3f2);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: var(--clay-shadow-sm);
+    padding: 0 20px;
+  }
+  .ai-faqs summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 0;
+    cursor: pointer;
+    list-style: none;
+    font: 600 16px/1.4 var(--tines-sans, sans-serif);
+    color: #16202a;
+  }
+  .ai-faqs summary::-webkit-details-marker {
+    display: none;
+  }
+  .ai-faqs summary span {
+    color: var(--tines-cobalt, #1368e6);
+    font: 500 22px/1 var(--tines-mono, monospace);
+    flex: 0 0 auto;
+  }
+  .ai-faqs details[open] summary span {
+    transform: rotate(45deg);
+  }
+  .ai-faqs p {
+    margin: 0 0 18px;
+    font: 400 15px/1.68 var(--tines-sans, sans-serif);
+    color: var(--tines-muted, #475569);
+  }
+  .ai-final {
+    text-align: center;
+  }
+  .ai-final .ai-h2,
+  .ai-final .ai-lead {
+    margin-inline: auto;
+  }
+
+  @media (max-width: 1024px) {
+    .ai-hero__grid,
+    .ai-pricing-grid,
+    .ai-grid-3 {
+      grid-template-columns: 1fr;
+    }
+    .ai-grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .ai-grid-4 {
+      grid-template-columns: 1fr;
+    }
+    .ai-bio {
+      flex-direction: column;
+    }
+    .ai-actions .ai-btn {
+      width: 100%;
+    }
+  }
+</style>

@@ -6,6 +6,7 @@ const translatedRoutes = new Set([
   '/services/',
   '/services/automation/',
   '/services/ecommerce/',
+  '/ai-agent/',
   '/website-audit/',
   '/website-cost/',
   '/contractor-websites/',
